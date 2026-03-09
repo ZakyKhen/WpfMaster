@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 4.3 — IValueConverter</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}.type{color:#4ec9b0;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:20px;margin:24px 0;}
+.sim-box h4{color:#60a5fa;margin-bottom:12px;}
+.sim-row{margin:16px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.sim-row select{background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:6px;padding:8px 12px;font-size:14px;}
+.sim-result{display:inline-block;padding:8px 16px;border-radius:8px;font-weight:bold;min-width:80px;text-align:center;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 4.3 — <term>IValueConverter</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין מתי צריך Converter; ב) לממש IValueConverter עם Convert ו-ConvertBack; ג) לרשום Converter ב-App.xaml ולחבר אותו ב-Binding.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>IValueConverter</term></dt>
+<dd>ממשק שמאפשר להמיר ערך לפני הצגתו ב-UI או לפני שמירה חזרה ל-ViewModel. מקשר בין טיפוסים שונים (למשל bool → Visibility).</dd>
+<dt><term>Convert</term></dt>
+<dd>מתודה שמקבלת ערך מהמקור ומחזירה ערך ליעד (ViewModel → UI). נקראת כשמציגים נתונים.</dd>
+<dt><term>ConvertBack</term>
+<dd>מתודה שמקבלת ערך מה-UI ומחזירה ערך למקור (UI → ViewModel). נקראת ב-Binding דו-כיווני (TwoWay).</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה צריך Converter?</strong><br><br>
+ה-Binding מחבר Property מסוג A לרכיב שמצפה לטיפוס B. למשל: <code>HasError</code> הוא bool, אבל Visibility צריך ערך מסוג Visibility. ה-Converter מבצע את ההמרה.
+</div>
+
+<h2>תפקיד ה-Converter בצינור ה-Binding</h2>
+<p style="color:#cbd5e1;">ViewModel (bool) → <strong>Converter</strong> → View (Visibility)</p>
+<p style="color:#94a3b8;font-size:14px;">ה-Converter יושב "באמצע" ויכול להמיר את הערך לפני ההצגה או לפני השמירה.</p>
+
+<h2>שלוש דוגמאות מה-Demo</h2>
+
+<h3>1. BoolToVisibilityConverter</h3>
+<p style="color:#cbd5e1;">ממיר bool ל-Visibility: true → Visible, false → Collapsed. בשימוש ב-LoginView להצגת הודעות שגיאה.</p>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// Converters/BoolToVisibilityConverter.cs</span>
+<span class="kw">public object</span> Convert(<span class="kw">object</span> value, <span class="type">Type</span> targetType, <span class="kw">object</span> parameter, <span class="type">CultureInfo</span> culture) =>
+    value <span class="kw">is</span> <span class="val">true</span> ? Visibility.Visible : Visibility.Collapsed;
+
+<span class="kw">public object</span> ConvertBack(<span class="kw">object</span> value, <span class="type">Type</span> targetType, <span class="kw">object</span> parameter, <span class="type">CultureInfo</span> culture) =>
+    value <span class="kw">is</span> Visibility.Visible;</pre>
+</div>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1x')">העתק</button>
+<pre id="code1x"><span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"שגיאה"</span>
+         <span class="attr">Visibility</span>=<span class="val">"{Binding HasError, Converter={StaticResource BoolToVisibility}}"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>2. StatusToColorConverter</h3>
+<p style="color:#cbd5e1;">ממיר מחרוזת סטטוס לצבע: active=ירוק, warning=כתום, expired/error=אדום. בשימוש ב-DataView.</p>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+<pre id="code2"><span class="comment">// Converters/StatusToColorConverter.cs</span>
+<span class="kw">public object</span> Convert(<span class="kw">object</span> value, ...) =>
+    value?.ToString() <span class="kw">switch</span> {
+        <span class="val">"active"</span>  => <span class="kw">new</span> SolidColorBrush(Color.FromRgb(0, 184, 148)),
+        <span class="val">"warning"</span> => <span class="kw">new</span> SolidColorBrush(Color.FromRgb(253, 203, 110)),
+        <span class="val">"expired"</span> => <span class="kw">new</span> SolidColorBrush(Color.FromRgb(214, 48, 49)),
+        _           => <span class="kw">new</span> SolidColorBrush(Colors.Gray)
+    };
+<span class="comment">// ConvertBack לא נדרש — התצוגה לקריאה בלבד</span>
+<span class="kw">public object</span> ConvertBack(...) => <span class="kw">throw new</span> NotImplementedException();</pre>
+</div>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code2x')">העתק</button>
+<pre id="code2x"><span class="tag">&lt;Border</span> <span class="attr">Background</span>=<span class="val">"{Binding Status, Converter={StaticResource StatusToColor}}"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3. RoleToIconConverter</h3>
+<p style="color:#cbd5e1;">ממיר תפקיד לאייקון: Admin=👑, Guest=👁️, User=👤. בשימוש ב-AdminDashboardView.</p>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code3')">העתק</button>
+<pre id="code3"><span class="comment">// Converters/RoleToIconConverter.cs</span>
+<span class="kw">public object</span> Convert(<span class="kw">object</span> value, ...) =>
+    value?.ToString() <span class="kw">switch</span> {
+        <span class="val">"Admin"</span> => <span class="val">"👑"</span>,
+        <span class="val">"Guest"</span> => <span class="val">"👁️"</span>,
+        _       => <span class="val">"👤"</span>
+    };</pre>
+</div>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code3x')">העתק</button>
+<pre id="code3x"><span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding Role, Converter={StaticResource RoleToIcon}}"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h2>רישום ב-App.xaml</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code4')">העתק</button>
+<pre id="code4"><span class="tag">&lt;conv:BoolToVisibilityConverter</span> <span class="attr">x:Key</span>=<span class="val">"BoolToVisibility"</span>
+    <span class="attr">xmlns:conv</span>=<span class="val">"clr-namespace:WpfMaster.Demo.Converters"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;conv:InverseBoolToVisibilityConverter</span> <span class="attr">x:Key</span>=<span class="val">"InverseBoolToVisibility"</span> ...<span class="tag">/&gt;</span>
+<span class="tag">&lt;conv:StatusToColorConverter</span> <span class="attr">x:Key</span>=<span class="val">"StatusToColor"</span> ...<span class="tag">/&gt;</span>
+<span class="tag">&lt;conv:RoleToIconConverter</span> <span class="attr">x:Key</span>=<span class="val">"RoleToIcon"</span> ...<span class="tag">/&gt;</span></pre>
+</div>
+
+<h2>🖥️ סימולציות</h2>
+<div class="sim-box">
+<h4>Bool → Visibility</h4>
+<div class="sim-row">
+<label style="color:#94a3b8;">HasError:</label>
+<select id="convBool" onchange="convUpdate()">
+<option value="false">false (הסתר)</option>
+<option value="true">true (הצג)</option>
+</select>
+<span id="convResult" class="sim-result" style="background:#dc2626;color:white;display:none;">שגיאה</span>
+</div>
+
+<h4 style="margin-top:20px;">Status → Color</h4>
+<div class="sim-row">
+<label style="color:#94a3b8;">Status:</label>
+<select id="convStatus" onchange="statusUpdate()">
+<option value="active">active</option>
+<option value="warning">warning</option>
+<option value="expired">expired</option>
+<option value="error">error</option>
+</select>
+<span id="statusResult" class="sim-result">תוצאה</span>
+</div>
+
+<h4 style="margin-top:20px;">Role → Icon</h4>
+<div class="sim-row">
+<label style="color:#94a3b8;">Role:</label>
+<select id="convRole" onchange="roleUpdate()">
+<option value="Admin">Admin</option>
+<option value="User">User</option>
+<option value="Guest">Guest</option>
+</select>
+<span id="roleResult" class="sim-result" style="font-size:24px;">👤</span>
+</div>
+
+<p style="margin-top:16px;"><a href="/simulators/converter_simulator.html" target="_blank" style="color:#60a5fa;">→ סימולטור Converter מלא</a></p>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>צור BoolToVisibilityConverter ורשום ב-App.xaml.</li>
+<li>צור InverseBoolToVisibilityConverter (true → Collapsed, false → Visible).</li>
+<li>צור Converter ייעודי לפרויקט שלך (למשל סטטוס לצבע).</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.ivalueconverter" target="_blank" style="color:#60a5fa;">IValueConverter Interface</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-apply-a-converter" target="_blank" style="color:#60a5fa;">How to apply a converter</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){ var t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); event.target.textContent='הועתק!'; setTimeout(function(){event.target.textContent='העתק';},1500); }
+function convUpdate(){ var v=document.getElementById('convBool').value==='true'; document.getElementById('convResult').style.display=v?'inline-block':'none'; }
+function statusUpdate(){
+  var s=document.getElementById('convStatus').value;
+  var colors={active:'#00b894',warning:'#fdcb6e',expired:'#d63031',error:'#d63031'};
+  var r=document.getElementById('statusResult'); r.textContent=s; r.style.background=colors[s]||'gray'; r.style.color='white';
+}
+function roleUpdate(){
+  var s=document.getElementById('convRole').value;
+  var icons={Admin:'👑',Guest:'👁️',User:'👤'};
+  document.getElementById('roleResult').textContent=icons[s]||'👤';
+}
+function completeLesson(){ if(window.chrome&&window.chrome.webview) window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit4_lesson3'})); else window.location.href='/lessons/Unit4/lesson4_4.html'; }
+</script>
+</body>
+</html>

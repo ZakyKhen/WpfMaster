@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 8.1 - פתיחת הסקפולד והכנת הסביבה</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas;font-size:13px;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+        .glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;cursor:pointer;display:block;margin:30px auto;}
+    </style>
+</head>
+<body>
+<h1>שיעור 8.1 - פתיחת הסקפולד והכנת סביבת העבודה</h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    בסוף השיעור תוכל/י: א) להבין מהו פרויקט <code>YourApp.Wpf</code>; ב) להריץ את <code>setup.ps1</code>; ג) לפתוח את הפתרון בעורך ולוודא שהשם החדש מופיע.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>Scaffold</term></dt>
+<dd>שלד פרויקט מוכן — מבנה תיקיות, קבצי .csproj, XAML בסיסי. התחלה מהירה.</dd>
+<dt><term>setup.ps1</term></dt>
+<dd>סקריפט PowerShell שמשנה את שם הפרויקט — YourApp.Wpf → LibraryApp.Wpf (למשל).</dd>
+</dl>
+</div>
+
+<div class="why-card">
+    <strong>למה זה חשוב?</strong><br><br>
+    כדי לבנות את פרויקט הסיום שלך, אתה מתחיל משלד מוכן (Scaffold) ולא מאפס. יחידה זו מראה צעד־אחר־צעד
+    איך לחבר בין הסקפולד לבין הדרישות ב-<code>project_definitions.md</code>.
+</div>
+
+<h2>1. הרצת הסקריפט setup.ps1</h2>
+<p>בתיקייה <code>SRC/Scaffold</code> יש פרויקט <code>YourApp.Wpf</code> וקובץ <code>setup.ps1</code>.</p>
+
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1">cd SRC\Scaffold\YourApp.Wpf
+.\setup.ps1
+
+# דוגמה לשמות:
+# TaskManager.Wpf, LibraryApp.Wpf, StoreManager.Wpf</pre>
+</div>
+
+<div class="task-box">
+    <h3>המשימה שלך</h3>
+    <ol>
+        <li>פתח PowerShell בתיקיית <code>YourApp.Wpf</code> והריץ <code>./setup.ps1</code>.</li>
+        <li>בחר שם לפרויקט לפי הרעיונות ב-README (למשל <code>LibraryApp.Wpf</code>).</li>
+        <li>פתח את קובץ ה-sln שנוצר ובדוק שהשם החדש מופיע בכל מקום.</li>
+    </ol>
+</div>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){
+    try{
+        if(window.chrome && window.chrome.webview)
+            window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit8_lesson1'}));
+        else
+            window.location.href = '/lessons/Unit8/lesson8_2.html';
+    }catch(e){ alert('שגיאה: ' + e.message); }
+}
+</script>
+</body>
+</html>
+

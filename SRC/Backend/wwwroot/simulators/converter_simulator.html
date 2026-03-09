@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Converter Simulator — IValueConverter</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --border: #334155;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --yellow: #fbbf24;
+            --red: #ef4444;
+            --purple: #a855f7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #f1f5f9;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .top-bar {
+            background: #1d4ed8;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .top-bar h2 { font-size: 16px; flex: 1; }
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .controls {
+            width: 280px;
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blue);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-top: 4px;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        select, input[type=text] {
+            width: 100%;
+            background: #020617;
+            color: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 13px;
+        }
+        .preview-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+            overflow: hidden;
+        }
+        .cards {
+            display: flex;
+            gap: 16px;
+            flex: 1;
+        }
+        .card {
+            flex: 1;
+            background: #020617;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+        }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+        .value-box {
+            background: #0b1120;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+        .value-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #6b7280;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+        .badge-green { background: rgba(16,185,129,.16); color:#6ee7b7; border:1px solid rgba(16,185,129,.4);}
+        .badge-red { background: rgba(248,113,113,.16); color:#fecaca; border:1px solid rgba(248,113,113,.4);}
+        .badge-yellow { background: rgba(250,204,21,.16); color:#facc15; border:1px solid rgba(250,204,21,.4);}
+        .xaml-area {
+            flex-shrink: 0;
+        }
+        .xaml-header {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #xamlOutput {
+            background: #020817;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #10b981;
+            white-space: pre;
+            overflow-x: auto;
+            max-height: 140px;
+        }
+        .copy-btn {
+            background: var(--border);
+            color: #94a3b8;
+            border: none;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <h2>🎛 Converter Simulator — IValueConverter</h2>
+    <span style="font-size:12px;color:#c7d2fe;">בחר ממיר, הכנס ערך וראה מה יוצא לצד ה-UI</span>
+</div>
+
+<div class="main">
+    <div class="controls">
+        <div class="section-title">בחירת ממיר</div>
+        <label>Converter:</label>
+        <select id="convType" onchange="updateConv()">
+            <option value="BoolToVisibility">BoolToVisibility</option>
+            <option value="StatusToColor">StatusToColor</option>
+            <option value="RoleToIcon">RoleToIcon</option>
+        </select>
+
+        <div class="section-title" style="margin-top:18px;">קלט</div>
+        <div id="boolInputBlock">
+            <label>HasError (true/false):</label>
+            <select id="boolInput" onchange="recalc()">
+                <option value="false">false</option>
+                <option value="true">true</option>
+            </select>
+        </div>
+
+        <div id="statusInputBlock" style="display:none">
+            <label>Status:</label>
+            <select id="statusInput" onchange="recalc()">
+                <option value="Active">Active</option>
+                <option value="Warning">Warning</option>
+                <option value="Error">Error</option>
+            </select>
+        </div>
+
+        <div id="roleInputBlock" style="display:none">
+            <label>Role:</label>
+            <select id="roleInput" onchange="recalc()">
+                <option value="User">User</option>
+                <option value="Admin">Admin</option>
+                <option value="Guest">Guest</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="preview-wrap">
+        <div class="cards">
+            <div class="card">
+                <h3>🔢 קלט לממיר (value)</h3>
+                <div class="value-box">
+                    <div class="value-label">value</div>
+                    <div id="inputValue"></div>
+                </div>
+                <div style="font-size:12px;color:#9ca3af;margin-top:8px;">
+                    <strong>Convert(object value,...)</strong><br>
+                    כאן נכנס הערך שמגיע מה-ViewModel או מה-UI.
+                </div>
+            </div>
+            <div class="card">
+                <h3>🎨 תוצאת הממיר (return)</h3>
+                <div class="value-box">
+                    <div class="value-label">return</div>
+                    <div id="outputValue"></div>
+                    <div id="outputBadge" style="margin-top:8px;"></div>
+                </div>
+                <div style="font-size:12px;color:#9ca3af;margin-top:8px;" id="outputDesc"></div>
+            </div>
+        </div>
+
+        <div class="xaml-area">
+            <div class="xaml-header">
+                <span>📄 XAML + שלד Converter</span>
+                <button class="copy-btn" onclick="copyXaml()">העתק</button>
+            </div>
+            <div id="xamlOutput"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateConv() {
+        const type = document.getElementById('convType').value;
+        document.getElementById('boolInputBlock').style.display = type === 'BoolToVisibility' ? 'block' : 'none';
+        document.getElementById('statusInputBlock').style.display = type === 'StatusToColor' ? 'block' : 'none';
+        document.getElementById('roleInputBlock').style.display = type === 'RoleToIcon' ? 'block' : 'none';
+        recalc();
+    }
+
+    function recalc() {
+        const type = document.getElementById('convType').value;
+        let input, output, badgeHtml = '', desc = '', xaml = '';
+
+        if (type === 'BoolToVisibility') {
+            input = document.getElementById('boolInput').value === 'true';
+            output = input ? 'Visible' : 'Collapsed';
+            badgeHtml = `<span class="badge ${input ? 'badge-red' : 'badge-green'}">${output}</span>`;
+            desc = 'משמש להסתרת/הצגת רכיבים לפי שגיאה, הרשאה, מצב טעינה וכו׳.';
+            xaml = `<!-- XAML -->\n<TextBlock Text=\"שגיאה\"\n           Visibility=\"{Binding HasError, Converter={StaticResource BoolToVisibility}}\" />\n\n` +
+                   `// Converter skeleton\npublic class BoolToVisibilityConverter : IValueConverter {\n    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {\n        bool hasError = value is bool b && b;\n        return hasError ? Visibility.Visible : Visibility.Collapsed;\n    }\n\n    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>\n        Binding.DoNothing;\n}`;
+        }
+        else if (type === 'StatusToColor') {
+            input = document.getElementById('statusInput').value;
+            const map = {
+                'Active': '#10b981',
+                'Warning': '#fbbf24',
+                'Error': '#ef4444'
+            };
+            output = map[input] || '#ffffff';
+            let badgeClass = input === 'Active' ? 'badge-green' : input === 'Warning' ? 'badge-yellow' : 'badge-red';
+            badgeHtml = `<span class="badge ${badgeClass}">${input} → ${output}</span>`;
+            desc = 'ממיר Status לצבע — מצוין ל-Background, BorderBrush או Icon.';
+            xaml = `<!-- XAML -->\n<TextBlock Text=\"{Binding Status}\"\n           Foreground=\"{Binding Status, Converter={StaticResource StatusToColor}}\" />\n\n` +
+                   `// Converter skeleton\npublic class StatusToColorConverter : IValueConverter {\n    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {\n        var status = value as string ?? \"\";\n        return status switch {\n            \"Active\"  => Brushes.LimeGreen,\n            \"Warning\" => Brushes.Gold,\n            \"Error\"   => Brushes.OrangeRed,\n            _          => Brushes.Gray\n        };\n    }\n\n    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>\n        Binding.DoNothing;\n}`;
+        }
+        else if (type === 'RoleToIcon') {
+            input = document.getElementById('roleInput').value;
+            const map = {
+                'Admin': '👑',
+                'User': '👤',
+                'Guest': '👁️'
+            };
+            output = map[input] || '👤';
+            badgeHtml = `<span class="badge badge-yellow">${output} (${input})</span>`;
+            desc = 'ממיר Role לאייקון — לדוגמה בעמודת DataGrid או ב-Sidebar.';
+            xaml = `<!-- XAML -->\n<TextBlock Text=\"{Binding Role, Converter={StaticResource RoleToIcon}}\" />\n\n` +
+                   `// Converter skeleton\npublic class RoleToIconConverter : IValueConverter {\n    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {\n        var role = value as string ?? \"User\";\n        return role switch {\n            \"Admin\" => \"👑\",\n            \"Guest\" => \"👁️\",\n            _       => \"👤\"\n        };\n    }\n\n    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>\n        Binding.DoNothing;\n}`;
+        }
+
+        document.getElementById('inputValue').textContent = String(input);
+        document.getElementById('outputValue').textContent = String(output);
+        document.getElementById('outputBadge').innerHTML = badgeHtml;
+        document.getElementById('outputDesc').textContent = desc;
+        document.getElementById('xamlOutput').textContent = xaml;
+    }
+
+    function copyXaml() {
+        const text = document.getElementById('xamlOutput').textContent;
+        navigator.clipboard.writeText(text).then(()=> {
+            const btn = document.querySelector('.copy-btn');
+            const orig = btn.textContent;
+            btn.textContent = '✅ הועתק!';
+            setTimeout(() => btn.textContent = 'העתק', 1500);
+        });
+    }
+
+    // Init
+    updateConv();
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>
+

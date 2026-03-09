@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>WPF Masterclass — פרויקט התלמיד</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1a1a2e;
+  background: #f8f9fa;
+  direction: rtl;
+}
+.page { max-width: 960px; margin: 0 auto; background: #fff; padding: 48px 56px; }
+h1 { font-size: 28px; color: #0984E3; border-bottom: 3px solid #0984E3; padding-bottom: 12px; margin-bottom: 16px; }
+blockquote { background: #EBF5FB; border-right: 4px solid #0984E3; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+h2 { font-size: 20px; color: #2D3436; border-bottom: 2px solid #DFE6E9; padding-bottom: 6px; margin: 32px 0 14px; }
+h3 { font-size: 17px; color: #2D3436; margin: 24px 0 10px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+th, td { border: 1px solid #DFE6E9; padding: 10px 14px; text-align: right; }
+th { background: #0984E3; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f8f9fa; }
+code { background: #EBF5FB; color: #0984E3; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 13px; }
+pre { background: #1e1e2e; color: #cdd6f4; padding: 16px; overflow-x: auto; border-radius: 8px; margin: 14px 0; direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 13px; line-height: 1.5; }
+ul { margin: 12px 0; padding-right: 24px; }
+li { margin: 6px 0; }
+hr { border: none; border-top: 1px solid #DFE6E9; margin: 24px 0; }
+.footer { color: #636E72; font-size: 13px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #DFE6E9; }
+.checklist { list-style: none; padding: 0; }
+.checklist li::before { content: "☐ "; font-size: 16px; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>🎓 WPF Masterclass — פרויקט התלמיד</h1>
+
+<blockquote>
+<strong>ברוך הבא!</strong> זהו שלד הפרויקט שלך. קרא את המסמך הזה <strong>לפני</strong> שפותחים את Visual Studio.
+</blockquote>
+
+<hr>
+
+<h2>⚡ צעד ראשון — הגדרת הפרויקט (חובה!)</h2>
+<p>פתח <strong>PowerShell</strong> בתיקייה זו והרץ:</p>
+<pre>.\setup.ps1</pre>
+<p>הסקריפט ישאל אותך על שם הפרויקט וישנה את כל הקבצים בהתאם.</p>
+<p><strong>פורמט שם הפרויקט:</strong> <code>ShortName.Wpf</code></p>
+
+<table>
+  <tr><th>דוגמה לשם</th><th>סוג פרויקט</th></tr>
+  <tr><td><code>LibraryApp.Wpf</code></td><td>מערכת ניהול ספרייה</td></tr>
+  <tr><td><code>StoreManager.Wpf</code></td><td>מערכת ניהול חנות</td></tr>
+  <tr><td><code>ClinicApp.Wpf</code></td><td>מערכת ניהול קליניקה</td></tr>
+  <tr><td><code>TaskManager.Wpf</code></td><td>מנהל משימות</td></tr>
+  <tr><td><code>HotelApp.Wpf</code></td><td>מערכת ניהול מלון</td></tr>
+  <tr><td><code>SchoolApp.Wpf</code></td><td>מערכת ניהול בית ספר</td></tr>
+</table>
+
+<hr>
+
+<h2>📋 רשימת פרויקטים אפשריים (בחר אחד)</h2>
+
+<h3>קטגוריה א' — עסקי/מקצועי</h3>
+<ol>
+  <li>🏪 <strong>StoreManager.Wpf</strong> — ניהול מלאי ומכירות בחנות</li>
+  <li>📚 <strong>LibraryApp.Wpf</strong> — ניהול השאלת ספרים</li>
+  <li>🏥 <strong>ClinicApp.Wpf</strong> — ניהול תורים ומטופלים</li>
+  <li>🏨 <strong>HotelApp.Wpf</strong> — הזמנות חדרים ואורחים</li>
+  <li>🚗 <strong>GarageApp.Wpf</strong> — ניהול תיקוני רכבים</li>
+  <li>📦 <strong>WarehouseApp.Wpf</strong> — ניהול מחסן ומשלוחים</li>
+</ol>
+
+<h3>קטגוריה ב' — חינוך/ידע</h3>
+<ol start="7">
+  <li>🎓 <strong>SchoolApp.Wpf</strong> — ניהול תלמידים וציונים</li>
+  <li>📖 <strong>CourseApp.Wpf</strong> — ניהול קורסים ושיעורים</li>
+  <li>🧪 <strong>LabApp.Wpf</strong> — ניהול ניסויי מעבדה</li>
+  <li>📝 <strong>ExamApp.Wpf</strong> — מערכת בחינות</li>
+</ol>
+
+<h3>קטגוריה ג' — אישי/צרכני</h3>
+<ol start="11">
+  <li>✅ <strong>TaskManager.Wpf</strong> — ניהול משימות ו-TODO</li>
+  <li>💰 <strong>BudgetApp.Wpf</strong> — ניהול הוצאות ותקציב</li>
+  <li>🏋️ <strong>FitnessApp.Wpf</strong> — מעקב אימונים ותזונה</li>
+  <li>📅 <strong>PlannerApp.Wpf</strong> — יומן ותכנון אישי</li>
+  <li>🎵 <strong>MusicApp.Wpf</strong> — ניהול אוסף מוסיקה</li>
+</ol>
+
+<h3>קטגוריה ד' — קהילה/שירות</h3>
+<ol start="16">
+  <li>🤝 <strong>VolunteerApp.Wpf</strong> — ניהול מתנדבים</li>
+  <li>⚽ <strong>SportsApp.Wpf</strong> — ניהול קבוצות ספורט</li>
+  <li>🏠 <strong>PropertyApp.Wpf</strong> — ניהול נכסים להשכרה</li>
+  <li>🐾 <strong>PetApp.Wpf</strong> — ניהול חיות מחמד וטיפולים</li>
+  <li>🍕 <strong>RestaurantApp.Wpf</strong> — ניהול הזמנות מסעדה</li>
+</ol>
+
+<hr>
+
+<h2>📁 מבנה התיקיות</h2>
+<pre>YourApp.Wpf/
+│
+├── Models/              ← מחלקות הנתונים (User, YourModel...)
+├── ViewModels/          ← לוגיקת המסכים (MVVM)
+│   ├── BaseViewModel.cs ← תשתית — אל תשנה!
+│   ├── MainViewModel.cs ← ניהול ניווט
+│   ├── LoginViewModel.cs
+│   ├── RegisterViewModel.cs
+│   ├── DashboardViewModel.cs
+│   ├── DataViewModel.cs ← ViewModel לנתונים שלך
+│   └── AdminViewModel.cs
+│
+├── Views/               ← מסכי XAML
+│   ├── MainWindow.xaml
+│   ├── LoginView.xaml
+│   ├── RegisterView.xaml
+│   ├── DashboardView.xaml
+│   ├── DataView.xaml    ← מסך הנתונים שלך
+│   └── AdminDashboardView.xaml
+│
+├── Services/            ← שירותים (DB, Auth, Navigation)
+│   ├── DatabaseService.cs  ← חיבור ל-SQLite
+│   ├── AuthService.cs      ← כניסה והרשמה
+│   └── NavigationService.cs
+│
+├── Helpers/
+│   └── RelayCommand.cs  ← ICommand — אל תשנה!
+│
+├── Converters/          ← IValueConverter
+│   ├── BoolToVisibilityConverter.cs   ← מוכן
+│   ├── InverseBoolToVisibilityConverter.cs ← מוכן
+│   ├── StatusToColorConverter.cs      ← מוכן
+│   └── YourConverter.cs               ← TODO: ממש!
+│
+├── Assets/
+│   └── Styles/
+│       ├── Colors.xaml      ← פלטת צבעים — מוכן
+│       ├── DarkTheme.xaml   ← Dark Mode — מוכן
+│       ├── LightTheme.xaml  ← Light Mode — מוכן
+│       └── AppStyles.xaml   ← סגנונות גלובליים — מוכן
+│
+├── Assets/schema.sql    ← הגדרת מסד הנתונים — TODO!
+├── App.xaml             ← הגדרות גלובליות — כמעט מוכן
+└── MainWindow.xaml      ← חלון ראשי — כמעט מוכן</pre>
+
+<hr>
+
+<h2>🗺️ TODO לפי Units — סדר המימוש</h2>
+
+<h3>Unit 1 — Layout (פרק 2)</h3>
+<ul class="checklist">
+  <li><code>MainWindow.xaml</code> — השלם את שלד ה-DockPanel</li>
+  <li><code>DashboardView.xaml</code> — בנה את קלפי הסיכום</li>
+  <li><code>DataView.xaml</code> — הגדר עמודות DataGrid לפי המודל שלך</li>
+</ul>
+
+<h3>Unit 2 — Data Binding (פרק 4)</h3>
+<ul class="checklist">
+  <li><code>LoginView.xaml</code> — חבר TextBox לUsername ב-ViewModel</li>
+  <li><code>RegisterView.xaml</code> — גבול אדום על שגיאות, hint text</li>
+  <li><code>DataView.xaml</code> — חבר טופס הוספה ל-ViewModel</li>
+</ul>
+
+<h3>Unit 3 — MVVM (פרק 5)</h3>
+<ul class="checklist">
+  <li><code>LoginViewModel.cs</code> — RelayCommand עם CanExecute</li>
+  <li><code>RegisterViewModel.cs</code> — ולידציה + Disabled כפתור</li>
+  <li><code>DataViewModel.cs</code> — CRUD Commands</li>
+</ul>
+
+<h3>Unit 4 — SQLite (פרק 6)</h3>
+<ul class="checklist">
+  <li><code>schema.sql</code> — הגדר טבלה ראשית</li>
+  <li><code>DatabaseService.cs</code> — ממש GetAllItems, AddItem, UpdateItem, DeleteItem</li>
+  <li><code>DataViewModel.cs</code> — חבר ל-DatabaseService</li>
+</ul>
+
+<h3>Unit 5 — IValueConverter (פרק 4)</h3>
+<ul class="checklist">
+  <li><code>YourConverter.cs</code> — ממש Converter ייעודי לפרויקט</li>
+  <li>חבר ב-XAML ל-DataGrid</li>
+</ul>
+
+<hr>
+
+<h2>💡 כללי זהב</h2>
+<table>
+  <tr><th>✅ עשה</th><th>❌ אל תעשה</th></tr>
+  <tr><td>קרא TODO לפני שאתה מממש</td><td>מחק TODO לפני שמימשת</td></tr>
+  <tr><td>לוגיקה <strong>תמיד</strong> ב-ViewModel</td><td>לוגיקה ב-Code Behind</td></tr>
+  <tr><td><code>ObservableCollection&lt;T&gt;</code></td><td><code>List&lt;T&gt;</code> לרשימות ב-UI</td></tr>
+  <tr><td><code>DynamicResource</code> לצבעים</td><td><code>StaticResource</code> לצבעי Theme</td></tr>
+  <tr><td><code>using</code> לחיבורי DB</td><td>חיבור פתוח בלי סגירה</td></tr>
+</table>
+
+<hr>
+
+<h2>❓ איך לבקש עזרה נכון</h2>
+<p>כשאתה שואל מורה או AI, כלול תמיד:</p>
+<ol>
+  <li><strong>מה רצית לעשות</strong> — "ניסיתי לגרום לכפתור להיות Disabled"</li>
+  <li><strong>מה קרה בפועל</strong> — "הכפתור תמיד פעיל"</li>
+  <li><strong>הקוד הרלוונטי</strong> — ה-ViewModel + ה-XAML</li>
+  <li><strong>הודעת השגיאה</strong> — מה-Output Window ב-Visual Studio</li>
+</ol>
+
+<p class="footer"><em>WPF Masterclass — פרויקט סיום | מרץ 2026</em></p>
+
+</div>
+</body>
+</html>

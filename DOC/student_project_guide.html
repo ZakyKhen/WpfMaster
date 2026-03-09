@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>מדריך פרויקט הגמר — WPF Masterclass</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1a1a2e;
+  background: #f8f9fa;
+  direction: rtl;
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 48px 56px;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  font-size: 32px;
+  color: #0984E3;
+  border-bottom: 3px solid #0984E3;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+.subtitle { color: #636E72; font-size: 16px; margin-bottom: 32px; }
+h2 {
+  font-size: 22px;
+  color: #2D3436;
+  border-bottom: 2px solid #DFE6E9;
+  padding-bottom: 6px;
+  margin: 40px 0 16px;
+}
+h3 { font-size: 17px; color: #2D3436; margin: 24px 0 10px; }
+h4 { font-size: 15px; color: #0984E3; margin: 20px 0 8px; }
+
+/* ===== INLINE CODE ===== */
+code {
+  background: #EBF5FB;
+  color: #0984E3;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 13px;
+}
+
+/* ===== CODE BLOCKS ===== */
+.code-wrap {
+  margin: 14px 0 22px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #3d3d5c;
+  direction: ltr;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #313244;
+  padding: 5px 14px;
+  direction: ltr;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-r { background: #F38BA8; }
+.dot-y { background: #F9E2AF; }
+.dot-g { background: #A6E3A1; }
+.lang-lbl {
+  color: #CDD6F4;
+  margin-left: auto;
+  font-family: 'Cascadia Code','Consolas',monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+pre.cb {
+  background: #1E1E2E;
+  color: #CDD6F4;
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  font-family: 'Cascadia Code','Consolas','Courier New',monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  direction: ltr;
+  text-align: left;
+  border-left: 3px solid #89B4FA;
+}
+/* Syntax colors */
+.kw  { color: #CBA6F7; }
+.kw2 { color: #89DCEB; }
+.tp  { color: #89B4FA; }
+.cl  { color: #89B4FA; }
+.mt  { color: #89B4FA; }
+.st  { color: #A6E3A1; }
+.nm  { color: #FAB387; }
+.cm  { color: #6C7086; font-style: italic; }
+.at  { color: #89B4FA; }
+.tg  { color: #F38BA8; }
+.vl  { color: #A6E3A1; }
+.sk  { color: #CBA6F7; }
+.stp { color: #89DCEB; }
+.sst { color: #A6E3A1; }
+
+/* ===== TABLES ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 22px;
+  font-size: 14px;
+}
+th {
+  background: #0984E3;
+  color: #fff;
+  padding: 10px 12px;
+  text-align: right;
+  font-weight: 600;
+}
+td { padding: 9px 12px; border-bottom: 1px solid #DFE6E9; }
+tr:nth-child(even) td { background: #f0f6ff; }
+tr:hover td { background: #e8f4fd; }
+
+/* mapping table special */
+.map-tbl th { background: #2D3436; }
+.map-tbl td:first-child { font-weight: 600; }
+
+/* ===== BOXES ===== */
+.tip {
+  background: #EBF5FB;
+  border-right: 4px solid #0984E3;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.warn {
+  background: #FEF9E7;
+  border-right: 4px solid #FDCB6E;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.err-box {
+  background: #FDEDEC;
+  border-right: 4px solid #D63031;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.success-box {
+  background: #EAFAF1;
+  border-right: 4px solid #00B894;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.intro-box {
+  background: linear-gradient(135deg, #EBF5FB, #E8F8F5);
+  border: 1px solid #AED6F1;
+  border-right: 5px solid #0984E3;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+}
+
+/* ===== SECTION CARD ===== */
+.proj-card {
+  border: 1px solid #DFE6E9;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-right: 4px solid #0984E3;
+}
+.proj-card h4 { margin-top: 0; }
+
+/* ===== LISTS ===== */
+ul, ol { padding-right: 24px; margin: 8px 0; }
+li { margin-bottom: 4px; }
+
+/* ===== DIVIDER ===== */
+hr { border: none; border-top: 2px solid #DFE6E9; margin: 32px 0; }
+
+/* ===== SCORE BARS ===== */
+.score-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.score-label { min-width: 120px; font-size: 13px; font-weight: 600; }
+.score-bar { height: 18px; border-radius: 9px; display: flex; align-items: center; padding: 0 8px; color: #fff; font-size: 11px; font-weight: bold; }
+
+/* ===== FOLDER TREE ===== */
+pre.tree {
+  background: #0d1117;
+  color: #c9d1d9;
+  padding: 20px 24px;
+  border-radius: 8px;
+  font-family: 'Cascadia Code','Consolas',monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  direction: ltr;
+  text-align: left;
+  border-left: 3px solid #F9E2AF;
+  margin: 14px 0 22px;
+}
+.tr-dir  { color: #F9E2AF; font-weight: bold; }
+.tr-file { color: #c9d1d9; }
+.tr-imp  { color: #A6E3A1; }
+.tr-cmt  { color: #6C7086; font-style: italic; }
+
+/* ===== LEGEND ===== */
+.legend {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: #f0f6ff;
+  border: 1px solid #AED6F1;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  color: #636E72;
+  font-size: 12px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid #DFE6E9;
+}
+
+/* ===== PRINT ===== */
+@media print {
+  body { background: #fff; }
+  .page { padding: 20px; max-width: 100%; }
+  .code-wrap { break-inside: avoid; }
+  .proj-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ===== HEADER ===== -->
+<h1>🎓 מדריך פרויקט הגמר — WPF Masterclass</h1>
+<div class="subtitle">מדריך מלא ומפורט לתלמיד</div>
+
+<div class="intro-box">
+  <strong>ברוך הבא לפרויקט הגמר שלך!</strong><br>
+  המסמך הזה הוא המפה שלך — הוא מסביר בדיוק מה לעשות, איך לעשות, ולמה כל דרישה חשובה.
+  קרא אותו מהתחלה, חזור אליו בכל פרק, והוא ילווה אותך עד לתוצר הסופי.
+</div>
+
+<!-- ===== PART A ===== -->
+<h2>📌 חלק א' — מבוא ומטרת הפרויקט</h2>
+
+<h3>מה הפרויקט הזה?</h3>
+<p>פרויקט הגמר הוא אפליקציית Desktop אמיתית שתבנה ב-Windows — אפליקציה שאפשר להתקין על מחשב, לפתוח אותה ולהשתמש בה ממש כמו כל תוכנה שאתה מכיר.</p>
+<p>הפרויקט <strong>מתגלגל</strong> — בכל פרק בקורס תוסיף לו שכבה חדשה. בסוף הקורס תהיה לך אפליקציה שלמה, מוכנה להפצה, שתוכל לשים בתיק העבודות (Portfolio) שלך.</p>
+
+<h3>מה תלמד דרך הפרויקט?</h3>
+<table>
+  <tr><th>טכנולוגיה</th><th>מה זה אומר בפועל</th></tr>
+  <tr><td><strong>WPF</strong></td><td>הטכנולוגיה לבניית ממשקי Windows מודרניים</td></tr>
+  <tr><td><strong>.NET 9</strong></td><td>הפלטפורמה של Microsoft לפיתוח C#</td></tr>
+  <tr><td><strong>XAML</strong></td><td>השפה לתיאור המסכים — כמו HTML אבל ל-Windows</td></tr>
+  <tr><td><strong>MVVM</strong></td><td>דרך ארגון מקצועית להפרדת לוגיקה מעיצוב</td></tr>
+  <tr><td><strong>Data Binding</strong></td><td>חיבור אוטומטי בין הנתונים למסך</td></tr>
+  <tr><td><strong>SQLite</strong></td><td>מסד נתונים מקומי שנשמר בקובץ אחד</td></tr>
+  <tr><td><strong>ADO.NET</strong></td><td>הדרך של C# לדבר עם מסד הנתונים</td></tr>
+</table>
+
+<h3>מה תביא בסוף?</h3>
+<ul>
+  <li>מסך כניסה והרשמה עם ולידציה</li>
+  <li>Dashboard אישי עם ברכה דינמית</li>
+  <li>ניהול נתונים מלא (CRUD)</li>
+  <li>מסך אדמין לניהול משתמשים</li>
+  <li>עיצוב מודרני עם Dark Mode</li>
+  <li>מסד נתונים SQLite פעיל</li>
+</ul>
+
+<hr>
+
+<!-- ===== PART B ===== -->
+<h2>🎯 חלק ב' — בחירת הפרויקט שלך</h2>
+<p>לפניך 20 אפשרויות פרויקט. <strong>בחר אחת</strong> — את הפרויקט שהכי מעניין אותך, כי תעבוד עליו לאורך כל הקורס.</p>
+
+<h3>קטגוריה א' — פרויקטים עסקיים/מקצועיים</h3>
+
+<div class="proj-card">
+  <h4>1. 🏪 מערכת ניהול חנות — <code>StoreManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> אפליקציה לניהול מלאי ומכירות בחנות קטנה. המנהל רואה כמה יש ממכל מוצר, מוסיף מוצרים חדשים ומעדכן כמויות.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | Dashboard יומי | ניהול מוצרים (CRUD) | ניהול קטגוריות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> <code>IValueConverter</code> כמות → צבע (אדום/כתום/ירוק) | מחיר → פורמט "₪ 99.90" | <code>ObservableCollection&lt;Product&gt;</code></p>
+</div>
+
+<div class="proj-card">
+  <h4>2. 📚 מערכת ניהול ספרייה — <code>LibraryApp.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול השאלת ספרים. הספרן רואה אילו ספרים פנויים ואיזה מושאלים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | קטלוג ספרים | ניהול השאלות | פרופיל חבר | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס → אייקון (✅/📖/🔒) | ימים לפני החזרה → צבע | <code>WrapPanel</code> לרשת ספרים</p>
+</div>
+
+<div class="proj-card">
+  <h4>3. 🏋️ מערכת ניהול מכון כושר — <code>GymManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול חברי מכון כושר, מנויים ושיעורים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | פרופיל חבר | ניהול מנויים | לוח שיעורים | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> תאריך פקיעת מנוי → צבע | "נותרו X ימים" | Dark Mode כברירת מחדל</p>
+</div>
+
+<div class="proj-card">
+  <h4>4. 🏨 מערכת הזמנות מלון — <code>HotelBooking.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול חדרים ואורחים. הקבלן רואה מפת חדרים, מוסיף הזמנות.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | מפת חדרים | הוספת הזמנה | פרופיל אורח | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס חדר → צבע (ירוק/אדום/כתום) | Grid מורכב | ולידציה תאריכים</p>
+</div>
+
+<div class="proj-card">
+  <h4>5. 🏥 ניהול קליניקה — <code>ClinicManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול תורים, מטופלים ורופאים בקליניקה פרטית.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | יומן תורים | רישום מטופל | היסטוריית ביקורים | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ת"ז → בדיקת תקינות | תאריך לידה → גיל מחושב | ולידציה תור עתידי</p>
+</div>
+
+<div class="proj-card">
+  <h4>6. 🏫 מערכת ניהול כיתה — <code>ClassManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול ציונים, נוכחות ומשימות בית ספריות.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה (תלמיד/מורה/מנהל) | ציוני כיתה | הזנת ציונים | פרופיל תלמיד | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ציון → אות (90-100=A) | ממוצע → צבע | <code>ObservableCollection</code></p>
+</div>
+
+<div class="proj-card">
+  <h4>7. 🚗 מערכת ניהול מוסך — <code>GarageManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול תיקוני רכבים, לקוחות וחלפים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | רשימת רכבים | פרטי תיקון | היסטוריית לקוח | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס תיקון → צבע+אייקון | חישוב עלות אוטומטי | ולידציה לוחית רישוי</p>
+</div>
+
+<div class="proj-card">
+  <h4>8. 📦 מנהל משימות לצוות — <code>TaskFlow.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול פרויקטים בסגנון Kanban — עמודות "לביצוע", "בתהליך", "הושלם".</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | לוח Kanban | יצירת משימה | פרופיל חבר | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> עדיפות → צבע (🔴/🟡/🟢) | ימים ליעד → "פג תוקף!" | <code>WrapPanel</code></p>
+</div>
+
+<div class="proj-card">
+  <h4>9. 🍽️ מערכת הזמנות מסעדה — <code>RestaurantOrder.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול שולחנות, הזמנות ותפריט.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | מפת שולחנות | הזמנה פעילה | ניהול תפריט | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס שולחן → צבע | חישוב סכום בזמן אמת | Dark Mode | Grid מורכב</p>
+</div>
+
+<div class="proj-card">
+  <h4>10. 🏠 מערכת ניהול נכסים — <code>RealEstate.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול נכסים להשכרה, שוכרים ותשלומים חודשיים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | רשימת נכסים | פרופיל שוכר | מעקב תשלומים | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס תשלום → צבע (✅/⚠️/🔴) | אחוז תפוסה → Progress Bar | ולידציה תאריכי חוזה</p>
+</div>
+
+<h3>קטגוריה ב' — פרויקטים לפי תחומי עניין (כיתה י')</h3>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>11. 🎮 מעקב משחקי וידאו — <code>GameLibrary.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול ספריית המשחקים האישית — מה שיחקת, מה בתור, כמה שעות.</p>
+  <p><strong>מסכים:</strong> דף פתיחה (Dark) | כניסה/הרשמה | ספריית משחקים | פרופיל משחק | סטטיסטיקות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ציון → כוכבים ⭐ | סטטוס → אייקון (🎮/⏳/💤) | Dark Mode חובה</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>12. 🎵 מנהל פלייליסטים — <code>MusicManager.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול שירים ופלייליסטים בסגנון Spotify.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | הספרייה | עריכת פלייליסט | חיפוש | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> שניות → <code>mm:ss</code> | <code>ObservableCollection&lt;Song&gt;</code> | Dark Mode</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>13. ⚽ מעקב ליגת כדורגל — <code>FootballLeague.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול ליגת כדורגל עם טבלת דירוג חיה.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | טבלת דירוג | הזנת תוצאות | פרופיל קבוצה | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> עמדה → צבע (ירוק/אדום) | חישוב נקודות בזמן אמת | <code>ObservableCollection</code></p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>14. 📱 מנהל רשתות חברתיות — <code>SocialTracker.Wpf</code></h4>
+  <p><strong>תיאור:</strong> לוח בקרה אישי למעקב חשבונות, פוסטים ויעדי צמיחה.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | Dashboard | יומן פוסטים | יעדי צמיחה | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> אחוז יעד → Progress Bar | פלטפורמה → אייקון (📸/🐦/▶️)</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>15. 🎬 מנהל סרטים וסדרות — <code>WatchList.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול "רוצה לראות", "ראיתי" ודירוגים אישיים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | ספריית צפייה | פרופיל פריט | סטטיסטיקות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ציון → כוכבים+צבע | סטטוס → אייקון (✅/⏳/🔖) | Dark Mode</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>16. 💪 מעקב אחר אימונים — <code>FitnessLog.Wpf</code></h4>
+  <p><strong>תיאור:</strong> תיעוד אימונים, תרגילים ומעקב התקדמות.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | יומן שבועי | הוספת אימון | גרף התקדמות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> עצימות → צבע (כחול/כתום/אדום) | חישוב קלוריות | ולידציה ערכים חיוביים</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>17. 📖 מנהל ספרים — <code>BookShelf.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול ספרים שקראת, קוראת ורוצה לקרוא + ציטוטים מועדפים.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | מדף ספרים | פרופיל ספר | סטטיסטיקות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> עמוד נוכחי/סה"כ → Progress Bar | <code>TwoWay Binding</code> לציטוטים</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>18. 🧑‍🎓 מנהל משימות בית ספריות — <code>SchoolPlanner.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול שיעורי בית, מבחנים ומשימות לפי מקצוע.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | לוח השבוע | הוספת משימה | ארכיון | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ימים להגשה → צבע | עדיפות → אייקון (🔴/🟡/🟢) | ObservableCollection ממוינת</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>19. 🐾 מנהל חיות מחמד — <code>PetCare.Wpf</code></h4>
+  <p><strong>תיאור:</strong> ניהול תרופות, חיסונים וביקורות וטרינר.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | פרופיל חיה | יומן תרופות | תזכורות | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> ימים לתרופה → צבע+אזהרה | תאריך לידה → גיל מחושב</p>
+</div>
+
+<div class="proj-card" style="border-right-color:#CBA6F7">
+  <h4>20. 🌍 מנהל נסיעות — <code>TravelPlanner.Wpf</code></h4>
+  <p><strong>תיאור:</strong> תכנון טיולים, ניהול יעדים ו-Bucket List.</p>
+  <p><strong>מסכים:</strong> דף פתיחה | כניסה/הרשמה | רשימת יעדים | פרטי יעד | תקציב | AdminDashboard</p>
+  <p><strong>דגשים טכניים:</strong> סטטוס → אייקון (✈️/🌟/📅) | תקציב → Progress Bar | ולידציה תאריכים</p>
+</div>
+
+<!-- MAPPING TABLE -->
+<h3>טבלת מיפוי טכני — כל 20 הפרויקטים</h3>
+
+<div class="legend">
+  <div class="legend-item"><strong>✅✅</strong> יישום עמוק ומאתגר — ניקוד גבוה</div>
+  <div class="legend-item"><strong>✅</strong> בסיסי — נדרש לציון מלא</div>
+  <div class="legend-item"><strong>➖</strong> לא מרכזי — אפשרי כבונוס</div>
+</div>
+
+<table class="map-tbl">
+  <tr><th>#</th><th>פרויקט</th><th>Grid מורכב</th><th>IValueConverter</th><th>3 רמות הרשאה</th><th>חיפוש וסינון</th><th>Dark Mode</th></tr>
+  <tr><td>1</td><td>🏪 StoreManager</td><td>✅</td><td>✅✅ (מחיר+מלאי)</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr><td>2</td><td>📚 LibraryApp</td><td>✅</td><td>✅✅ (זמינות+פיגור)</td><td>✅</td><td>✅✅</td><td>➖</td></tr>
+  <tr><td>3</td><td>🏋️ GymManager</td><td>✅</td><td>✅✅ (מנוי+ימים)</td><td>✅</td><td>✅</td><td>✅✅</td></tr>
+  <tr><td>4</td><td>🏨 HotelBooking</td><td>✅✅</td><td>✅✅ (חדר+סכום)</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr><td>5</td><td>🏥 ClinicManager</td><td>✅</td><td>✅✅ (ת"ז+גיל)</td><td>✅</td><td>✅</td><td>➖</td></tr>
+  <tr><td>6</td><td>🏫 ClassManager</td><td>✅</td><td>✅✅ (ציון→אות+צבע)</td><td>✅✅</td><td>✅</td><td>➖</td></tr>
+  <tr><td>7</td><td>🚗 GarageManager</td><td>✅</td><td>✅✅ (סטטוס+עלות)</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr><td>8</td><td>📦 TaskFlow</td><td>✅</td><td>✅✅ (עדיפות+ימים)</td><td>✅</td><td>✅</td><td>✅✅</td></tr>
+  <tr><td>9</td><td>🍽️ RestaurantOrder</td><td>✅✅</td><td>✅✅ (שולחן+סכום)</td><td>✅</td><td>✅</td><td>✅✅</td></tr>
+  <tr><td>10</td><td>🏠 RealEstate</td><td>✅</td><td>✅✅ (תשלום+תפוסה)</td><td>✅</td><td>✅✅</td><td>✅</td></tr>
+  <tr><td>11</td><td>🎮 GameLibrary</td><td>✅</td><td>✅✅ (ציון→⭐+סטטוס)</td><td>✅</td><td>✅✅</td><td>✅✅</td></tr>
+  <tr><td>12</td><td>🎵 MusicManager</td><td>✅</td><td>✅✅ (שניות→mm:ss)</td><td>✅</td><td>✅✅</td><td>✅✅</td></tr>
+  <tr><td>13</td><td>⚽ FootballLeague</td><td>✅✅</td><td>✅✅ (עמדה+שערים)</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr><td>14</td><td>📱 SocialTracker</td><td>✅</td><td>✅✅ (יעד+פלטפורמה)</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  <tr><td>15</td><td>🎬 WatchList</td><td>✅</td><td>✅✅ (ציון→⭐+סטטוס)</td><td>✅</td><td>✅✅</td><td>✅✅</td></tr>
+  <tr><td>16</td><td>💪 FitnessLog</td><td>✅</td><td>✅✅ (עצימות+קלוריות)</td><td>✅</td><td>✅</td><td>✅✅</td></tr>
+  <tr><td>17</td><td>📖 BookShelf</td><td>✅</td><td>✅✅ (עמודים→%)</td><td>✅</td><td>✅✅</td><td>➖</td></tr>
+  <tr><td>18</td><td>🧑‍🎓 SchoolPlanner</td><td>✅</td><td>✅✅ (ימים+עדיפות)</td><td>✅</td><td>✅</td><td>➖</td></tr>
+  <tr><td>19</td><td>🐾 PetCare</td><td>✅</td><td>✅✅ (גיל+תזכורת)</td><td>✅</td><td>✅</td><td>➖</td></tr>
+  <tr><td>20</td><td>🌍 TravelPlanner</td><td>✅</td><td>✅✅ (סטטוס+תקציב)</td><td>✅</td><td>✅✅</td><td>✅</td></tr>
+</table>
+
+<hr>
+
+<!-- ===== PART C ===== -->
+<h2>🔧 חלק ג' — דרישות חובה לכל פרויקט</h2>
+
+<h3>3.1 המסכים — מה חייב להיות בכל מסך</h3>
+
+<h4>דף פתיחה — <code>MainPage.xaml</code></h4>
+<p><strong>למה חשוב:</strong> זה הרושם הראשון. חייב להיות מזמין ומקצועי.</p>
+<ul>
+  <li>לוגו או כותרת מעוצבת של האפליקציה</li>
+  <li><strong>שני כפתורים בלבד:</strong> "כניסה" ו-"הרשמה" — מעוצבים ומרווחים</li>
+  <li>רקע עם צבע / תמונה / גרדיאנט (לא לבן ריק)</li>
+  <li><code>HorizontalAlignment="Center"</code> ו-<code>VerticalAlignment="Center"</code> לכפתורים</li>
+</ul>
+<div class="tip">💡 <strong>טיפ:</strong> אל תשים יותר מדי דברים בדף הפתיחה. פשטות = מקצועיות.</div>
+
+<h4>דף הרשמה — <code>RegisterView.xaml</code></h4>
+<ul>
+  <li>שדות: שם משתמש, אימייל, סיסמה, אישור סיסמה</li>
+  <li><strong>ולידציה בזמן אמת</strong> על כל שדה — לא רק בלחיצת "שלח"</li>
+  <li><strong>אייקון עין</strong> להצגת/הסתרת הסיסמה</li>
+  <li>כפתור "הרשמה" <strong>כבוי (Disabled)</strong> עד שכל הולידציה עוברת</li>
+</ul>
+<table>
+  <tr><th>שדה</th><th>כלל</th></tr>
+  <tr><td>שם משתמש</td><td>לפחות 3 תווים, ללא רווחים</td></tr>
+  <tr><td>אימייל</td><td>פורמט תקין (@ ונקודה)</td></tr>
+  <tr><td>סיסמה</td><td>לפחות 6 תווים, לפחות ספרה אחת</td></tr>
+  <tr><td>אישור סיסמה</td><td>זהה לשדה הסיסמה</td></tr>
+</table>
+
+<h4>דף כניסה — <code>LoginView.xaml</code></h4>
+<ul>
+  <li>שדות: שם משתמש + סיסמה</li>
+  <li>אייקון עין לסיסמה</li>
+  <li>הודעת שגיאה <strong>OneWay</strong> — מהלוגיקה למסך</li>
+  <li>כפתור "כניסה" כבוי כשהשדות ריקים</li>
+</ul>
+
+<h4>Dashboard — <code>Dashboard.xaml</code></h4>
+<ul>
+  <li><strong>ברכה דינמית לפי שעה:</strong> "בוקר טוב [שם]" / "צהריים טובים [שם]" / "ערב טוב [שם]"</li>
+  <li><strong>תפריט צד (Sidebar) דינמי לפי תפקיד</strong> — Admin רואה אפשרויות נוספות</li>
+  <li>סיכום מהיר של נתוני הפרויקט</li>
+  <li>כפתור החלפת Dark/Light Mode ב-Header</li>
+</ul>
+
+<h4>AdminDashboard — <code>AdminDashboard.xaml</code></h4>
+<ul>
+  <li><strong>טבלת משתמשים</strong> עם: שם, אימייל, תפקיד, תאריך הצטרפות</li>
+  <li><strong>CRUD מלא:</strong> כפתורי הוסף / ערוך / מחק לכל שורה</li>
+  <li><strong>שדה חיפוש</strong> שמסנן בזמן אמת (TwoWay Binding)</li>
+  <li>Dropdown לסינון לפי תפקיד</li>
+  <li>Dialog אישור לפני מחיקה</li>
+</ul>
+
+<hr>
+
+<h3>3.2 Layout — כללי הפריסה</h3>
+
+<h4>DockPanel — המבנה הכללי</h4>
+<p><strong>למה חשוב:</strong> DockPanel נותן לאפליקציה מבנה קבוע ועקבי כמו כל תוכנה מקצועית.</p>
+
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- MainWindow.xaml — שלד הבסיס של כל חלון --&gt;</span>
+<span class="tg">&lt;DockPanel</span> <span class="at">LastChildFill</span>=<span class="vl">"True"</span><span class="tg">&gt;</span>
+
+    <span class="cm">&lt;!-- Header — תמיד למעלה --&gt;</span>
+    <span class="tg">&lt;Border</span> <span class="at">DockPanel.Dock</span>=<span class="vl">"Top"</span> <span class="at">Background</span>=<span class="vl">"{DynamicResource AccentBrush}"</span> <span class="at">Padding</span>=<span class="vl">"16,8"</span><span class="tg">&gt;</span>
+        <span class="tg">&lt;Grid&gt;</span>
+            <span class="tg">&lt;Grid.ColumnDefinitions&gt;</span>
+                <span class="tg">&lt;ColumnDefinition</span> <span class="at">Width</span>=<span class="vl">"Auto"</span><span class="tg">/&gt;</span>  <span class="cm">&lt;!-- לוגו --&gt;</span>
+                <span class="tg">&lt;ColumnDefinition</span> <span class="at">Width</span>=<span class="vl">"*"</span><span class="tg">/&gt;</span>      <span class="cm">&lt;!-- רווח --&gt;</span>
+                <span class="tg">&lt;ColumnDefinition</span> <span class="at">Width</span>=<span class="vl">"Auto"</span><span class="tg">/&gt;</span>  <span class="cm">&lt;!-- כפתורים --&gt;</span>
+            <span class="tg">&lt;/Grid.ColumnDefinitions&gt;</span>
+            <span class="tg">&lt;TextBlock</span> <span class="at">Grid.Column</span>=<span class="vl">"0"</span> <span class="at">Text</span>=<span class="vl">"🏪 שם האפליקציה"</span> <span class="at">Foreground</span>=<span class="vl">"White"</span> <span class="at">FontSize</span>=<span class="vl">"20"</span><span class="tg">/&gt;</span>
+            <span class="tg">&lt;Button</span> <span class="at">Grid.Column</span>=<span class="vl">"2"</span> <span class="at">Content</span>=<span class="vl">"🌙"</span> <span class="at">Command</span>=<span class="vl">"{Binding ToggleThemeCommand}"</span><span class="tg">/&gt;</span>
+        <span class="tg">&lt;/Grid&gt;</span>
+    <span class="tg">&lt;/Border&gt;</span>
+
+    <span class="cm">&lt;!-- Footer — תמיד למטה (לפני ה-Content!) --&gt;</span>
+    <span class="tg">&lt;Border</span> <span class="at">DockPanel.Dock</span>=<span class="vl">"Bottom"</span> <span class="at">Padding</span>=<span class="vl">"16,4"</span><span class="tg">&gt;</span>
+        <span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"גרסה 1.0 | 2025"</span> <span class="at">HorizontalAlignment</span>=<span class="vl">"Center"</span> <span class="at">FontSize</span>=<span class="vl">"12"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;/Border&gt;</span>
+
+    <span class="cm">&lt;!-- Sidebar — צד שמאל --&gt;</span>
+    <span class="tg">&lt;Border</span> <span class="at">DockPanel.Dock</span>=<span class="vl">"Left"</span> <span class="at">Width</span>=<span class="vl">"200"</span><span class="tg">&gt;</span>
+        <span class="tg">&lt;ItemsControl</span> <span class="at">ItemsSource</span>=<span class="vl">"{Binding NavItems}"</span> <span class="at">Margin</span>=<span class="vl">"8"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;/Border&gt;</span>
+
+    <span class="cm">&lt;!-- Content — ממלא את כל הנותר (LastChildFill) --&gt;</span>
+    <span class="tg">&lt;ContentControl</span> <span class="at">Content</span>=<span class="vl">"{Binding CurrentView}"</span> <span class="at">Margin</span>=<span class="vl">"16"</span><span class="tg">/&gt;</span>
+
+<span class="tg">&lt;/DockPanel&gt;</span></pre>
+</div>
+
+<h4>ריווחים — כלל ה-8</h4>
+<p><strong>כלל חובה:</strong> כל <code>Margin</code> ו-<code>Padding</code> חייבים להיות כפולות של 8.</p>
+<table>
+  <tr><th>ערך</th><th>שימוש</th></tr>
+  <tr><td><code>4</code></td><td>ריווח זעיר — בין אייקון לטקסט</td></tr>
+  <tr><td><code>8</code></td><td>ריווח קטן — בין שדות</td></tr>
+  <tr><td><code>16</code></td><td>ריווח רגיל — בין קבוצות</td></tr>
+  <tr><td><code>24</code></td><td>ריווח גדול — בין אזורים</td></tr>
+  <tr><td><code>32</code></td><td>ריווח חיצוני של הדף</td></tr>
+</table>
+<div class="err-box">❌ <strong>אסור:</strong> <code>Margin="5"</code>, <code>Margin="13"</code>, <code>Margin="7"</code></div>
+<div class="success-box">✅ <strong>מותר:</strong> <code>Margin="8"</code>, <code>Margin="16,8,16,8"</code></div>
+
+<hr>
+
+<h3>3.3 Data Binding — כל 4 הסוגים</h3>
+
+<h4>TwoWay — עדכון בשני הכיוונים</h4>
+<p><strong>מתי:</strong> בכל שדות הטופס שבהם המשתמש מקליד משהו שצריך להישמר.</p>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- LoginView.xaml — המשתמש מקליד ← ViewModel מתעדכן --&gt;</span>
+<span class="tg">&lt;TextBox</span> <span class="at">Text</span>=<span class="vl">"{Binding Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"</span> <span class="tg">/&gt;</span>
+<span class="tg">&lt;PasswordBox</span> <span class="at">x:Name</span>=<span class="vl">"PasswordBox"</span> <span class="tg">/&gt;</span></pre>
+</div>
+<div class="tip">💡 <code>UpdateSourceTrigger=PropertyChanged</code> — גורם לולידציה לעבוד <strong>תוך כדי הקלדה</strong> ולא רק בלחיצת Tab.</div>
+
+<h4>OneWay — מהלוגיקה למסך בלבד</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- Dashboard.xaml — ViewModel שולח, המסך מציג --&gt;</span>
+<span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"{Binding WelcomeMessage, Mode=OneWay}"</span> <span class="at">FontSize</span>=<span class="vl">"24"</span> <span class="tg">/&gt;</span>
+<span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"{Binding ErrorMessage,   Mode=OneWay}"</span> <span class="at">Foreground</span>=<span class="vl">"#D63031"</span> <span class="tg">/&gt;</span>
+<span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"{Binding ResultsCount,   Mode=OneWay}"</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<h4>OneTime — פעם אחת בלבד בטעינה</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- ComboBox עם קטגוריות שנטענות פעם אחת --&gt;</span>
+<span class="tg">&lt;ComboBox</span> <span class="at">ItemsSource</span>=<span class="vl">"{Binding Categories, Mode=OneTime}"</span>
+          <span class="at">SelectedItem</span>=<span class="vl">"{Binding SelectedCategory, Mode=TwoWay}"</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<h4>OneWayToSource — מהמסך למקור בלבד</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- שדה חיפוש — שולח ל-ViewModel בלבד --&gt;</span>
+<span class="tg">&lt;TextBox</span> <span class="at">Text</span>=<span class="vl">"{Binding SearchText, Mode=OneWayToSource,
+               UpdateSourceTrigger=PropertyChanged}"</span>
+         <span class="at">PlaceholderText</span>=<span class="vl">"חפש..."</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<hr>
+
+<h3>3.4 ארכיטקטורת MVVM</h3>
+<p><strong>למה חשוב:</strong> MVVM הוא הסטנדרט בתעשייה. קוד ב-Code Behind = ניקוד פחות.</p>
+<table>
+  <tr><th>שכבה</th><th>אחריות</th><th>מה אסור</th></tr>
+  <tr><td><strong>View (XAML)</strong></td><td>מראה בלבד</td><td>אין לוגיקה</td></tr>
+  <tr><td><strong>ViewModel (C#)</strong></td><td>לוגיקה</td><td>אין TextBox / Button</td></tr>
+  <tr><td><strong>Model (C#)</strong></td><td>נתונים טהורים</td><td>אין קשר ל-UI</td></tr>
+  <tr><td><strong>Service (C#)</strong></td><td>DB / API</td><td>ה-ViewModel קורא לו</td></tr>
+</table>
+
+<h4>INotifyPropertyChanged — תבנית BaseViewModel</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// BaseViewModel.cs — כתוב פעם אחת, ירש לכולם</span>
+<span class="kw">public class</span> <span class="cl">BaseViewModel</span> : <span class="cl">INotifyPropertyChanged</span>
+{
+    <span class="kw">public event</span> <span class="cl">PropertyChangedEventHandler</span>? <span class="nm">PropertyChanged</span>;
+
+    <span class="kw">protected void</span> <span class="mt">OnPropertyChanged</span>([<span class="cl">CallerMemberName</span>] <span class="tp">string</span>? <span class="nm">name</span> = <span class="kw">null</span>)
+        =&gt; <span class="nm">PropertyChanged</span>?.<span class="mt">Invoke</span>(<span class="kw">this</span>, <span class="kw2">new</span> <span class="cl">PropertyChangedEventArgs</span>(<span class="nm">name</span>));
+
+    <span class="kw">protected bool</span> <span class="mt">SetProperty</span>&lt;<span class="tp">T</span>&gt;(<span class="kw">ref</span> <span class="tp">T</span> <span class="nm">field</span>, <span class="tp">T</span> <span class="nm">value</span>,
+        [<span class="cl">CallerMemberName</span>] <span class="tp">string</span>? <span class="nm">name</span> = <span class="kw">null</span>)
+    {
+        <span class="kw">if</span> (<span class="cl">EqualityComparer</span>&lt;<span class="tp">T</span>&gt;.<span class="nm">Default</span>.<span class="mt">Equals</span>(<span class="nm">field</span>, <span class="nm">value</span>)) <span class="kw">return false</span>;
+        <span class="nm">field</span> = <span class="nm">value</span>;
+        <span class="mt">OnPropertyChanged</span>(<span class="nm">name</span>);
+        <span class="kw">return true</span>;
+    }
+}</pre>
+</div>
+
+<h4>LoginViewModel — שימוש ב-BaseViewModel</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// LoginViewModel.cs</span>
+<span class="kw">public class</span> <span class="cl">LoginViewModel</span> : <span class="cl">BaseViewModel</span>
+{
+    <span class="kw">private</span> <span class="tp">string</span> <span class="nm">_username</span> = <span class="tp">string</span>.<span class="nm">Empty</span>;
+    <span class="kw">public</span> <span class="tp">string</span> <span class="nm">Username</span>
+    {
+        <span class="kw">get</span> =&gt; <span class="nm">_username</span>;
+        <span class="kw">set</span>
+        {
+            <span class="mt">SetProperty</span>(<span class="kw">ref</span> <span class="nm">_username</span>, <span class="nm">value</span>); <span class="cm">// מפעיל PropertyChanged אוטומטית</span>
+            <span class="nm">LoginCommand</span>.<span class="mt">RaiseCanExecuteChanged</span>();
+        }
+    }
+}</pre>
+</div>
+
+<h4>RelayCommand — ICommand</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// RelayCommand.cs — כתוב פעם אחת, השתמש בכל מקום</span>
+<span class="kw">public class</span> <span class="cl">RelayCommand</span> : <span class="cl">ICommand</span>
+{
+    <span class="kw">private readonly</span> <span class="cl">Action</span> <span class="nm">_execute</span>;
+    <span class="kw">private readonly</span> <span class="cl">Func</span>&lt;<span class="tp">bool</span>&gt;? <span class="nm">_canExecute</span>;
+
+    <span class="kw">public</span> <span class="cl">RelayCommand</span>(<span class="cl">Action</span> <span class="nm">execute</span>, <span class="cl">Func</span>&lt;<span class="tp">bool</span>&gt;? <span class="nm">canExecute</span> = <span class="kw">null</span>)
+    {
+        <span class="nm">_execute</span> = <span class="nm">execute</span>;
+        <span class="nm">_canExecute</span> = <span class="nm">canExecute</span>;
+    }
+
+    <span class="kw">public bool</span> <span class="mt">CanExecute</span>(<span class="tp">object</span>? <span class="nm">p</span>) =&gt; <span class="nm">_canExecute</span>?.<span class="mt">Invoke</span>() ?? <span class="kw">true</span>;
+    <span class="kw">public void</span> <span class="mt">Execute</span>(<span class="tp">object</span>? <span class="nm">p</span>) =&gt; <span class="nm">_execute</span>();
+    <span class="kw">public void</span> <span class="mt">RaiseCanExecuteChanged</span>() =&gt; <span class="nm">CanExecuteChanged</span>?.<span class="mt">Invoke</span>(<span class="kw">this</span>, <span class="cl">EventArgs</span>.<span class="nm">Empty</span>);
+    <span class="kw">public event</span> <span class="cl">EventHandler</span>? <span class="nm">CanExecuteChanged</span>;
+}</pre>
+</div>
+
+<h4>שימוש ב-ViewModel ו-XAML</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// LoginViewModel.cs</span>
+<span class="kw">public</span> <span class="cl">RelayCommand</span> <span class="nm">LoginCommand</span> { <span class="kw">get</span>; }
+
+<span class="kw">public</span> <span class="cl">LoginViewModel</span>()
+{
+    <span class="nm">LoginCommand</span> = <span class="kw2">new</span> <span class="cl">RelayCommand</span>(
+        <span class="nm">execute</span>:    () =&gt; <span class="mt">DoLogin</span>(),
+        <span class="nm">canExecute</span>: () =&gt; !<span class="tp">string</span>.<span class="mt">IsNullOrWhiteSpace</span>(<span class="nm">Username</span>)
+                       &amp;&amp; !<span class="tp">string</span>.<span class="mt">IsNullOrWhiteSpace</span>(<span class="nm">Password</span>)
+    );
+}</pre>
+</div>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- LoginView.xaml — Command במקום Click --&gt;</span>
+<span class="tg">&lt;Button</span> <span class="at">Content</span>=<span class="vl">"כניסה"</span>
+        <span class="at">Command</span>=<span class="vl">"{Binding LoginCommand}"</span>
+        <span class="at">Style</span>=<span class="vl">"{StaticResource PrimaryButton}"</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<h4>ObservableCollection לעומת List</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// ✅ נכון — המסך מתעדכן אוטומטית</span>
+<span class="kw">public</span> <span class="cl">ObservableCollection</span>&lt;<span class="cl">Product</span>&gt; <span class="nm">Products</span> { <span class="kw">get</span>; } = <span class="kw2">new</span>();
+
+<span class="cm">// ❌ שגוי — המסך לא יודע שהרשימה השתנתה</span>
+<span class="kw">public</span> <span class="cl">List</span>&lt;<span class="cl">Product</span>&gt; <span class="nm">Products</span> { <span class="kw">get</span>; <span class="kw">set</span>; } = <span class="kw2">new</span>();</pre>
+</div>
+
+<hr>
+
+<h3>3.5 ולידציה — 8 כללי חובה</h3>
+<div class="warn">⚠️ <strong>כלל הזהב:</strong> המשתמש לא יכול לשלוח נתונים שגויים. הכפתור כבוי עד שהכל תקין.</div>
+<table>
+  <tr><th>#</th><th>כלל</th><th>הודעת שגיאה</th></tr>
+  <tr><td>1</td><td>שדה ריק</td><td>"שדה זה חובה"</td></tr>
+  <tr><td>2</td><td>שם משתמש — מינימום 3 תווים</td><td>"שם משתמש חייב להכיל לפחות 3 תווים"</td></tr>
+  <tr><td>3</td><td>אימייל — פורמט תקין</td><td>"כתובת אימייל לא תקינה"</td></tr>
+  <tr><td>4</td><td>סיסמה — לפחות 6 תווים + ספרה</td><td>"הסיסמה חלשה מדי"</td></tr>
+  <tr><td>5</td><td>אישור סיסמה — זהה לסיסמה</td><td>"הסיסמאות אינן תואמות"</td></tr>
+  <tr><td>6</td><td>שדות מספריים — ערך חיובי</td><td>"הערך חייב להיות גדול מ-0"</td></tr>
+  <tr><td>7</td><td>תאריכים — הגיוניים</td><td>"תאריך הסיום חייב להיות אחרי תאריך ההתחלה"</td></tr>
+  <tr><td>8</td><td>כפילויות — ללא רשומות זהות</td><td>"פריט עם שם זה כבר קיים"</td></tr>
+</table>
+<p><strong>הצגה ויזואלית:</strong> גבול אדום סביב השדה + הודעת שגיאה 12px מתחת + אייקון ⚠️</p>
+
+<hr>
+
+<h3>3.6 IValueConverter — חובה לפחות 3</h3>
+<table>
+  <tr><th>Converter</th><th>קלט</th><th>פלט</th><th>שימוש</th></tr>
+  <tr><td><code>BoolToVisibilityConverter</code></td><td>true/false</td><td>Visible/Collapsed</td><td>הסתרת אלמנטים</td></tr>
+  <tr><td><code>StatusToColorConverter</code></td><td>מחרוזת סטטוס</td><td>Brush (צבע)</td><td>צביעת שורות</td></tr>
+  <tr><td><code>NumberToStarsConverter</code></td><td>int 1-10</td><td>⭐⭐⭐</td><td>דירוג ויזואלי</td></tr>
+  <tr><td><code>SecondsToTimeConverter</code></td><td>int שניות</td><td>mm:ss</td><td>אורך שיר/וידאו</td></tr>
+  <tr><td><code>DateToDaysRemainingConverter</code></td><td>DateTime</td><td>"נותרו X ימים"</td><td>תאריכי יעד/פקיעה</td></tr>
+</table>
+
+<h4>דוגמה 1 — StatusToColorConverter</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// Converters/StatusToColorConverter.cs</span>
+<span class="kw">public class</span> <span class="cl">StatusToColorConverter</span> : <span class="cl">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">Convert</span>(<span class="tp">object</span> <span class="nm">value</span>, <span class="cl">Type</span> <span class="nm">targetType</span>,
+                          <span class="tp">object</span> <span class="nm">parameter</span>, <span class="cl">CultureInfo</span> <span class="nm">culture</span>)
+    {
+        <span class="kw">return</span> <span class="nm">value</span>?.<span class="mt">ToString</span>() <span class="kw">switch</span>
+        {
+            <span class="st">"active"</span>  =&gt; <span class="kw2">new</span> <span class="cl">SolidColorBrush</span>(<span class="cl">Color</span>.<span class="mt">FromRgb</span>(<span class="nm">0</span>, <span class="nm">184</span>, <span class="nm">148</span>)),  <span class="cm">// ירוק</span>
+            <span class="st">"warning"</span> =&gt; <span class="kw2">new</span> <span class="cl">SolidColorBrush</span>(<span class="cl">Color</span>.<span class="mt">FromRgb</span>(<span class="nm">253</span>, <span class="nm">203</span>, <span class="nm">110</span>)), <span class="cm">// כתום</span>
+            <span class="st">"expired"</span> =&gt; <span class="kw2">new</span> <span class="cl">SolidColorBrush</span>(<span class="cl">Color</span>.<span class="mt">FromRgb</span>(<span class="nm">214</span>, <span class="nm">48</span>, <span class="nm">49</span>)),   <span class="cm">// אדום</span>
+            _         =&gt; <span class="kw2">new</span> <span class="cl">SolidColorBrush</span>(<span class="cl">Colors</span>.<span class="nm">Gray</span>)
+        };
+    }
+
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">ConvertBack</span>(<span class="tp">object</span> <span class="nm">value</span>, <span class="cl">Type</span> <span class="nm">targetType</span>,
+                              <span class="tp">object</span> <span class="nm">parameter</span>, <span class="cl">CultureInfo</span> <span class="nm">culture</span>)
+        =&gt; <span class="kw">throw new</span> <span class="cl">NotImplementedException</span>();
+}</pre>
+</div>
+
+<h4>דוגמה 2 — DateToDaysRemainingConverter</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// Converters/DateToDaysRemainingConverter.cs</span>
+<span class="kw">public class</span> <span class="cl">DateToDaysRemainingConverter</span> : <span class="cl">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">Convert</span>(<span class="tp">object</span> <span class="nm">value</span>, <span class="cl">Type</span> <span class="nm">targetType</span>,
+                          <span class="tp">object</span> <span class="nm">parameter</span>, <span class="cl">CultureInfo</span> <span class="nm">culture</span>)
+    {
+        <span class="kw">if</span> (<span class="nm">value</span> <span class="kw">is not</span> <span class="cl">DateTime</span> <span class="nm">date</span>) <span class="kw">return</span> <span class="st">"—"</span>;
+        <span class="tp">int</span> <span class="nm">days</span> = (<span class="nm">date</span> - <span class="cl">DateTime</span>.<span class="nm">Today</span>).<span class="nm">Days</span>;
+        <span class="kw">return</span> <span class="nm">days</span> <span class="kw">switch</span>
+        {
+            &lt; <span class="nm">0</span>  =&gt; <span class="st">"⛔ פג תוקף!"</span>,
+            <span class="nm">0</span>    =&gt; <span class="st">"⚠️ היום!"</span>,
+            <span class="nm">1</span>    =&gt; <span class="st">"⚠️ מחר"</span>,
+            &lt;= <span class="nm">7</span> =&gt; <span class="st">$"🟡 נותרו {days} ימים"</span>,
+            _    =&gt; <span class="st">$"✅ נותרו {days} ימים"</span>
+        };
+    }
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">ConvertBack</span>(<span class="tp">object</span> <span class="nm">v</span>, <span class="cl">Type</span> <span class="nm">t</span>, <span class="tp">object</span> <span class="nm">p</span>, <span class="cl">CultureInfo</span> <span class="nm">c</span>)
+        =&gt; <span class="kw">throw new</span> <span class="cl">NotImplementedException</span>();
+}</pre>
+</div>
+
+<h4>StatusToColorConverter — שימוש ב-XAML</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- רישום ב-Resources --&gt;</span>
+<span class="tg">&lt;local:StatusToColorConverter</span> <span class="at">x:Key</span>=<span class="vl">"StatusToColor"</span><span class="tg">/&gt;</span>
+
+<span class="cm">&lt;!-- שימוש — צביעת Background של שורה בטבלה --&gt;</span>
+<span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"{Binding Status}"</span>
+           <span class="at">Background</span>=<span class="vl">"{Binding Status, Converter={StaticResource StatusToColor}}"</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<h4>דוגמה 3 — BoolToVisibilityConverter</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// Converters/BoolToVisibilityConverter.cs</span>
+<span class="kw">public class</span> <span class="cl">BoolToVisibilityConverter</span> : <span class="cl">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">Convert</span>(<span class="tp">object</span> <span class="nm">value</span>, <span class="cl">Type</span> <span class="nm">t</span>, <span class="tp">object</span> <span class="nm">p</span>, <span class="cl">CultureInfo</span> <span class="nm">c</span>)
+        =&gt; <span class="nm">value</span> <span class="kw">is true</span> ? <span class="cl">Visibility</span>.<span class="nm">Visible</span> : <span class="cl">Visibility</span>.<span class="nm">Collapsed</span>;
+
+    <span class="kw">public</span> <span class="tp">object</span> <span class="mt">ConvertBack</span>(<span class="tp">object</span> <span class="nm">value</span>, <span class="cl">Type</span> <span class="nm">t</span>, <span class="tp">object</span> <span class="nm">p</span>, <span class="cl">CultureInfo</span> <span class="nm">c</span>)
+        =&gt; <span class="nm">value</span> <span class="kw">is</span> <span class="cl">Visibility</span>.<span class="nm">Visible</span>;
+}</pre>
+</div>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- מוצג רק כש-HasError=true ב-ViewModel --&gt;</span>
+<span class="tg">&lt;TextBlock</span> <span class="at">Text</span>=<span class="vl">"{Binding ErrorMessage}"</span>
+           <span class="at">Foreground</span>=<span class="vl">"#D63031"</span>
+           <span class="at">Visibility</span>=<span class="vl">"{Binding HasError, Converter={StaticResource BoolToVisibility}}"</span> <span class="tg">/&gt;</span></pre>
+</div>
+
+<hr>
+
+<h3>3.7 מסד נתונים SQLite + ADO.NET</h3>
+
+<h4>טבלת Users — חובה לכל פרויקט</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">SQL</span></div>
+  <pre class="cb"><span class="cm">-- schema.sql — הרץ פעם אחת ליצירת ה-DB</span>
+<span class="sk">CREATE TABLE IF NOT EXISTS</span> <span class="cl">Users</span> (
+    <span class="nm">Id</span>           <span class="stp">INTEGER</span> <span class="sk">PRIMARY KEY AUTOINCREMENT</span>,
+    <span class="nm">Username</span>     <span class="stp">TEXT</span>    <span class="sk">NOT NULL UNIQUE</span>,
+    <span class="nm">Email</span>        <span class="stp">TEXT</span>    <span class="sk">NOT NULL</span>,
+    <span class="nm">PasswordHash</span> <span class="stp">TEXT</span>    <span class="sk">NOT NULL</span>,
+    <span class="nm">Role</span>         <span class="stp">TEXT</span>    <span class="sk">NOT NULL DEFAULT</span> <span class="sst">'User'</span>,  <span class="cm">-- 'Admin' / 'User' / 'Guest'</span>
+    <span class="nm">CreatedAt</span>    <span class="stp">DATETIME</span> <span class="sk">DEFAULT</span> <span class="nm">CURRENT_TIMESTAMP</span>
+);</pre>
+</div>
+
+<h4>Connected Mode — הוספת רשומה</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// Services/DatabaseService.cs</span>
+<span class="kw">public void</span> <span class="mt">AddUser</span>(<span class="cl">User</span> <span class="nm">user</span>)
+{
+    <span class="kw">using var</span> <span class="nm">connection</span> = <span class="kw2">new</span> <span class="cl">SqliteConnection</span>(<span class="nm">_connectionString</span>);
+    <span class="nm">connection</span>.<span class="mt">Open</span>(); <span class="cm">// פתח</span>
+
+    <span class="kw">var</span> <span class="nm">cmd</span> = <span class="nm">connection</span>.<span class="mt">CreateCommand</span>();
+    <span class="nm">cmd</span>.<span class="nm">CommandText</span> = <span class="st">@"
+        INSERT INTO Users (Username, Email, PasswordHash, Role)
+        VALUES ($username, $email, $hash, $role)"</span>;
+
+    <span class="nm">cmd</span>.<span class="nm">Parameters</span>.<span class="mt">AddWithValue</span>(<span class="st">"$username"</span>, <span class="nm">user</span>.<span class="nm">Username</span>);
+    <span class="nm">cmd</span>.<span class="nm">Parameters</span>.<span class="mt">AddWithValue</span>(<span class="st">"$email"</span>,    <span class="nm">user</span>.<span class="nm">Email</span>);
+    <span class="nm">cmd</span>.<span class="nm">Parameters</span>.<span class="mt">AddWithValue</span>(<span class="st">"$hash"</span>,     <span class="nm">user</span>.<span class="nm">PasswordHash</span>);
+    <span class="nm">cmd</span>.<span class="nm">Parameters</span>.<span class="mt">AddWithValue</span>(<span class="st">"$role"</span>,     <span class="nm">user</span>.<span class="nm">Role</span>);
+    <span class="nm">cmd</span>.<span class="mt">ExecuteNonQuery</span>(); <span class="cm">// בצע</span>
+} <span class="cm">// using סוגר אוטומטית</span></pre>
+</div>
+
+<h4>Disconnected Mode — טעינת רשימה</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// Services/DatabaseService.cs</span>
+<span class="kw">public</span> <span class="cl">List</span>&lt;<span class="cl">User</span>&gt; <span class="mt">GetAllUsers</span>()
+{
+    <span class="kw">var</span> <span class="nm">users</span> = <span class="kw2">new</span> <span class="cl">List</span>&lt;<span class="cl">User</span>&gt;();
+    <span class="kw">using var</span> <span class="nm">connection</span> = <span class="kw2">new</span> <span class="cl">SqliteConnection</span>(<span class="nm">_connectionString</span>);
+    <span class="nm">connection</span>.<span class="mt">Open</span>();
+
+    <span class="kw">var</span> <span class="nm">cmd</span> = <span class="nm">connection</span>.<span class="mt">CreateCommand</span>();
+    <span class="nm">cmd</span>.<span class="nm">CommandText</span> = <span class="st">"SELECT Id, Username, Email, Role FROM Users"</span>;
+
+    <span class="kw">using var</span> <span class="nm">reader</span> = <span class="nm">cmd</span>.<span class="mt">ExecuteReader</span>();
+    <span class="kw">while</span> (<span class="nm">reader</span>.<span class="mt">Read</span>())
+    {
+        <span class="nm">users</span>.<span class="mt">Add</span>(<span class="kw2">new</span> <span class="cl">User</span>
+        {
+            <span class="nm">Id</span>       = <span class="nm">reader</span>.<span class="mt">GetInt32</span>(<span class="nm">0</span>),
+            <span class="nm">Username</span> = <span class="nm">reader</span>.<span class="mt">GetString</span>(<span class="nm">1</span>),
+            <span class="nm">Email</span>    = <span class="nm">reader</span>.<span class="mt">GetString</span>(<span class="nm">2</span>),
+            <span class="nm">Role</span>     = <span class="nm">reader</span>.<span class="mt">GetString</span>(<span class="nm">3</span>)
+        });
+    }
+    <span class="kw">return</span> <span class="nm">users</span>;
+}</pre>
+</div>
+<div class="warn">⚠️ <strong>חשוב:</strong> תמיד השתמש ב-Parameters (<code>$name</code>) — לא String Concatenation. זה מונע SQL Injection!</div>
+
+<hr>
+
+<h3>3.8 הרשאות וניווט</h3>
+<table>
+  <tr><th>תפקיד</th><th>מה מותר</th></tr>
+  <tr><td><strong>Guest</strong> (אורח)</td><td>דף פתיחה בלבד</td></tr>
+  <tr><td><strong>User</strong> (משתמש)</td><td>Dashboard + הדף הייעודי שלו</td></tr>
+  <tr><td><strong>Admin</strong> (מנהל)</td><td>הכל + AdminDashboard + ניהול משתמשים</td></tr>
+</table>
+<p><strong>Navigation Service:</strong> ה-ViewModel קורא ל-<code>NavigationService.NavigateTo&lt;DashboardView&gt;()</code> — <strong>אסור</strong> לפתוח Window ישירות מה-ViewModel.</p>
+
+<hr>
+
+<h3>3.9 עיצוב UI/UX</h3>
+<table>
+  <tr><th>שם</th><th>HEX</th><th>דוגמה</th><th>שימוש</th></tr>
+  <tr><td><strong>Primary</strong></td><td><code>#2D3436</code></td><td style="background:#2D3436;width:40px">&nbsp;</td><td>רקע ראשי, כותרות</td></tr>
+  <tr><td><strong>Accent</strong></td><td><code>#0984E3</code></td><td style="background:#0984E3">&nbsp;</td><td>כפתורי פעולה, דגשים</td></tr>
+  <tr><td><strong>Success</strong></td><td><code>#00B894</code></td><td style="background:#00B894">&nbsp;</td><td>הצלחה, "הושלם"</td></tr>
+  <tr><td><strong>Warning</strong></td><td><code>#FDCB6E</code></td><td style="background:#FDCB6E">&nbsp;</td><td>אזהרות, "ממתין"</td></tr>
+  <tr><td><strong>Error</strong></td><td><code>#D63031</code></td><td style="background:#D63031">&nbsp;</td><td>שגיאות, "פג תוקף"</td></tr>
+</table>
+
+<h4>Colors.xaml</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- Assets/Styles/Colors.xaml --&gt;</span>
+<span class="tg">&lt;ResourceDictionary&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"PrimaryBrush"</span> <span class="at">Color</span>=<span class="vl">"#2D3436"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"AccentBrush"</span>  <span class="at">Color</span>=<span class="vl">"#0984E3"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"SuccessBrush"</span> <span class="at">Color</span>=<span class="vl">"#00B894"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"WarningBrush"</span> <span class="at">Color</span>=<span class="vl">"#FDCB6E"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"ErrorBrush"</span>   <span class="at">Color</span>=<span class="vl">"#D63031"</span><span class="tg">/&gt;</span>
+<span class="tg">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<h4>CRUD — מה כולל</h4>
+<table>
+  <tr><th>פעולה</th><th>מה בדיוק</th></tr>
+  <tr><td><strong>Create</strong></td><td>טופס הוספה + כפתור "הוסף" + ולידציה → <code>INSERT INTO</code></td></tr>
+  <tr><td><strong>Read</strong></td><td>טבלה/רשימה עם כל הנתונים + חיפוש + סינון → <code>SELECT</code></td></tr>
+  <tr><td><strong>Update</strong></td><td>לחיצה על שורה → טופס עריכה → "שמור שינויים" → <code>UPDATE</code></td></tr>
+  <tr><td><strong>Delete</strong></td><td>כפתור מחיקה + Dialog אישור + מחיקה מה-DB → <code>DELETE</code></td></tr>
+</table>
+
+<h4>DarkTheme.xaml ו-LightTheme.xaml</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- Assets/Styles/DarkTheme.xaml --&gt;</span>
+<span class="tg">&lt;ResourceDictionary&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"AppBackground"</span>  <span class="at">Color</span>=<span class="vl">"#1E1E1E"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"CardBackground"</span> <span class="at">Color</span>=<span class="vl">"#2D2D2D"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"PrimaryText"</span>   <span class="at">Color</span>=<span class="vl">"#DFE6E9"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"SecondaryText"</span> <span class="at">Color</span>=<span class="vl">"#B2BEC3"</span><span class="tg">/&gt;</span>
+<span class="tg">&lt;/ResourceDictionary&gt;</span>
+
+<span class="cm">&lt;!-- Assets/Styles/LightTheme.xaml --&gt;</span>
+<span class="tg">&lt;ResourceDictionary&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"AppBackground"</span>  <span class="at">Color</span>=<span class="vl">"#F5F6F7"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"CardBackground"</span> <span class="at">Color</span>=<span class="vl">"#FFFFFF"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"PrimaryText"</span>   <span class="at">Color</span>=<span class="vl">"#2D3436"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;SolidColorBrush</span> <span class="at">x:Key</span>=<span class="vl">"SecondaryText"</span> <span class="at">Color</span>=<span class="vl">"#636E72"</span><span class="tg">/&gt;</span>
+<span class="tg">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<h4>PrimaryButton Style — AppStyles.xaml</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">XAML</span></div>
+  <pre class="cb"><span class="cm">&lt;!-- Assets/Styles/AppStyles.xaml --&gt;</span>
+<span class="tg">&lt;Style</span> <span class="at">x:Key</span>=<span class="vl">"PrimaryButton"</span> <span class="at">TargetType</span>=<span class="vl">"Button"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Background"</span>  <span class="at">Value</span>=<span class="vl">"{DynamicResource AccentBrush}"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Foreground"</span>  <span class="at">Value</span>=<span class="vl">"White"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Padding"</span>     <span class="at">Value</span>=<span class="vl">"16,8"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"FontSize"</span>    <span class="at">Value</span>=<span class="vl">"14"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Cursor"</span>      <span class="at">Value</span>=<span class="vl">"Hand"</span><span class="tg">/&gt;</span>
+    <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Template"</span><span class="tg">&gt;</span>
+        <span class="tg">&lt;Setter.Value&gt;</span>
+            <span class="tg">&lt;ControlTemplate</span> <span class="at">TargetType</span>=<span class="vl">"Button"</span><span class="tg">&gt;</span>
+                <span class="tg">&lt;Border</span> <span class="at">Background</span>=<span class="vl">"{TemplateBinding Background}"</span>
+                        <span class="at">CornerRadius</span>=<span class="vl">"8"</span>
+                        <span class="at">Padding</span>=<span class="vl">"{TemplateBinding Padding}"</span><span class="tg">&gt;</span>
+                    <span class="tg">&lt;ContentPresenter</span> <span class="at">HorizontalAlignment</span>=<span class="vl">"Center"</span><span class="tg">/&gt;</span>
+                <span class="tg">&lt;/Border&gt;</span>
+            <span class="tg">&lt;/ControlTemplate&gt;</span>
+        <span class="tg">&lt;/Setter.Value&gt;</span>
+    <span class="tg">&lt;/Setter&gt;</span>
+    <span class="tg">&lt;Style.Triggers&gt;</span>
+        <span class="tg">&lt;Trigger</span> <span class="at">Property</span>=<span class="vl">"IsMouseOver"</span> <span class="at">Value</span>=<span class="vl">"True"</span><span class="tg">&gt;</span>
+            <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Opacity"</span> <span class="at">Value</span>=<span class="vl">"0.85"</span><span class="tg">/&gt;</span>
+        <span class="tg">&lt;/Trigger&gt;</span>
+        <span class="tg">&lt;Trigger</span> <span class="at">Property</span>=<span class="vl">"IsEnabled"</span> <span class="at">Value</span>=<span class="vl">"False"</span><span class="tg">&gt;</span>
+            <span class="tg">&lt;Setter</span> <span class="at">Property</span>=<span class="vl">"Opacity"</span> <span class="at">Value</span>=<span class="vl">"0.4"</span><span class="tg">/&gt;</span>
+        <span class="tg">&lt;/Trigger&gt;</span>
+    <span class="tg">&lt;/Style.Triggers&gt;</span>
+<span class="tg">&lt;/Style&gt;</span></pre>
+</div>
+
+<h4>פונטים מומלצים</h4>
+<table>
+  <tr><th>סגנון</th><th>גודל</th><th>משקל</th><th>שימוש</th></tr>
+  <tr><td>Heading 1</td><td>32px</td><td>Bold</td><td>כותרת ראשית</td></tr>
+  <tr><td>Heading 2</td><td>24px</td><td>SemiBold</td><td>כותרת פרק/קטע</td></tr>
+  <tr><td>Body</td><td>14–16px</td><td>Regular</td><td>טקסט רגיל</td></tr>
+  <tr><td>Label</td><td>12px</td><td>Light</td><td>תוויות קטנות</td></tr>
+</table>
+<p><strong>עברית מומלצת:</strong> <code>Segoe UI</code> (מובנה ב-Windows) או <code>Heebo</code> (Google Fonts)</p>
+
+<h4>Dark Mode — מימוש נכון עם DynamicResource</h4>
+<div class="code-wrap">
+  <div class="code-header"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="lang-lbl">C#</span></div>
+  <pre class="cb"><span class="cm">// שימוש ב-DynamicResource מאפשר החלפה בזמן ריצה!</span>
+<span class="kw">private void</span> <span class="mt">ToggleTheme</span>()
+{
+    <span class="kw">var</span> <span class="nm">dict</span> = <span class="cl">App</span>.<span class="nm">Current</span>.<span class="nm">Resources</span>.<span class="nm">MergedDictionaries</span>;
+    <span class="nm">dict</span>.<span class="mt">Clear</span>();
+    <span class="nm">dict</span>.<span class="mt">Add</span>(<span class="kw2">new</span> <span class="cl">ResourceDictionary</span>
+    {
+        <span class="nm">Source</span> = <span class="nm">IsDarkMode</span>
+            ? <span class="kw2">new</span> <span class="cl">Uri</span>(<span class="st">"Assets/Styles/DarkTheme.xaml"</span>, <span class="cl">UriKind</span>.<span class="nm">Relative</span>)
+            : <span class="kw2">new</span> <span class="cl">Uri</span>(<span class="st">"Assets/Styles/LightTheme.xaml"</span>, <span class="cl">UriKind</span>.<span class="nm">Relative</span>)
+    });
+}</pre>
+</div>
+<div class="warn">⚠️ <strong>למה <code>DynamicResource</code> ולא <code>StaticResource</code>?</strong> StaticResource נטען פעם אחת — שינוי theme לא ישפיע. DynamicResource מאזין לשינויים ומעדכן מיידית!</div>
+
+<hr>
+
+<!-- ===== PART D ===== -->
+<h2>📁 חלק ד' — מבנה תיקיות מוכן</h2>
+<p>העתק את מבנה התיקיות הזה בדיוק לפרויקט שלך:</p>
+
+<pre class="tree"><span class="tr-dir">YourProjectName.Wpf/</span>
+│
+├── <span class="tr-dir">Models/</span>
+│   ├── <span class="tr-imp">User.cs</span>                  <span class="tr-cmt">← מחלקת משתמש (Id, Username, Email, Role...)</span>
+│   └── <span class="tr-file">[מודלים ספציפיים לפרויקט]</span>
+│
+├── <span class="tr-dir">ViewModels/</span>
+│   ├── <span class="tr-imp">BaseViewModel.cs</span>         <span class="tr-cmt">← INotifyPropertyChanged + RelayCommand</span>
+│   ├── <span class="tr-file">MainViewModel.cs</span>         <span class="tr-cmt">← לוגיקת MainWindow</span>
+│   ├── <span class="tr-file">LoginViewModel.cs</span>
+│   ├── <span class="tr-file">RegisterViewModel.cs</span>
+│   ├── <span class="tr-file">DashboardViewModel.cs</span>
+│   └── <span class="tr-file">AdminViewModel.cs</span>
+│
+├── <span class="tr-dir">Views/</span>
+│   ├── <span class="tr-imp">MainPage.xaml</span>            <span class="tr-cmt">← דף פתיחה</span>
+│   ├── <span class="tr-file">LoginView.xaml</span>
+│   ├── <span class="tr-file">RegisterView.xaml</span>
+│   ├── <span class="tr-file">Dashboard.xaml</span>
+│   ├── <span class="tr-file">AdminDashboard.xaml</span>
+│   └── <span class="tr-file">[דף ייעודי לפרויקט].xaml</span>
+│
+├── <span class="tr-dir">Services/</span>
+│   ├── <span class="tr-imp">DatabaseService.cs</span>       <span class="tr-cmt">← כל פעולות ה-SQLite</span>
+│   ├── <span class="tr-file">NavigationService.cs</span>     <span class="tr-cmt">← ניהול מעברים בין מסכים</span>
+│   └── <span class="tr-file">AuthService.cs</span>           <span class="tr-cmt">← כניסה, הרשמה, Hashing</span>
+│
+├── <span class="tr-dir">Converters/</span>
+│   ├── <span class="tr-file">BoolToVisibilityConverter.cs</span>
+│   ├── <span class="tr-file">StatusToColorConverter.cs</span>
+│   └── <span class="tr-file">[Converters ספציפיים לפרויקט]</span>
+│
+├── <span class="tr-dir">Assets/</span>
+│   ├── <span class="tr-dir">Styles/</span>
+│   │   ├── <span class="tr-imp">AppStyles.xaml</span>       <span class="tr-cmt">← סגנונות גלובליים</span>
+│   │   ├── <span class="tr-file">LightTheme.xaml</span>      <span class="tr-cmt">← צבעי Light Mode</span>
+│   │   └── <span class="tr-file">DarkTheme.xaml</span>       <span class="tr-cmt">← צבעי Dark Mode</span>
+│   ├── <span class="tr-dir">Fonts/</span>                   <span class="tr-cmt">← קבצי פונטים (TTF/OTF)</span>
+│   └── <span class="tr-dir">Icons/</span>                   <span class="tr-cmt">← אייקונים (SVG/PNG)</span>
+│
+├── <span class="tr-imp">App.xaml</span>                     <span class="tr-cmt">← הגדרת ResourceDictionaries הגלובליים</span>
+├── <span class="tr-file">App.xaml.cs</span>
+├── <span class="tr-imp">MainWindow.xaml</span>              <span class="tr-cmt">← חלון ראשי (Frame/ContentControl)</span>
+└── <span class="tr-file">MainWindow.xaml.cs</span></pre>
+
+<hr>
+
+<!-- ===== PART E ===== -->
+<h2>📅 חלק ה' — לוח זמנים פרק-לפרק</h2>
+<table>
+  <tr><th>פרק</th><th>מה לומדים</th><th>מה מממשים</th><th>תוצר לבדיקה</th></tr>
+  <tr><td><strong>פרק 1</strong> — יסודות XAML</td><td>WPF, XAML, Properties &amp; Events, Logical Tree</td><td>מסך פתיחה בסיסי + DockPanel ראשוני</td><td>MainPage עם 2 כפתורים</td></tr>
+  <tr><td><strong>פרק 2</strong> — Layout</td><td>DockPanel, Grid, StackPanel, Margin/Padding</td><td>Layout מלא: Header + Sidebar + Content + Footer</td><td>כל המסכים עם מבנה נכון</td></tr>
+  <tr><td><strong>פרק 3</strong> — Styles</td><td>ResourceDictionary, Styles, Dark Mode, פונטים</td><td>AppStyles + Dark/Light Mode + עיצוב כפתורים</td><td>לחיצה על 🌙 מחליפה theme</td></tr>
+  <tr><td><strong>פרק 4</strong> — Data Binding</td><td>TwoWay/OneWay/OneTime, INPC, IValueConverter</td><td>טפסי כניסה/הרשמה עם ולידציה + Converters</td><td>כניסה עובדת, שגיאות מוצגות</td></tr>
+  <tr><td><strong>פרק 5</strong> — MVVM</td><td>ICommand, ObservableCollection, NavigationService</td><td>ViewModel לכל מסך, ניווט מלא</td><td>ניווט ללא Code Behind</td></tr>
+  <tr><td><strong>פרק 6</strong> — SQLite</td><td>ADO.NET Connected/Disconnected, CRUD</td><td>AdminDashboard עם CRUD + חיפוש</td><td>הוספה/עריכה/מחיקה מ-DB</td></tr>
+</table>
+
+<hr>
+
+<!-- ===== PART F ===== -->
+<h2>✅ חלק ו' — קריטריוני הגשה וציון</h2>
+<table>
+  <tr><th>קריטריון</th><th>משקל</th><th>רמת קושי</th><th>מה נבדק</th></tr>
+  <tr><td>🎨 <strong>UI/UX ועיצוב</strong></td><td>20%</td><td>⭐⭐</td><td>מראה מקצועי, Dark Mode, פונטים, ריווחים נכונים</td></tr>
+  <tr><td>🔗 <strong>Data Binding</strong></td><td>20%</td><td>⭐⭐⭐</td><td>שימוש נכון בכל 4 הסוגים</td></tr>
+  <tr><td>🏛️ <strong>MVVM</strong></td><td>15%</td><td>⭐⭐⭐</td><td>אין לוגיקה ב-Code Behind, ICommand, Services</td></tr>
+  <tr><td>💾 <strong>SQLite + CRUD</strong></td><td>15%</td><td>⭐⭐</td><td>טבלאות, CRUD מלא, חיפוש, Connected+Disconnected</td></tr>
+  <tr><td>✔️ <strong>ולידציה</strong></td><td>10%</td><td>⭐⭐</td><td>ולידציה RT, כפתור Disabled, הצגה ויזואלית</td></tr>
+  <tr><td>🔄 <strong>IValueConverter</strong></td><td>10%</td><td>⭐⭐⭐</td><td>לפחות 3 Converters שימושיים ונכונים</td></tr>
+  <tr><td>📁 <strong>קריאות קוד + מבנה</strong></td><td>5%</td><td>⭐</td><td>שמות משמעותיים, תיקיות נכונות</td></tr>
+  <tr><td>🌙 <strong>Dark Mode</strong></td><td>5%</td><td>⭐⭐</td><td>ResourceDictionary + DynamicResource</td></tr>
+</table>
+
+<p><strong>פס ציון:</strong></p>
+<div style="margin:12px 0">
+  <div class="score-row"><div class="score-label">🟢 90–100</div><div class="score-bar" style="background:#00B894;width:90%">כל הדרישות + קוד נקי + IValueConverter מעמיק</div></div>
+  <div class="score-row"><div class="score-label">🟡 75–89</div><div class="score-bar" style="background:#FDCB6E;width:75%;color:#333">כל המסכים + Binding + MVVM + SQLite</div></div>
+  <div class="score-row"><div class="score-label">🟠 60–74</div><div class="score-bar" style="background:#E17055;width:60%">רוב המסכים + Binding חלקי</div></div>
+  <div class="score-row"><div class="score-label">🔴 מתחת ל-60</div><div class="score-bar" style="background:#D63031;width:45%">חסרים מסכים / אין MVVM / אין SQLite</div></div>
+</div>
+
+<div class="success-box">🏆 <strong>בונוס (+5%):</strong> מימוש <code>BCrypt</code> להצפנת סיסמאות — <code>BCrypt.Net-Next</code> NuGet Package.</div>
+
+<hr>
+
+<!-- ===== PART G ===== -->
+<h2>💡 חלק ז' — טיפים וטעויות נפוצות</h2>
+
+<h3>5 הטעויות הנפוצות ביותר</h3>
+<table>
+  <tr><th>טעות</th><th>מה קורה</th><th>הפתרון</th></tr>
+  <tr><td><strong>לוגיקה ב-Code Behind</strong></td><td>הקוד לא ניתן לבדיקה</td><td>העבר לוגיקה ל-ViewModel</td></tr>
+  <tr><td><strong><code>List&lt;T&gt;</code> במקום <code>ObservableCollection&lt;T&gt;</code></strong></td><td>הרשימה לא מתעדכנת</td><td>שנה ל-ObservableCollection</td></tr>
+  <tr><td><strong><code>StaticResource</code> ל-Dark Mode</strong></td><td>ה-theme לא מתחלף</td><td>השתמש ב-DynamicResource</td></tr>
+  <tr><td><strong><code>Margin="5"</code> (לא כפולה של 8)</strong></td><td>ממשק לא מסודר</td><td>השתמש ב-4/8/16/24/32 בלבד</td></tr>
+  <tr><td><strong>Click Handler לכל כפתור</strong></td><td>מבנה שאינו MVVM</td><td>צור RelayCommand ב-ViewModel</td></tr>
+</table>
+
+<h3>5 טיפים של מקצוענים</h3>
+<ol>
+  <li><strong>בנה את ה-ViewModel לפני ה-XAML</strong> — תחילה הגדר מה הנתונים, אחר כך תעצב.</li>
+  <li><strong>בדוק את ה-Output window ב-Visual Studio</strong> — שגיאות Binding מופיעות שם, לא זורקות Exception.</li>
+  <li><strong>שמות ב-ViewModel תמיד ב-PascalCase</strong> — <code>UserName</code>, לא <code>user_name</code> ולא <code>userName</code>.</li>
+  <li><strong>כל <code>Command</code> צריך <code>CanExecute</code></strong> — זה מה שהופך כפתור ל-Disabled אוטומטית.</li>
+  <li><strong>SQLite — פתח → עשה → סגור</strong> — תמיד ב-<code>using</code> statement.</li>
+</ol>
+
+<h3>עשה vs. אל תעשה</h3>
+<table>
+  <tr><th>✅ עשה</th><th>❌ אל תעשה</th></tr>
+  <tr><td>כל לוגיקה ב-ViewModel</td><td><code>Button.Click += ...</code> ב-Code Behind</td></tr>
+  <tr><td><code>ObservableCollection&lt;T&gt;</code></td><td><code>List&lt;T&gt;</code> לרשימות שמוצגות ב-UI</td></tr>
+  <tr><td><code>DynamicResource</code> לצבעים</td><td><code>StaticResource</code> לצבעי Theme</td></tr>
+  <tr><td><code>Margin="16"</code></td><td><code>Margin="15"</code></td></tr>
+  <tr><td><code>ICommand</code> לכפתורים</td><td>Event Handlers</td></tr>
+  <tr><td><code>DatabaseService</code> נפרד</td><td>SQL ישירות ב-ViewModel</td></tr>
+  <tr><td><code>PasswordHash</code> ב-DB</td><td>סיסמה בטקסט גלוי ב-DB</td></tr>
+</table>
+
+<hr>
+
+<!-- ===== PART H ===== -->
+<h2>📚 חלק ח' — משאבים ועזרה</h2>
+
+<h3>תיעוד Microsoft הרשמי</h3>
+<table>
+  <tr><th>נושא</th><th>קישור</th></tr>
+  <tr><td>XAML Overview</td><td><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/xaml/?view=netdesktop-8.0">learn.microsoft.com — XAML WPF</a></td></tr>
+  <tr><td>Panels Overview</td><td><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/panels-overview?view=netdesktop-8.0">learn.microsoft.com — Panels</a></td></tr>
+  <tr><td>Data Binding</td><td><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/?view=netdesktop-8.0">learn.microsoft.com — Data Binding</a></td></tr>
+  <tr><td>INotifyPropertyChanged</td><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.inotifypropertychanged?view=net-8.0">learn.microsoft.com — INPC</a></td></tr>
+  <tr><td>IValueConverter</td><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.ivalueconverter?view=windowsdesktop-8.0">learn.microsoft.com — IValueConverter</a></td></tr>
+  <tr><td>ObservableCollection</td><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1?view=net-8.0">learn.microsoft.com — ObservableCollection</a></td></tr>
+  <tr><td>Commanding</td><td><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/commanding-overview?view=netdesktop-8.0">learn.microsoft.com — ICommand</a></td></tr>
+  <tr><td>SQLite .NET</td><td><a href="https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/?tabs=netcore-cli">learn.microsoft.com — SQLite</a></td></tr>
+  <tr><td>MVVM Pattern</td><td><a href="https://learn.microsoft.com/en-us/archive/msdn-magazine/2009/february/patterns-wpf-apps-with-the-model-view-viewmodel-design-pattern">learn.microsoft.com — MVVM</a></td></tr>
+  <tr><td>Navigation</td><td><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/app-development/navigation-overview?view=netdesktop-8.0">learn.microsoft.com — Navigation</a></td></tr>
+</table>
+
+<h3>כלים מומלצים</h3>
+<table>
+  <tr><th>כלי</th><th>שימוש</th><th>הורדה</th></tr>
+  <tr><td><strong>Visual Studio 2022</strong></td><td>פיתוח ראשי</td><td><a href="https://visualstudio.microsoft.com">visualstudio.microsoft.com</a></td></tr>
+  <tr><td><strong>DB Browser for SQLite</strong></td><td>לצפות ולערוך את ה-DB</td><td><a href="https://sqlitebrowser.org">sqlitebrowser.org</a></td></tr>
+  <tr><td><strong>LiveXAML</strong></td><td>לראות שינויי XAML בזמן אמת</td><td>Visual Studio Marketplace</td></tr>
+  <tr><td><strong>FontAwesome</strong></td><td>אייקונים חינמיים</td><td><a href="https://fontawesome.com">fontawesome.com</a></td></tr>
+  <tr><td><strong>Coolors</strong></td><td>לבנות פלטת צבעים</td><td><a href="https://coolors.co">coolors.co</a></td></tr>
+</table>
+
+<h3>כיצד לבקש עזרה נכון</h3>
+<p>כשאתה שואל שאלה (מורה / פורום / AI), כלול תמיד:</p>
+<ol>
+  <li><strong>מה רצית לעשות</strong> — "ניסיתי לגרום לכפתור להיות Disabled"</li>
+  <li><strong>מה קרה בפועל</strong> — "הכפתור תמיד Disabled, גם כשהשדות מלאים"</li>
+  <li><strong>הקוד הרלוונטי</strong> — ה-ViewModel + ה-XAML של הכפתור</li>
+  <li><strong>הודעת השגיאה</strong> — העתק מה-Output Window</li>
+</ol>
+
+<div class="success-box" style="margin-top:32px;text-align:center;font-size:15px">
+  🚀 <strong>זכור:</strong> כל מפתח בתעשייה התחיל בדיוק מאיפה שאתה נמצא עכשיו.
+  הפרויקט הזה הוא הצעד הראשון שלך לעולם האמיתי. תהנה מהדרך!
+</div>
+
+<div class="footer">WPF Masterclass — מדריך פרויקט גמר | עיצוב קוד: Catppuccin Mocha</div>
+
+</div><!-- /page -->
+</body>
+</html>

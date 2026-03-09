@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 7.2 — BCrypt והצפנת סיסמאות</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 7.2 — <term>BCrypt</term> והצפנת סיסמאות</h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין למה לא שומרים סיסמה בטקסט גלוי; ב) להשתמש ב-BCrypt.HashPassword ו-BCrypt.Verify; ג) לממש AuthService עם HashPassword ו-VerifyPassword.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>BCrypt</term></dt>
+<dd>אלגוריתם הצפנה חד-כיוונית לסיסמאות. כולל Salt אוטומטי — אותה סיסמה נותנת Hash שונה בכל פעם.</dd>
+<dt><term>Hash</term></dt>
+<dd>ערך מקודד מהסיסמה — לא ניתן להפוך חזרה לסיסמה המקורית. מאוחסן ב-DB.</dd>
+<dt><term>Salt</term></dt>
+<dd>ערך אקראי שמוסיפים לפני ההצפנה — מונע Rainbow Tables. BCrypt מטפל בזה אוטומטית.</dd>
+<dt><term>workFactor</term></dt>
+<dd>רמת קושי החישוב (למשל 11). גבוה יותר = איטי יותר = עמיד יותר ל-Brute Force.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה לא MD5 או SHA?</strong><br><br>
+MD5/SHA מהירים מדי — אפשר לנסות מיליארדים של סיסמאות בשנייה. BCrypt איטי בכוונה ו-Salt מובנה — סטנדרט תעשייתי לאחסון סיסמאות.
+</div>
+
+<h2>💻 דוגמאות קוד</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// NuGet: BCrypt.Net-Next</span>
+
+<span class="comment">// בהרשמה — שמירת Hash</span>
+PasswordHash = BCrypt.Net.BCrypt.HashPassword(password, workFactor: 11);
+
+<span class="comment">// בהתחברות — השוואה</span>
+return BCrypt.Net.BCrypt.Verify(password, user.PasswordHash) ? user : null;</pre>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>הוסף NuGet: BCrypt.Net-Next.</li>
+<li>AuthService: HashPassword, VerifyPassword.</li>
+<li>אל תשמור סיסמה בטקסט גלוי — רק PasswordHash ב-DB.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://owasp.org/www-community/cheatsheets/Password_Storage_Cheat_Sheet" target="_blank" style="color:#60a5fa;">OWASP Password Storage</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit7_lesson2'}));else location.href='/lessons/Unit7/lesson7_3.html';}catch(e){alert('שגיאה: '+e.message);}}
+</script>
+</body>
+</html>

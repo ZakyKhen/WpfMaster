@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 5.1 — מבנה MVVM</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}
+.sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:20px;margin:24px 0;}
+.sim-box h4{color:#60a5fa;margin-bottom:12px;}
+.mvvm-diagram{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0;justify-content:center;}
+.mvvm-box{padding:20px;border-radius:12px;min-width:140px;text-align:center;font-weight:bold;}
+.mvvm-model{background:#1e3a5f;color:#93c5fd;border:2px solid #3b82f6;}
+.mvvm-view{background:#064e3b;color:#a7f3d0;border:2px solid #10b981;}
+.mvvm-vm{background:#422006;color:#fcd34d;border:2px solid #f59e0b;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 5.1 — מבנה <term>MVVM</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבדיל בין Model, View, ViewModel; ב) להבין את תפקיד ה-DataContext; ג) לארגן פרויקט בתיקיות Models, Views, ViewModels.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>MVVM</term> — Model-View-ViewModel</dt>
+<dd>תבנית ארכיטקטורה שמפרידה בין UI (View), נתונים (Model) ולוגיקה (ViewModel). מאפשרת בדיקות יחידה וקוד נקי.</dd>
+<dt><term>Model</term></dt>
+<dd>מחלקות הנתונים — User, Product. אין לוגיקה של UI. רק Properties ו-C# טהור.</dd>
+<dt><term>View</term></dt>
+<dd>קבצי XAML — הממשק הגרפי. מחובר ל-ViewModel דרך DataContext ו-Binding.</dd>
+<dt><term>ViewModel</term></dt>
+<dd>מחבר View ל-Model. Properties שמחוברים ל-UI, Commands לכפתורים, ולוגיקה עסקית.</dd>
+<dt><term>DataContext</term></dt>
+<dd>ה-ViewModel שמחובר ל-View. כל Binding ב-XAML מחפש את ה-Property ב-DataContext.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה MVVM?</strong><br><br>
+<strong>הפרדה:</strong> View לא קורא ל-DB או מטפל בלוגיקה. <strong>בדיקות:</strong> ViewModel ניתן לבדיקה בלי UI. <strong>שיתוף:</strong> אותה לוגיקה יכולה לשמש View שונים (למשל Desktop + Mobile).
+</div>
+
+<h2>תרשים — Model, View, ViewModel</h2>
+<div class="sim-box">
+<h4>זרימת הנתונים</h4>
+<div class="mvvm-diagram">
+<div class="mvvm-box mvvm-model">Model<br><small style="font-weight:normal;opacity:0.9;">User, Product</small></div>
+<span style="align-self:center;font-size:24px;">→</span>
+<div class="mvvm-box mvvm-vm">ViewModel<br><small style="font-weight:normal;opacity:0.9;">Properties, Commands</small></div>
+<span style="align-self:center;font-size:24px;">→</span>
+<div class="mvvm-box mvvm-view">View (XAML)<br><small style="font-weight:normal;opacity:0.9;">Binding, DataContext</small></div>
+</div>
+<p style="color:#94a3b8;font-size:14px;margin-top:12px;">View מקבל DataContext = ViewModel. Binding מחבר Properties לרכיבים.</p>
+</div>
+
+<h2>💻 דוגמאות קוד</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// Code Behind — מחבר ViewModel ל-View</span>
+DataContext = new LoginViewModel();
+
+<span class="comment">// XAML — Binding לחפש ב-DataContext</span>
+<span class="tag">&lt;TextBox</span> <span class="attr">Text</span>=<span class="val">"{Binding Username}"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Command</span>=<span class="val">"{Binding LoginCommand}"</span> <span class="attr">Content</span>=<span class="val">"התחבר"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h2>תפקידים</h2>
+<p style="color:#cbd5e1;"><strong>Model</strong> — נתונים בלבד. <strong>ViewModel</strong> — לוגיקה, Properties, Commands. <strong>View</strong> — XAML, Binding, אפס לוגיקה ב-Code Behind.</p>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>צור תיקיות: Models, Views, ViewModels.</li>
+<li>ודא ש-View לא קורא ישירות ל-DB — רק ViewModel.</li>
+<li>הגדר DataContext לכל View.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/archive/msdn-magazine/2009/february/patterns-wpf-apps-with-the-model-view-viewmodel-design-pattern" target="_blank" style="color:#60a5fa;">WPF Apps with the Model-View-ViewModel Design Pattern</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit5_lesson1'}));else location.href='/lessons/Unit5/lesson5_2.html';}catch(e){alert('שגיאה: '+e.message);}}
+</script>
+</body>
+</html>

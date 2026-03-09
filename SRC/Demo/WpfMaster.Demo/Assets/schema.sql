@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS Users (
+    Id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    Username     TEXT    NOT NULL UNIQUE,
+    Email        TEXT    NOT NULL,
+    PasswordHash TEXT    NOT NULL,
+    Role         TEXT    NOT NULL DEFAULT 'User',
+    CreatedAt    DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS InventoryItems (
+    Id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name      TEXT    NOT NULL,
+    Category  TEXT    NOT NULL DEFAULT '',
+    Price     REAL    NOT NULL DEFAULT 0,
+    Quantity  INTEGER NOT NULL DEFAULT 0,
+    Status    TEXT    NOT NULL DEFAULT 'active',
+    CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);

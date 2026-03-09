@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 5.4 — ולידציה + כפתור Disabled</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;} .kw{color:#c586c0;} .type{color:#4ec9b0;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+    </style>
+</head>
+<body>
+<h1>✅ שיעור 5.4 — <term>ולידציה</term> + כפתור Disabled</h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    אימות נתונים בזמן אמת (RT) — גבול אדום על שגיאה, כפתור הרשמה כבוי עד שכל השדות תקינים.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה RT Validation?</strong><br><br>
+    המשתמש מקבל משוב מיד — לא רק בלחיצה על "שלח". חוויית משתמש טובה יותר.
+    CanExecute של RegisterCommand מחזיר false אם HasUsernameError או HasPasswordError וכו'.
+</div>
+
+<h2>דפוס מ-RegisterViewModel</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">// בכל setter — ולידציה + Refresh (RaiseCanExecuteChanged)</span>
+set {
+    SetProperty(ref _username, value);
+    ValidateUsername();
+    Refresh();  <span class="comment">// קורא ל-RegisterCommand.RaiseCanExecuteChanged()</span>
+}
+
+<span class="comment">// CanExecute — כפתור כבוי אם יש שגיאות</span>
+RegisterCommand = <span class="kw">new</span> RelayCommand(
+    execute: DoRegister,
+    canExecute: () => !HasUsernameError &amp;&amp; !HasEmailError &amp;&amp;
+                   !HasPasswordError &amp;&amp; !HasConfirmPasswordError &amp;&amp;
+                   PasswordsMatch
+);</pre>
+</div>
+
+<h2>הצגת שגיאה ב-XAML</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="tag">&lt;TextBox</span> <span class="attr">Text</span>=<span class="val">"{Binding Username}"</span>
+       <span class="attr">BorderBrush</span>=<span class="val">"{Binding HasUsernameError, Converter={StaticResource ErrorToBorderBrush}}"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding UsernameError}"</span>
+         <span class="attr">Visibility</span>=<span class="val">"{Binding HasUsernameError, Converter={StaticResource BoolToVisibility}}"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>הוסף ValidateUsername, ValidateEmail, ValidatePassword, ValidateConfirmPassword.</li>
+        <li>כל setter קורא ל-Validate + RaiseCanExecuteChanged.</li>
+        <li>כפתור הרשמה — CanExecute = אין שגיאות + PasswordsMatch.</li>
+        <li>הצג הודעות שגיאה מתחת לכל שדה (Visibility לפי HasXxxError).</li>
+    </ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/data-binding-overview" target="_blank" style="color:#60a5fa;">Data Binding Overview</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-implement-binding-validation" target="_blank" style="color:#60a5fa;">Binding Validation</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome?.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit5_lesson4'}));else window.location.href='/lessons/Unit6/lesson6_1.html';}catch(err){alert('שגיאה: '+err.message);}}
+</script>
+</body></html>

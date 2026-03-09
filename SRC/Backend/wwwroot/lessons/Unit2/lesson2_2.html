@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 2.2 — DockPanel: שלד האפליקציה</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/bridge.js"></script>
+    <style>
+        /* Demo ויזואלי של DockPanel */
+        .dock-demo {
+            width: 100%;
+            height: 280px;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        .dock-top {
+            background: #1d4ed8;
+            color: white;
+            padding: 10px 16px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .dock-middle {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .dock-left {
+            background: #1e3a5f;
+            color: #93c5fd;
+            padding: 12px 10px;
+            width: 120px;
+            font-size: 12px;
+        }
+        .dock-left div {
+            background: #1d4ed820;
+            border-radius: 4px;
+            padding: 6px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .dock-center {
+            flex: 1;
+            background: #1e293b;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .dock-center span { color: #38bdf8; font-weight: bold; font-size: 16px; }
+        .dock-bottom {
+            background: #1e293b;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            padding: 6px 16px;
+            font-size: 11px;
+            text-align: center;
+        }
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px 20px 20px 50px;
+            position: relative;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #2563eb; }
+        .tag { color: #569cd6; }
+        .attr { color: #9cdcfe; }
+        .val { color: #ce9178; }
+        .comment { color: #6a9955; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+        tr:hover td { background: #1e293b; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        .task-box {
+            background: #0f172a;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .task-box h3 { color: #60a5fa; margin-top: 0; }
+        .task-box ol { color: #cbd5e1; padding-right: 20px; }
+        .task-box li { margin-bottom: 10px; }
+        .tip-box {
+            background: #1c1200;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .tip-box strong { color: #fbbf24; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+        .nav-links { margin-top: 20px; }
+        .nav-links a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .section-num {
+            background: #1d4ed8;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+    </style>
+<script src="/js/glossary-tooltip.js"></script>
+</head>
+<body>
+
+<h1>🏗️ שיעור 2.2 — DockPanel: שלד האפליקציה</h1>
+
+<!-- הקשר ליחידה — מטרת עיצוב הדף -->
+<div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:16px 20px; margin:20px 0; color:#94a3b8; font-size:14px;">
+    <strong style="color:#60a5fa;">מטרת עיצוב הדף:</strong> ביחידה 2 אנחנו בונים מסך מקצועי. ב-Grid למדנו לחלק שטח לשורות ועמודות. עכשיו נצטרך לעצב את <strong>המסגרת הבסיסית</strong> של כל אפליקציה — Header למעלה, Sidebar בצד, אזור תוכן מרכזי. מתי משתמשים ב-DockPanel? כשמבנה הדף הוא "מסגרת קבועה + אזור תוכן משתנה".
+</div>
+
+<!-- מטרה -->
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד להשתמש ב-<code>DockPanel</code> כדי לבנות את המבנה הבסיסי של כל אפליקציה —
+    Header למעלה, Sidebar בצד, Footer למטה, ואזור תוכן מרכזי שתופס את כל השטח שנותר.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;">
+<dl style="margin:0;padding:0;">
+<dt style="color:#fbbf24;margin-top:12px;">DockPanel</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">קונטיינר שמצמיד ילדים לארבעת הקצוות: Top, Bottom, Left, Right. הילד האחרון ממלא את השטח שנותר (LastChildFill).</dd>
+<dt style="color:#fbbf24;margin-top:12px;">LastChildFill</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">כש-True (ברירת מחדל) — הילד האחרון תופס את כל השטח הפנוי. בדרך כלל אזור התוכן המרכזי.</dd>
+</dl>
+</div>
+
+<!-- למה -->
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    כמעט כל אפליקציה מקצועית (VS Code, Outlook, Teams) בנויה מאותו עיקרון:
+    מסגרת קבועה סביב אזור תוכן משתנה. ב-WPF, <code>DockPanel</code> הוא הכלי המושלם לכך.
+    הוא עובד בשלוש שורות XAML, וכל ה-MainWindow שלך בפרויקט הסיום בנוי עליו.
+</div>
+
+<!-- חלק 1 — מה זה DockPanel -->
+<h2><span class="section-num">1</span> מה זה DockPanel?</h2>
+<p>
+    <code>DockPanel</code> הוא קונטיינר שמאפשר "להצמיד" (Dock) ילדים לאחד מארבעת הקצוות: 
+    <code>Top</code>, <code>Bottom</code>, <code>Left</code>, <code>Right</code>.
+    הילד <strong>האחרון</strong> תמיד ממלא את כל השטח שנותר — בגלל המאפיין <code>LastChildFill="True"</code>.
+</p>
+
+<table>
+    <tr>
+        <th>ערך Dock</th>
+        <th>היכן ממוקם</th>
+        <th>שימוש נפוץ</th>
+    </tr>
+    <tr>
+        <td><code>Top</code></td>
+        <td>שורה עליונה — לאורך כל הרוחב</td>
+        <td>Header, Toolbar, כותרת</td>
+    </tr>
+    <tr>
+        <td><code>Bottom</code></td>
+        <td>שורה תחתונה — לאורך כל הרוחב</td>
+        <td>Footer, Status Bar</td>
+    </tr>
+    <tr>
+        <td><code>Left</code></td>
+        <td>עמודה שמאלית (בין Top ל-Bottom)</td>
+        <td>Sidebar, Navigation</td>
+    </tr>
+    <tr>
+        <td><code>Right</code></td>
+        <td>עמודה ימנית</td>
+        <td>Properties Panel, Glossary</td>
+    </tr>
+    <tr>
+        <td><em>(ללא — הילד האחרון)</em></td>
+        <td>ממלא את כל השטח שנותר</td>
+        <td>אזור תוכן מרכזי</td>
+    </tr>
+</table>
+
+<!-- הדמיה ויזואלית -->
+<h2><span class="section-num">2</span> כך נראית האפליקציה שלנו</h2>
+<p>הנה הדמיה חיה של ה-DockPanel שבנינו ב-<code>WpfMaster.Demo</code>:</p>
+
+<div class="dock-demo">
+    <div class="dock-top">🔷 Header — DockPanel.Dock="Top" | Background=AccentBrush</div>
+    <div class="dock-middle">
+        <div class="dock-left">
+            <div>🏠 דשבורד</div>
+            <div>📋 נתונים</div>
+            <div>👑 ניהול</div>
+        </div>
+        <div class="dock-center">
+            <span>LastChildFill="True"</span>
+            אזור התוכן המרכזי<br>
+            <small style="color:#475569">ContentControl → CurrentView</small>
+        </div>
+    </div>
+    <div class="dock-bottom">Footer — DockPanel.Dock="Bottom" | WpfMaster © 2026</div>
+</div>
+
+<!-- מיני-סימולטור DockPanel -->
+<div style="background:#0a1628; border:1px solid #334155; border-radius:12px; padding:16px; margin:20px 0;">
+    <h4 style="color:#60a5fa; margin:0 0 12px 0; font-size:14px;">🎮 נסה בעצמך — שנה את מבנה ה-DockPanel</h4>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; align-items:center;">
+        <label style="font-size:12px;color:#94a3b8;">הצג Header:</label>
+        <input type="checkbox" id="showHeader" checked onchange="updateDockSim()" style="width:auto">
+        <label style="font-size:12px;color:#94a3b8;">Sidebar:</label>
+        <input type="checkbox" id="showSidebar" checked onchange="updateDockSim()" style="width:auto">
+        <label style="font-size:12px;color:#94a3b8;">Footer:</label>
+        <input type="checkbox" id="showFooter" checked onchange="updateDockSim()" style="width:auto">
+        <label style="font-size:12px;color:#94a3b8;">Sidebar בצד:</label>
+        <select id="sidebarDock" onchange="updateDockSim()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:4px 8px;font-size:12px;">
+            <option value="right">ימין (Left בWPF-RTL)</option>
+            <option value="left">שמאל (Right בWPF-RTL)</option>
+        </select>
+    </div>
+    <div id="dockSim" style="height:200px; background:#020817; border-radius:8px; overflow:hidden; display:flex; flex-direction:column;">
+        <!-- built by JS -->
+    </div>
+    <div id="dockXaml" style="margin-top:10px; background:#020817; border:1px solid #1e3a5f; border-radius:6px; padding:10px 14px; font-family:Consolas,monospace; font-size:11px; color:#10b981; white-space:pre; overflow-x:auto; max-height:100px;"></div>
+</div>
+
+<!-- קוד -->
+<h2><span class="section-num">3</span> הקוד המלא — MainWindow.xaml</h2>
+<p>זהו השלד של כל אפליקציה. שים לב לסדר: <strong>Top → Bottom → Left → Content</strong>.</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code1').innerText)">העתק</button>
+    <pre id="code1"><span class="tag">&lt;Window</span> <span class="attr">x:Class</span>=<span class="val">"YourApp.Wpf.MainWindow"</span>
+        <span class="attr">Title</span>=<span class="val">"YourApp"</span>
+        <span class="attr">Height</span>=<span class="val">"720"</span> <span class="attr">Width</span>=<span class="val">"1200"</span>
+        <span class="attr">WindowStartupLocation</span>=<span class="val">"CenterScreen"</span>
+        <span class="attr">FlowDirection</span>=<span class="val">"RightToLeft"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;DockPanel</span> <span class="attr">LastChildFill</span>=<span class="val">"True"</span><span class="tag">&gt;</span>
+
+        <span class="comment">&lt;!-- ① Header — מוצמד למעלה --&gt;</span>
+        <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Top"</span>
+                <span class="attr">Background</span>=<span class="val">"{StaticResource AccentBrush}"</span>
+                <span class="attr">Padding</span>=<span class="val">"16,10"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"🏢 YourApp"</span>
+                       <span class="attr">Foreground</span>=<span class="val">"White"</span>
+                       <span class="attr">FontSize</span>=<span class="val">"20"</span>
+                       <span class="attr">FontWeight</span>=<span class="val">"Bold"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/Border&gt;</span>
+
+        <span class="comment">&lt;!-- ② Footer — חייב לבוא לפני Left! --&gt;</span>
+        <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Bottom"</span>
+                <span class="attr">Background</span>=<span class="val">"{DynamicResource CardBackground}"</span>
+                <span class="attr">Padding</span>=<span class="val">"16,6"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"YourApp © 2026"</span>
+                       <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span>
+                       <span class="attr">FontSize</span>=<span class="val">"11"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/Border&gt;</span>
+
+        <span class="comment">&lt;!-- ③ Sidebar — מוצמד לשמאל (RTL = ימין ויזואלית) --&gt;</span>
+        <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Left"</span>
+                <span class="attr">Width</span>=<span class="val">"210"</span>
+                <span class="attr">Background</span>=<span class="val">"{DynamicResource SidebarBrush}"</span><span class="tag">&gt;</span>
+            <span class="comment">&lt;!-- תפריט ניווט --&gt;</span>
+        <span class="tag">&lt;/Border&gt;</span>
+
+        <span class="comment">&lt;!-- ④ Content — ממלא את כל השטח שנותר (LastChildFill) --&gt;</span>
+        <span class="tag">&lt;ContentControl</span> <span class="attr">Content</span>=<span class="val">"{Binding CurrentView}"</span><span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;/DockPanel&gt;</span>
+<span class="tag">&lt;/Window&gt;</span></pre>
+</div>
+
+<!-- הערה חשובה -->
+<div class="tip-box">
+    <strong>⚠️ סדר הילדים קריטי!</strong><br><br>
+    ב-DockPanel, ה-<code>Bottom</code> <strong>חייב</strong> להופיע לפני <code>Left</code> ו-<code>Right</code>.
+    אחרת ה-Bottom יכנס בין ה-Sidebar לאזור התוכן, במקום לאורך כל הרוחב.
+    הסדר הנכון תמיד: <strong>Top → Bottom → Left/Right → Content</strong>.
+</div>
+
+<!-- הבדל מ-Grid -->
+<h2><span class="section-num">4</span> DockPanel לעומת Grid — מתי להשתמש בכל אחד?</h2>
+
+<table>
+    <tr>
+        <th></th>
+        <th>DockPanel</th>
+        <th>Grid</th>
+    </tr>
+    <tr>
+        <td><strong>שימוש</strong></td>
+        <td>מבנה כללי של חלון (Header/Sidebar/Content)</td>
+        <td>ממשקים מורכבים עם יישור מדויק</td>
+    </tr>
+    <tr>
+        <td><strong>גמישות</strong></td>
+        <td>פחות גמיש — רק 4 כיוונים</td>
+        <td>גמיש מאוד — שורות × עמודות</td>
+    </tr>
+    <tr>
+        <td><strong>קוד</strong></td>
+        <td>3-4 שורות לשלד מלא</td>
+        <td>יותר הגדרות</td>
+    </tr>
+    <tr>
+        <td><strong>טיפוסי ב</strong></td>
+        <td>MainWindow, דפי ניווט</td>
+        <td>טפסים, DataGrid, Login Screen</td>
+    </tr>
+</table>
+
+<!-- משימה -->
+<div class="task-box">
+    <h3>✅ המשימה שלך — Unit 1 ב-Scaffold</h3>
+    <ol>
+        <li>פתח <code>MainWindow.xaml</code> בפרויקט שלך.</li>
+        <li>הוסף <code>DockPanel</code> עם Header, Footer ו-Sidebar בסיסיים.</li>
+        <li>שנה את <code>Title</code> של החלון לשם האפליקציה שלך.</li>
+        <li>עדכן את טקסט ה-Header לשם האפליקציה שלך (לא "YourApp").</li>
+        <li><strong>בונוס:</strong> הוסף שורת מצב (Status Bar) ב-Footer שמציגה "מוכן".</li>
+    </ol>
+    <p style="color:#64748b; font-size:13px; margin-top:12px;">💡 חפש <code>// TODO Unit 1</code> ב-<code>MainWindow.xaml</code> של הפרויקט שלך.</p>
+</div>
+
+<!-- שאלת הבנה -->
+<h2><span class="section-num">5</span> 🧠 שאלת הבנה</h2>
+<p>
+    אם נשנה <code>LastChildFill="False"</code> ב-DockPanel — מה יקרה לאזור התוכן המרכזי?
+    לחץ על "סיימתי" אחרי שחשבת!
+</p>
+
+<!-- קישורים -->
+<h2>📚 קריאה מורחבת — Microsoft Learn</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.controls.dockpanel" target="_blank" style="color:#60a5fa;">DockPanel Class — תיעוד רשמי</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/panels-overview" target="_blank" style="color:#60a5fa;">Panels Overview (Grid, Stack, Dock, Wrap)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/layout" target="_blank" style="color:#60a5fa;">Layout in WPF — הסבר על מנוע ה-Layout</a></li>
+</ul>
+
+<!-- כפתור סיום -->
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    function updateDockSim() {
+        const showH = document.getElementById('showHeader').checked;
+        const showS = document.getElementById('showSidebar').checked;
+        const showF = document.getElementById('showFooter').checked;
+        const sideDir = document.getElementById('sidebarDock').value;
+
+        const sim = document.getElementById('dockSim');
+        let html = '';
+        let xaml = '<DockPanel LastChildFill="True">\n';
+
+        if (showH) {
+            html += `<div style="background:#1d4ed8;color:white;padding:8px 14px;font-size:12px;font-weight:bold;flex-shrink:0;">
+                        🔷 Header — DockPanel.Dock="Top"
+                     </div>`;
+            xaml += '\n  <!-- Header -->\n';
+            xaml += '  <Border DockPanel.Dock="Top" Height="44" Background="#1d4ed8"/>\n';
+        }
+
+        if (showF) {
+            html += `<div style="background:#1e3a5f;color:#93c5fd;padding:5px 14px;font-size:11px;text-align:center;flex-shrink:0;order:99;">
+                        Footer — DockPanel.Dock="Bottom"
+                     </div>`;
+            xaml += '\n  <!-- Footer (לפני Sidebar!) -->\n';
+            xaml += '  <Border DockPanel.Dock="Bottom" Height="28"/>\n';
+        }
+
+        html += '<div style="display:flex;flex:1;overflow:hidden;">';
+
+        if (showS) {
+            const side = sideDir === 'right' ? 'right' : 'left';
+            const wpfDock = sideDir === 'right' ? 'Left' : 'Right';
+            html += `<div style="background:#065f46;color:#a7f3d0;padding:10px 8px;width:110px;font-size:11px;order:${sideDir === 'right' ? 0 : 99};flex-shrink:0;">
+                        Sidebar<br><small style="color:#6ee7b7">Dock="${wpfDock}"</small>
+                     </div>`;
+            xaml += `\n  <!-- Sidebar -->\n`;
+            xaml += `  <Border DockPanel.Dock="${wpfDock}" Width="210"/>\n`;
+        }
+
+        html += `<div style="flex:1;background:#1e293b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#64748b;font-size:13px;">
+                    <span style="color:#38bdf8;font-weight:bold;">LastChildFill="True"</span>
+                    אזור התוכן המרכזי
+                 </div>`;
+        html += '</div>';
+
+        xaml += '\n  <!-- Content -->\n';
+        xaml += '  <ContentControl Content="{Binding CurrentView}"/>\n\n</DockPanel>';
+
+        sim.innerHTML = html;
+        document.getElementById('dockXaml').textContent = xaml;
+    }
+
+    function completeLesson() {
+        try {
+            if (window.chrome?.webview)
+                window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson2' }));
+            else
+                window.location.href = '/lessons/Unit2/lesson2_3.html';
+        } catch (err) { alert('שגיאה: ' + err.message); }
+    }
+
+    updateDockSim();
+</script>
+
+</body>
+</html>

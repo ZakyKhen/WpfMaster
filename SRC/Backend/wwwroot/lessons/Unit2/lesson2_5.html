@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 2.5 — Alignment: יישור רכיבים</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px 20px 20px 50px;
+            position: relative;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .copy-btn:hover { background: #2563eb; }
+        .tag   { color: #569cd6; }
+        .attr  { color: #9cdcfe; }
+        .val   { color: #ce9178; }
+        .comment { color: #6a9955; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+        tr:hover td { background: #1e293b; }
+        .task-box {
+            background: #0f172a;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .task-box h3 { color: #60a5fa; margin-top: 0; }
+        .task-box ol { color: #cbd5e1; padding-right: 20px; }
+        .task-box li { margin-bottom: 10px; }
+        .tip-box {
+            background: #1c1200;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .tip-box strong { color: #fbbf24; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+        .section-num {
+            background: #1d4ed8;
+            color: white;
+            border-radius: 50%;
+            width: 28px; height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        .sim-box {
+            background: #0a1628;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .sim-box h4 { color: #60a5fa; margin: 0 0 12px 0; font-size: 14px; }
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .sim-controls label { font-size: 12px; color: #94a3b8; }
+        .sim-controls select {
+            background: #1e293b;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+        .sim-xaml {
+            margin-top: 10px;
+            background: #020817;
+            border: 1px solid #1e3a5f;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #10b981;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        /* Alignment Sandbox */
+        .align-container {
+            width: 100%;
+            height: 200px;
+            background: #020817;
+            border-radius: 8px;
+            border: 2px dashed #334155;
+            position: relative;
+            display: flex;
+            transition: all 0.3s;
+        }
+        .align-inner {
+            width: 90px;
+            height: 70px;
+            background: #1d4ed8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        /* TextAlignment Demo */
+        .text-demo-block {
+            background: #020817;
+            border: 1px dashed #334155;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 15px;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+            transition: text-align 0.2s;
+        }
+        /* Stretch Demo */
+        .stretch-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .stretch-panel {
+            background: #020817;
+            border: 2px dashed #334155;
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            padding: 8px;
+        }
+        .stretch-bar-stretch {
+            background: #1d4ed8;
+            border-radius: 6px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .stretch-bar-center {
+            background: #059669;
+            border-radius: 6px;
+            width: 80px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 8px 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📐 שיעור 2.5 — <term>Alignment</term>: יישור רכיבים</h1>
+
+<!-- הקשר ליחידה 2 -->
+<div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:16px 20px; margin:20px 0; color:#94a3b8; font-size:14px;">
+    <strong style="color:#60a5fa;">שיעור סיום יחידה 2:</strong> בחנו Grid, DockPanel, Styles ו-Margin/Padding. עכשיו נעמיק ב<strong>Alignment</strong> — שליטה מדויקת במיקום כל רכיב בתוך השטח שהוקצה לו.
+</div>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד לשלוט ב<strong>יישור רכיבים</strong> באמצעות <term>HorizontalAlignment</term>,
+    <term>VerticalAlignment</term> ו-<term>TextAlignment</term> — שלושת המאפיינים
+    שקובעים <em>היכן</em> ו<em>איך</em> מוצג כל רכיב ב-WPF.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    בלי Alignment מדויק, ממשקים נראים "מפוזרים". כפתור ש"סתם" נמצא משמאל,
+    כותרת שלא ממורכזת — כל אלה נובעים מחוסר שליטה ב-Alignment.
+    ברגע שתשלוט במאפיינים אלה, תוכל לבנות כל פריסה ברמה מקצועית.
+</div>
+
+<!-- חלק 1 — הטבלה -->
+<h2><span class="section-num">1</span> שלושה מאפייני יישור</h2>
+
+<table>
+    <tr>
+        <th>מאפיין</th>
+        <th>ערכים</th>
+        <th>שימוש נפוץ</th>
+    </tr>
+    <tr>
+        <td><code>HorizontalAlignment</code></td>
+        <td><code>Left</code>, <code>Center</code>, <code>Right</code>, <code>Stretch</code></td>
+        <td>כפתור מיושר לימין, כותרת במרכז</td>
+    </tr>
+    <tr>
+        <td><code>VerticalAlignment</code></td>
+        <td><code>Top</code>, <code>Center</code>, <code>Bottom</code>, <code>Stretch</code></td>
+        <td>טקסט ממוקד אנכית ב-Border</td>
+    </tr>
+    <tr>
+        <td><code>TextAlignment</code></td>
+        <td><code>Right</code>, <code>Center</code>, <code>Left</code></td>
+        <td>יישור טקסט בתוך TextBlock</td>
+    </tr>
+</table>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">&lt;!-- כפתור מיושר ימין, מרכז אנכי --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"שמור"</span>
+        <span class="attr">HorizontalAlignment</span>=<span class="val">"Right"</span>
+        <span class="attr">VerticalAlignment</span>=<span class="val">"Center"</span>
+        <span class="attr">Width</span>=<span class="val">"100"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- כותרת עם TextAlignment --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"כותרת ראשית"</span>
+           <span class="attr">HorizontalAlignment</span>=<span class="val">"Stretch"</span>
+           <span class="attr">TextAlignment</span>=<span class="val">"Center"</span>
+           <span class="attr">FontSize</span>=<span class="val">"20"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- סימולטור 1 — HorizontalAlignment + VerticalAlignment  -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">2</span> <term>HorizontalAlignment</term> ו-<term>VerticalAlignment</term></h2>
+<p>
+    כאשר רכיב ממוקם בתוך <term>Grid</term>, <term>DockPanel</term>, <code>Border</code> וכד',
+    מאפייני ה-Alignment קובעים היכן הוא יושב בתוך המרחב שהוקצה לו.
+</p>
+<p style="color:#94a3b8;font-size:13px;">
+    <code>Stretch</code> (ברירת מחדל לרוב הרכיבים) — הרכיב <strong>מתרחב</strong> ותופס את כל המקום הזמין.
+</p>
+
+<div class="sim-box">
+    <h4>🎮 נסה בעצמך — Alignment Sandbox</h4>
+    <div class="sim-controls">
+        <label>HorizontalAlignment:</label>
+        <select id="ha_sel" onchange="updateAlignSim()">
+            <option value="flex-start">Left</option>
+            <option value="center" selected>Center</option>
+            <option value="flex-end">Right</option>
+            <option value="stretch">Stretch</option>
+        </select>
+        <label>VerticalAlignment:</label>
+        <select id="va_sel" onchange="updateAlignSim()">
+            <option value="flex-start">Top</option>
+            <option value="center" selected>Center</option>
+            <option value="flex-end">Bottom</option>
+            <option value="stretch">Stretch</option>
+        </select>
+    </div>
+    <div class="align-container" id="alignContainer">
+        <div class="align-inner" id="alignInner">רכיב</div>
+    </div>
+    <div class="sim-xaml" id="alignXaml"></div>
+</div>
+
+<div class="tip-box">
+    <strong>💡 Stretch הוא ברירת המחדל!</strong><br>
+    ל-<code>FrameworkElement</code> (Button, TextBox, Grid...) ברירת המחדל של
+    <code>HorizontalAlignment</code> היא <code>Stretch</code>.
+    לכן כפתור ב-StackPanel "ממלא" את כל הרוחב אלא אם תגדיר <code>Width</code> או Alignment שונה.
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- סימולטור 2 — TextAlignment                           -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">3</span> <term>TextAlignment</term> — יישור טקסט</h2>
+<p>
+    <code>TextAlignment</code> קובע את יישור הטקסט <em>בתוך</em> ה-<code>TextBlock</code> או <code>TextBox</code>.
+    הוא שונה מ-<code>HorizontalAlignment</code> שקובע את מיקום ה<em>רכיב עצמו</em>:
+</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="comment">&lt;!-- HorizontalAlignment — מיקום הרכיב בתוך Grid --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span>  <span class="comment">&lt;!-- הרכיב עצמו במרכז --&gt;</span>
+           <span class="attr">TextAlignment</span>=<span class="val">"Right"</span>        <span class="comment">&lt;!-- הטקסט בתוכו מיושר ימין --&gt;</span>
+           <span class="attr">Width</span>=<span class="val">"300"</span>
+           <span class="attr">Text</span>=<span class="val">"כתובת: תל אביב"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<div class="sim-box">
+    <h4>🎮 TextAlignment — נסה בעצמך</h4>
+    <div class="sim-controls">
+        <label>TextAlignment:</label>
+        <select id="ta_sel" onchange="updateTextAlignSim()">
+            <option value="right" selected>Right (ברירת מחדל ב-RTL)</option>
+            <option value="center">Center</option>
+            <option value="left">Left</option>
+        </select>
+    </div>
+    <div class="text-demo-block" id="taBlock">
+        שלום! זהו טקסט לדוגמה שמדגים TextAlignment ב-WPF.
+        ניתן לראות כיצד הטקסט משתנה בהתאם לערך הנבחר.
+    </div>
+    <div class="text-demo-block" id="taBlock2" style="font-size:13px;color:#94a3b8;">
+        שורה קצרה — גם כאן ה-Alignment משפיע
+    </div>
+    <div class="sim-xaml" id="taXaml"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- סימולטור 3 — Stretch Demo                            -->
+<!-- ══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">4</span> Stretch — תפוס את כל השטח</h2>
+<p>
+    <code>Stretch</code> הוא הערך הכי חשוב להבנה — הוא גורם לרכיב לתפוס את <strong>כל השטח הזמין</strong>
+    בציר הנתון, בניגוד לערכים אחרים שמשאירים שטח ריק:
+</p>
+
+<div class="sim-box">
+    <h4>🎮 Stretch לעומת Center — ויזואלי</h4>
+    <p style="font-size:12px;color:#94a3b8;margin:0 0 10px;">
+        שני containers זהים. שים לב כיצד <code>Stretch</code> תופס את כל הרוחב ו-<code>Center</code> מצטמצם לגודל התוכן.
+    </p>
+    <div class="stretch-pair">
+        <div>
+            <div style="font-size:12px;color:#60a5fa;margin-bottom:6px;text-align:center;">HorizontalAlignment="Stretch"</div>
+            <div class="stretch-panel" style="flex-direction:column;">
+                <div class="stretch-bar-stretch">כפתור<br><small style="font-weight:normal">(Stretch)</small></div>
+            </div>
+            <code style="font-size:11px;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;color:#fbbf24;">HorizontalAlignment="Stretch"</code>
+        </div>
+        <div>
+            <div style="font-size:12px;color:#60a5fa;margin-bottom:6px;text-align:center;">HorizontalAlignment="Center"</div>
+            <div class="stretch-panel">
+                <div class="stretch-bar-center">כפתור<br><small style="font-weight:normal">(Center)</small></div>
+            </div>
+            <code style="font-size:11px;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;color:#fbbf24;">HorizontalAlignment="Center"</code>
+        </div>
+    </div>
+    <!-- Interactive VerticalAlignment Stretch -->
+    <div style="margin-top:20px;">
+        <p style="font-size:12px;color:#94a3b8;margin:0 0 10px;">VerticalAlignment="Stretch" לעומת "Center":</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+                <div style="font-size:11px;color:#60a5fa;margin-bottom:6px;text-align:center;">VerticalAlignment="Stretch"</div>
+                <div style="background:#020817;border:2px dashed #334155;border-radius:8px;height:120px;display:flex;flex-direction:column;padding:8px;">
+                    <div style="background:#7c3aed;border-radius:6px;flex:1;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:bold;">רכיב (Stretch)</div>
+                </div>
+            </div>
+            <div>
+                <div style="font-size:11px;color:#60a5fa;margin-bottom:6px;text-align:center;">VerticalAlignment="Center"</div>
+                <div style="background:#020817;border:2px dashed #334155;border-radius:8px;height:120px;display:flex;flex-direction:column;padding:8px;justify-content:center;">
+                    <div style="background:#b45309;border-radius:6px;height:40px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:bold;">רכיב (Center)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- הבדל HorizontalAlignment vs TextAlignment -->
+<h2><span class="section-num">5</span> ההבדל בין HorizontalAlignment ל-TextAlignment</h2>
+
+<div style="background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:20px 0;">
+    <p style="font-size:13px;color:#94a3b8;margin:0 0 12px;">שני TextBlocks עם אותו HorizontalAlignment="Center" אבל TextAlignment שונה:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+            <div style="font-size:11px;color:#60a5fa;margin-bottom:6px;">HA=Center, TA=Right</div>
+            <div style="background:#020817;border-radius:6px;padding:12px;display:flex;justify-content:center;">
+                <div style="background:#1e293b;border-radius:4px;padding:10px;width:180px;text-align:right;font-size:13px;color:#f1f5f9;">
+                    שלום עולם!<br>שורה שנייה ארוכה יותר
+                </div>
+            </div>
+            <code style="font-size:10px;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;color:#fbbf24;">HorizontalAlignment="Center"<br>TextAlignment="Right"<br>Width="180"</code>
+        </div>
+        <div>
+            <div style="font-size:11px;color:#60a5fa;margin-bottom:6px;">HA=Center, TA=Center</div>
+            <div style="background:#020817;border-radius:6px;padding:12px;display:flex;justify-content:center;">
+                <div style="background:#1e293b;border-radius:4px;padding:10px;width:180px;text-align:center;font-size:13px;color:#f1f5f9;">
+                    שלום עולם!<br>שורה שנייה ארוכה יותר
+                </div>
+            </div>
+            <code style="font-size:10px;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;color:#fbbf24;">HorizontalAlignment="Center"<br>TextAlignment="Center"<br>Width="180"</code>
+        </div>
+    </div>
+</div>
+
+<div class="tip-box">
+    <strong>💡 כלל הזהב:</strong><br>
+    <code>HorizontalAlignment</code> = <em>היכן הרכיב בתוך ה-Container שלו</em><br>
+    <code>TextAlignment</code> = <em>היכן הטקסט בתוך הרכיב עצמו</em>
+</div>
+
+<!-- משימה -->
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>פתח <code>LoginView.xaml</code> בפרויקט שלך.</li>
+        <li>ודא שכפתור ה-Login מוגדר כ-<code>HorizontalAlignment="Stretch"</code> כדי למלא את הרוחב.</li>
+        <li>בדוק שכותרת ה-"כניסה למערכת" מוגדרת עם <code>TextAlignment="Center"</code>.</li>
+        <li>הוסף <code>VerticalAlignment="Center"</code> לאייקון/לוגו אם קיים.</li>
+        <li><strong>בונוס:</strong> נסה לשנות את <code>HorizontalAlignment</code> של כפתור ה-Login ל-<code>Right</code> ו-<code>Left</code> וראה את ההשפעה.</li>
+    </ol>
+</div>
+
+<!-- קריאה מורחבת -->
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/alignment-margins-and-padding-overview" target="_blank" style="color:#60a5fa;">Alignment, Margins, and Padding Overview</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.horizontalalignment" target="_blank" style="color:#60a5fa;">HorizontalAlignment Enum</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.verticalalignment" target="_blank" style="color:#60a5fa;">VerticalAlignment Enum</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    /* ─── Alignment Sandbox ─── */
+    const haMap = {
+        'flex-start': 'Left',
+        'center':     'Center',
+        'flex-end':   'Right',
+        'stretch':    'Stretch'
+    };
+    const vaMap = {
+        'flex-start': 'Top',
+        'center':     'Center',
+        'flex-end':   'Bottom',
+        'stretch':    'Stretch'
+    };
+
+    function updateAlignSim() {
+        const haCss  = document.getElementById('ha_sel').value;
+        const vaCss  = document.getElementById('va_sel').value;
+        const haXaml = haMap[haCss];
+        const vaXaml = vaMap[vaCss];
+
+        const container = document.getElementById('alignContainer');
+        const inner     = document.getElementById('alignInner');
+
+        if (haCss === 'stretch') {
+            container.style.justifyContent = 'flex-start';
+            inner.style.flex  = '1';
+            inner.style.width = 'auto';
+        } else {
+            container.style.justifyContent = haCss;
+            inner.style.flex  = '0 0 auto';
+            inner.style.width = '90px';
+        }
+
+        if (vaCss === 'stretch') {
+            container.style.alignItems = 'stretch';
+            inner.style.height = 'auto';
+        } else {
+            container.style.alignItems = vaCss;
+            inner.style.height = '70px';
+        }
+
+        inner.textContent = `${haXaml}\n${vaXaml}`;
+        inner.style.whiteSpace = 'pre';
+        inner.style.fontSize = '11px';
+
+        document.getElementById('alignXaml').textContent =
+`<Button Content="רכיב"
+        HorizontalAlignment="${haXaml}"
+        VerticalAlignment="${vaXaml}"/>`;
+    }
+
+    /* ─── TextAlignment Sandbox ─── */
+    function updateTextAlignSim() {
+        const val = document.getElementById('ta_sel').value;
+        const taMap = { right: 'Right', center: 'Center', left: 'Left' };
+
+        document.getElementById('taBlock').style.textAlign  = val;
+        document.getElementById('taBlock2').style.textAlign = val;
+
+        document.getElementById('taXaml').textContent =
+`<TextBlock TextAlignment="${taMap[val]}"
+           HorizontalAlignment="Stretch"
+           Text="שלום! זהו טקסט לדוגמה..."/>`;
+    }
+
+    /* ─── Copy ─── */
+    function copyCode(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text);
+        event.target.textContent = '✅ הועתק!';
+        setTimeout(() => event.target.textContent = 'העתק', 1500);
+    }
+
+    /* ─── Complete ─── */
+    function completeLesson() {
+        try {
+            if (window.chrome?.webview)
+                window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson5' }));
+            else
+                window.location.href = '/simulators/layout_sandbox.html';
+        } catch (err) { alert('שגיאה: ' + err.message); }
+    }
+
+    // Init
+    updateAlignSim();
+    updateTextAlignSim();
+</script>
+
+</body>
+</html>

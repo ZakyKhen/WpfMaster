@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Styles & Resources Simulator — יחידה 3</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --border: #334155;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --yellow: #fbbf24;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #f1f5f9; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .top-bar { background: #1d4ed8; padding: 10px 20px; flex-shrink: 0; }
+        .top-bar h2 { font-size: 16px; }
+        .main { display: flex; flex: 1; overflow: hidden; }
+        .controls { width: 260px; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex-shrink: 0; }
+        .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 4px; }
+        label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+        select { width: 100%; background: #020617; color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 7px; font-size: 13px; }
+        .btn { background: var(--blue); color: white; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 13px; width: 100%; }
+        .btn:hover { background: #2563eb; }
+        .preview-wrap { flex: 1; padding: 16px; overflow-y: auto; }
+        .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .card { background: #020617; border-radius: 10px; border: 1px solid var(--border); padding: 14px; }
+        .card h3 { margin: 0 0 10px 0; font-size: 14px; color: #e5e7eb; }
+        .demo-box { height: 80px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-top: 8px; transition: background 0.3s, color 0.3s; }
+        .indicator { font-size: 11px; margin-top: 6px; padding: 4px 8px; border-radius: 4px; }
+        .indicator.static { background: rgba(239,68,68,.2); color: #fca5a5; }
+        .indicator.dynamic { background: rgba(16,185,129,.2); color: #6ee7b7; }
+        pre { background: #020817; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: Consolas; font-size: 12px; color: #10b981; white-space: pre-wrap; overflow-x: auto; }
+    </style>
+</head>
+<body>
+<div class="top-bar"><h2>🎨 Styles & Resources Simulator — StaticResource vs DynamicResource</h2></div>
+<div class="main">
+    <div class="controls">
+        <div class="section-title">Resource Type</div>
+        <label>סוג משאב:</label>
+        <select id="resourceType" onchange="updateDemo()">
+            <option value="static">StaticResource</option>
+            <option value="dynamic">DynamicResource</option>
+        </select>
+        <div class="section-title">Theme</div>
+        <label>מצב ערכת נושא:</label>
+        <select id="theme" onchange="changeTheme()">
+            <option value="dark">Dark Mode</option>
+            <option value="light">Light Mode</option>
+        </select>
+        <button class="btn" onclick="changeTheme()">🔄 החלף Theme</button>
+        <p style="font-size:11px;color:#94a3b8;margin-top:8px;">ב-WPF: רק רכיבים עם DynamicResource יתעדכנו בלחיצה.</p>
+    </div>
+    <div class="preview-wrap">
+        <div class="cards">
+            <div class="card">
+                <h3>🔒 StaticResource — לא מתעדכן</h3>
+                <div id="staticBox" class="demo-box" style="background:#1e293b;color:#f1f5f9;">Background: #1e293b</div>
+                <div id="staticInd" class="indicator static">שינוי Theme לא ישפיע כאן</div>
+            </div>
+            <div class="card">
+                <h3>🔄 DynamicResource — מתעדכן</h3>
+                <div id="dynamicBox" class="demo-box">Background: מתעדכן לפי Theme</div>
+                <div id="dynamicInd" class="indicator dynamic">מתעדכן עם שינוי Theme</div>
+            </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+            <h3>📄 XAML</h3>
+            <pre id="xamlOut">&lt;!-- DarkTheme.xaml --&gt;
+&lt;SolidColorBrush x:Key="AppBackground" Color="#0F172A"/&gt;
+&lt;SolidColorBrush x:Key="CardBackground" Color="#1E293B"/&gt;
+
+&lt;!-- LightTheme.xaml --&gt;
+&lt;SolidColorBrush x:Key="AppBackground" Color="#FFFFFF"/&gt;
+&lt;SolidColorBrush x:Key="CardBackground" Color="#F1F5F9"/&gt;
+
+&lt;!-- View: רכיב עם DynamicResource מתעדכן --&gt;
+&lt;Border Background="{DynamicResource AppBackground}"/&gt;
+
+&lt;!-- רכיב עם StaticResource לא מתעדכן --&gt;
+&lt;Border Background="{StaticResource AccentBrush}"/&gt;</pre>
+        </div>
+    </div>
+</div>
+<script>
+    const themes = {
+        dark: { bg: '#0F172A', card: '#1e293b', text: '#f1f5f9' },
+        light: { bg: '#FFFFFF', card: '#f1f5f9', text: '#1e293b' }
+    };
+    let currentTheme = 'dark';
+
+    function changeTheme() {
+        const sel = document.getElementById('theme');
+        currentTheme = sel.value;
+        updateDemo();
+    }
+
+    function updateDemo() {
+        const t = themes[currentTheme];
+        const staticBox = document.getElementById('staticBox');
+        const dynamicBox = document.getElementById('dynamicBox');
+        staticBox.style.background = '#1e293b';
+        staticBox.style.color = '#f1f5f9';
+        staticBox.textContent = 'StaticResource — ערך קבוע';
+        dynamicBox.style.background = t.card;
+        dynamicBox.style.color = t.text;
+        dynamicBox.textContent = 'DynamicResource — ' + (currentTheme === 'dark' ? 'Dark' : 'Light');
+    }
+    updateDemo();
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>

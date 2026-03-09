@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Binding Simulator — כיווני Binding</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --border: #334155;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --yellow: #fbbf24;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #f1f5f9;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .top-bar {
+            background: #1d4ed8;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .top-bar h2 { font-size: 16px; flex: 1; }
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .controls {
+            width: 280px;
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blue);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-top: 4px;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        select, input[type=text] {
+            width: 100%;
+            background: #020617;
+            color: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 13px;
+        }
+        .preview-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+            overflow: hidden;
+        }
+        .cards {
+            display: flex;
+            gap: 16px;
+            flex: 1;
+        }
+        .card {
+            flex: 1;
+            background: #020617;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+        }
+        .card h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+        .value-box {
+            background: #0b1120;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+        .value-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #6b7280;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 12px;
+        }
+        .arrow.two-way {
+            color: var(--green);
+        }
+        .arrow.one-way {
+            color: var(--blue);
+        }
+        .desc {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 6px;
+        }
+        .xaml-area {
+            flex-shrink: 0;
+        }
+        .xaml-header {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #xamlOutput {
+            background: #020817;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #10b981;
+            white-space: pre;
+            overflow-x: auto;
+            max-height: 120px;
+        }
+        .copy-btn {
+            background: var(--border);
+            color: #94a3b8;
+            border: none;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <h2>🔗 Binding Simulator — TwoWay / OneWay / OneTime / OneWayToSource</h2>
+    <span style="font-size:12px;color:#c7d2fe;">שנה ערך בצד ViewModel או UI וראה איך הוא מתפזר</span>
+</div>
+
+<div class="main">
+    <div class="controls">
+        <div class="section-title">מצב Binding</div>
+        <label>Mode:</label>
+        <select id="mode" onchange="updateMode()">
+            <option value="TwoWay">TwoWay (ברירת מחדל לטפסים)</option>
+            <option value="OneWay">OneWay (תצוגה בלבד)</option>
+            <option value="OneTime">OneTime (קריאה אחת)</option>
+            <option value="OneWayToSource">OneWayToSource (מה-UI למודל)</option>
+        </select>
+
+        <div class="section-title" style="margin-top:18px;">ערכי סימולציה</div>
+        <label>ערך ViewModel (Model → UI):</label>
+        <input id="vmInput" type="text" value="שלום מה-ViewModel" oninput="onVmChange()">
+
+        <label style="margin-top:8px;">ערך UI (TextBox):</label>
+        <input id="uiInput" type="text" value="שלום מה-UI" oninput="onUiChange()">
+    </div>
+
+    <div class="preview-wrap">
+        <div class="cards">
+            <div class="card">
+                <h3>🧠 ViewModel (מקור הנתונים)</h3>
+                <div class="value-box">
+                    <div class="value-label">Current VM value</div>
+                    <div id="vmValue"></div>
+                </div>
+                <div class="desc" id="vmDesc"></div>
+            </div>
+            <div class="card" style="max-width:120px;flex:0 0 120px;">
+                <div class="arrow" id="arrowMain">➡</div>
+                <div class="desc" id="modeDesc" style="margin-top:10px;font-size:11px;"></div>
+            </div>
+            <div class="card">
+                <h3>🖼️ View (TextBox + TextBlock)</h3>
+                <div class="value-box">
+                    <div class="value-label">TextBox.Text (ערך לעריכה)</div>
+                    <div id="uiValue"></div>
+                </div>
+                <div class="value-box" style="margin-top:10px;">
+                    <div class="value-label">TextBlock.Text (תצוגה בלבד)</div>
+                    <div id="tbValue"></div>
+                </div>
+                <div class="desc" id="uiDesc"></div>
+            </div>
+        </div>
+
+        <div class="xaml-area">
+            <div class="xaml-header">
+                <span>📄 XAML מקביל</span>
+                <button class="copy-btn" onclick="copyXaml()">העתק</button>
+            </div>
+            <div id="xamlOutput"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let vmValue = 'שלום מה-ViewModel';
+    let uiValue = 'שלום מה-UI';
+    let tbValue = '';
+
+    function refreshDisplay() {
+        document.getElementById('vmValue').textContent = vmValue;
+        document.getElementById('uiValue').textContent = uiValue;
+        document.getElementById('tbValue').textContent = tbValue;
+    }
+
+    function applyBindingLogic(source) {
+        const mode = document.getElementById('mode').value;
+
+        if (mode === 'TwoWay') {
+            if (source === 'vm') {
+                uiValue = vmValue;
+                tbValue = vmValue;
+            } else if (source === 'ui') {
+                vmValue = uiValue;
+                tbValue = uiValue;
+            }
+        } else if (mode === 'OneWay') {
+            if (source === 'vm') {
+                uiValue = vmValue;
+                tbValue = vmValue;
+            }
+            // שינוי ב-UI לא משפיע על VM
+        } else if (mode === 'OneTime') {
+            // נניח שה-binding כבר בוצע פעם אחת בתחילת החיים
+            // עריכות חדשות לא משפיעות על הצד השני
+        } else if (mode === 'OneWayToSource') {
+            if (source === 'ui') {
+                vmValue = uiValue;
+            }
+            // VM לא "דוחף" ל-UI
+        }
+        refreshDisplay();
+    }
+
+    function onVmChange() {
+        vmValue = document.getElementById('vmInput').value;
+        applyBindingLogic('vm');
+    }
+
+    function onUiChange() {
+        uiValue = document.getElementById('uiInput').value;
+        applyBindingLogic('ui');
+    }
+
+    function updateMode() {
+        const mode = document.getElementById('mode').value;
+        const arrow = document.getElementById('arrowMain');
+        const modeDesc = document.getElementById('modeDesc');
+        const vmDesc = document.getElementById('vmDesc');
+        const uiDesc = document.getElementById('uiDesc');
+
+        if (mode === 'TwoWay') {
+            arrow.textContent = '⇄';
+            arrow.className = 'arrow two-way';
+            modeDesc.textContent = 'TwoWay: ViewModel וה-UI מעדכנים זה את זה.';
+            vmDesc.textContent = 'שינוי ב-ViewModel מעדכן מיד את TextBox/TextBlock.';
+            uiDesc.textContent = 'שינוי ב-TextBox מעדכן את ה-ViewModel.';
+        } else if (mode === 'OneWay') {
+            arrow.textContent = '➡';
+            arrow.className = 'arrow one-way';
+            modeDesc.textContent = 'OneWay: רק מה-ViewModel ל-UI.';
+            vmDesc.textContent = 'שינוי ב-ViewModel מעדכן את ה-UI.';
+            uiDesc.textContent = 'שינוי ב-TextBox לא משפיע על ה-ViewModel.';
+        } else if (mode === 'OneTime') {
+            arrow.textContent = '⇒';
+            arrow.className = 'arrow one-way';
+            modeDesc.textContent = 'OneTime: קריאה אחת בעת טעינת המסך.';
+            vmDesc.textContent = 'value נקרא פעם אחת, אחר כך שינוי ב-VM לא משפיע.';
+            uiDesc.textContent = 'שינויים ב-UI לא משפיעים על ה-ViewModel.';
+        } else if (mode === 'OneWayToSource') {
+            arrow.textContent = '⬅';
+            arrow.className = 'arrow one-way';
+            modeDesc.textContent = 'OneWayToSource: רק מה-UI ל-ViewModel.';
+            vmDesc.textContent = 'ה-ViewModel מתעדכן רק מתוך ה-UI.';
+            uiDesc.textContent = 'TextBox דוחף ערך למודל, אבל לא מקבל ממנו.';
+        }
+
+        // עדכן XAML
+        const xaml = `<TextBox Text=\"{Binding Username, Mode=${mode}}\" />\n<TextBlock Text=\"{Binding Username, Mode=${mode === 'OneWayToSource' ? 'OneWayToSource' : 'OneWay'} }\" />`;
+        document.getElementById('xamlOutput').textContent = xaml;
+
+        // הפעל לוגיקה לפי המצב החדש
+        applyBindingLogic('vm');
+    }
+
+    function copyXaml() {
+        const text = document.getElementById('xamlOutput').textContent;
+        navigator.clipboard.writeText(text).then(()=> {
+            const btn = document.querySelector('.copy-btn');
+            const orig = btn.textContent;
+            btn.textContent = '✅ הועתק!';
+            setTimeout(() => btn.textContent = 'העתק', 1500);
+        });
+    }
+
+    // Init
+    document.getElementById('vmInput').value = vmValue;
+    document.getElementById('uiInput').value = uiValue;
+    updateMode();
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>
+

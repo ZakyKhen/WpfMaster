@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>MVVM Simulator — יחידה 5</title>
+    <style>
+        :root { --bg: #0f172a; --panel: #1e293b; --border: #334155; --blue: #3b82f6; --green: #10b981; --purple: #a855f7; --red: #ef4444; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #f1f5f9; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .top-bar { background: #1d4ed8; padding: 10px 20px; flex-shrink: 0; }
+        .top-bar h2 { font-size: 16px; }
+        .main { display: flex; flex: 1; overflow: hidden; }
+        .controls { width: 260px; background: var(--panel); border-left: 1px solid var(--border); padding: 16px; flex-shrink: 0; }
+        .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 12px 0 8px 0; }
+        label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+        input, select { width: 100%; background: #020617; color: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 7px; font-size: 13px; margin-bottom: 8px; }
+        .preview-wrap { flex: 1; padding: 20px; overflow-y: auto; }
+        .mvvm-diagram { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+        .mvvm-box { width: 140px; padding: 20px; border-radius: 12px; text-align: center; font-weight: bold; }
+        .mvvm-box.model { background: rgba(168,85,247,.2); border: 2px solid var(--purple); color: #c4b5fd; }
+        .mvvm-box.viewmodel { background: rgba(239,68,68,.2); border: 2px solid var(--red); color: #fca5a5; }
+        .mvvm-box.view { background: rgba(16,185,129,.2); border: 2px solid var(--green); color: #6ee7b7; }
+        .arrow { font-size: 24px; color: #64748b; }
+        .card { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+        .card h3 { margin: 0 0 10px 0; font-size: 14px; color: #e5e7eb; }
+        .btn { background: var(--blue); color: white; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 13px; }
+        .btn:disabled { background: #4b5563; cursor: not-allowed; opacity: 0.7; }
+        .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .nav-btns button { background: #334155; color: #f1f5f9; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 12px; }
+        .nav-btns button:hover { background: var(--blue); }
+        .current-view { background: rgba(16,185,129,.15); border: 1px solid var(--green); border-radius: 8px; padding: 12px; margin-top: 10px; font-family: Consolas; }
+        pre { background: #020817; border-radius: 6px; padding: 10px; font-size: 12px; color: #10b981; white-space: pre-wrap; overflow-x: auto; margin-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="top-bar"><h2>🏗 MVVM Simulator — מבנה, Command, Navigation</h2></div>
+<div class="main">
+    <div class="controls">
+        <div class="section-title">Command / CanExecute</div>
+        <label>Username:</label>
+        <input id="uname" type="text" placeholder="הקלד שם" oninput="updateCanExecute()">
+        <label>Password:</label>
+        <input id="upass" type="text" placeholder="הקלד סיסמה" oninput="updateCanExecute()">
+        <button id="loginBtn" class="btn" disabled>כניסה</button>
+        <p style="font-size:11px;color:#94a3b8;margin-top:8px;">כפתור פעיל רק כששני השדות מלאים.</p>
+
+        <div class="section-title">Navigation</div>
+        <p style="font-size:12px;color:#cbd5e1;">לחץ על מסך לניווט:</p>
+        <div class="nav-btns">
+            <button onclick="navigate('Login')">Login</button>
+            <button onclick="navigate('Register')">Register</button>
+            <button onclick="navigate('Dashboard')">Dashboard</button>
+            <button onclick="navigate('Admin')">Admin</button>
+        </div>
+        <div class="current-view" id="currentView">CurrentView: (בחר מסך)</div>
+    </div>
+    <div class="preview-wrap">
+        <div class="mvvm-diagram">
+            <div class="mvvm-box model">📦 Model<br><small style="font-weight:normal;">User, Product</small></div>
+            <span class="arrow">→</span>
+            <div class="mvvm-box viewmodel">⚙️ ViewModel<br><small style="font-weight:normal;">Properties + Commands</small></div>
+            <span class="arrow">⇄</span>
+            <div class="mvvm-box view">🖼️ View<br><small style="font-weight:normal;">XAML + Binding</small></div>
+        </div>
+        <div class="card">
+            <h3>📄 דוגמה ל-RelayCommand + CanExecute</h3>
+            <pre>LoginCommand = new RelayCommand(
+    execute: DoLogin,
+    canExecute: () => !string.IsNullOrWhiteSpace(Username)
+                  && !string.IsNullOrWhiteSpace(Password)
+);
+// בכל setter:
+set { SetProperty(ref _username, value);
+      LoginCommand.RaiseCanExecuteChanged(); }</pre>
+        </div>
+        <div class="card">
+            <h3>📄 דוגמה ל-NavigationService</h3>
+            <pre>navService.NavigateTo("Register");
+// MainViewModel מאזין:
+NavigationRequested += (viewName) => {
+    CurrentView = viewName;
+    Content = GetView(viewName);
+};</pre>
+        </div>
+    </div>
+</div>
+<script>
+    function updateCanExecute() {
+        const u = document.getElementById('uname').value.trim();
+        const p = document.getElementById('upass').value.trim();
+        document.getElementById('loginBtn').disabled = !u || !p;
+    }
+
+    function navigate(viewName) {
+        document.getElementById('currentView').textContent = 'CurrentView: ' + viewName;
+    }
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>

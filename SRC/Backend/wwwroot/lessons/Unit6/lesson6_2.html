@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 6.2 — Connected Mode</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 6.2 — <term>Connected Mode</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין Connected Mode — פתיחה, פקודה, סגירה; ב) לממש AddUser, UpdateUser, DeleteUser; ג) להשתמש ב-Parameters בלבד (לא string concatenation).
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>Connected Mode</term></dt>
+<dd>חיבור פתוח ל-DB — Open, ExecuteNonQuery/ExecuteReader, סגירה. מתאים ל-Insert, Update, Delete.</dd>
+<dt><term>ExecuteNonQuery</term></dt>
+<dd>מריץ INSERT/UPDATE/DELETE ומחזיר מספר שורות שהושפעו. לא מחזיר נתונים.</dd>
+<dt><term>Parameters</term></dt>
+<dd>משתנים מקוממים ב-SQL — $u, $id. מונע SQL Injection ומאפשר ערכים NULL.</dd>
+<dt><term>using</term></dt>
+<dd>סוגר Connection אוטומטית גם אם יש חריגה. חובה בכל גישה ל-DB.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה Parameters ולא concatenation?</strong><br><br>
+<strong>אבטחה:</strong> מניעת SQL Injection. <strong>נתונים:</strong> תווים מיוחדים (', ", \) מטופלים אוטומטית. <strong>NULL:</strong> AddWithValue מטפל ב-null.
+</div>
+
+<h2>💻 דוגמאות קוד</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// AddUser — Connected Mode</span>
+public void AddUser(User user) {
+    using var connection = new SqliteConnection(_connectionString);
+    connection.Open();
+    var cmd = connection.CreateCommand();
+    cmd.CommandText = <span class="val">"INSERT INTO Users (Username, Email, PasswordHash, Role) VALUES ($u,$e,$h,$r)"</span>;
+    cmd.Parameters.AddWithValue(<span class="val">"$u"</span>, user.Username);
+    cmd.Parameters.AddWithValue(<span class="val">"$e"</span>, user.Email);
+    cmd.Parameters.AddWithValue(<span class="val">"$h"</span>, user.PasswordHash);
+    cmd.Parameters.AddWithValue(<span class="val">"$r"</span>, user.Role);
+    cmd.ExecuteNonQuery();
+}</pre>
+</div>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+<pre id="code2"><span class="comment">// DeleteUser</span>
+public void DeleteUser(int userId) {
+    using var conn = new SqliteConnection(_connectionString);
+    conn.Open();
+    var cmd = conn.CreateCommand();
+    cmd.CommandText = <span class="val">"DELETE FROM Users WHERE Id=$id"</span>;
+    cmd.Parameters.AddWithValue(<span class="val">"$id"</span>, userId);
+    cmd.ExecuteNonQuery();
+}</pre>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>ממש AddItem, UpdateItem, DeleteItem ב-DatabaseService.</li>
+<li>השתמש תמיד ב-Parameters — לא string concatenation.</li>
+<li>כל מתודה עם using var connection.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/sqlite-net" target="_blank" style="color:#60a5fa;">Microsoft.Data.Sqlite</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit6_lesson2'}));else location.href='/lessons/Unit6/lesson6_3.html';}catch(e){alert('שגיאה: '+e.message);}}
+</script>
+</body>
+</html>

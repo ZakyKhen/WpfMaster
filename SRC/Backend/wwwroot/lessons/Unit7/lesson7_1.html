@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 7.1 — תפקידים והרשאות</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 7.1 — תפקידים והרשאות</h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין תפקידים Guest, User, Admin; ב) לבנות תפריט צד דינמי לפי Role; ג) להסתיר Admin מ-User רגיל.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>Role</term></dt>
+<dd>תפקיד המשתמש — Guest, User, Admin. שמור ב-User.Role ובטבלת Users.</dd>
+<dt><term>תפריט דינמי</term></dt>
+<dd>תפריט שמשתנה לפי CurrentUser.Role — Admin רואה פריט "ניהול משתמשים", User לא.</dd>
+<dt><term>Visibility</term></dt>
+<dd>הסתרה/הצגה לפי תנאי — Visibility="{Binding IsAdmin, Converter=...}" או קוד ב-ViewModel.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה Role ולא הרשאות ידניות?</strong><br><br>
+<strong>אבטחה:</strong> בדיקה מרכזית — CurrentUser.Role == "Admin". <strong>חוויית משתמש:</strong> תפריט מותאם — אין פריטים שמשתמש לא יכול לגשת אליהם.
+</div>
+
+<h2>💻 דוגמאות קוד</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// בניית תפריט לפי Role</span>
+if (CurrentUser.Role == <span class="val">"Admin"</span>)
+    AddAdminMenuItem();
+
+<span class="comment">// או ב-XAML — Visibility לפי Converter</span>
+<span class="tag">&lt;MenuItem</span> <span class="attr">Header</span>=<span class="val">"ניהול משתמשים"</span>
+          <span class="attr">Visibility</span>=<span class="val">"{Binding CurrentUser.Role, Converter={StaticResource RoleToVisibility}}"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>שמור Role ב-User (Guest, User, Admin).</li>
+<li>תפריט צד דינמי — Admin רואה "ניהול", User לא.</li>
+<li>הסתר Admin Dashboard מ-User רגיל.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/menu" target="_blank" style="color:#60a5fa;">Menu Control</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit7_lesson1'}));else location.href='/lessons/Unit7/lesson7_2.html';}catch(e){alert('שגיאה: '+e.message);}}
+</script>
+</body>
+</html>

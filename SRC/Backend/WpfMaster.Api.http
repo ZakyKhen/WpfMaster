@@ -1,0 +1,6 @@
+@WpfMaster.Api_HostAddress = http://localhost:5260
+
+GET {{WpfMaster.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

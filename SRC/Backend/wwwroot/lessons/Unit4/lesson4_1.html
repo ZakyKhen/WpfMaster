@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 4.1 — כיווני Binding</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box h3{color:#60a5fa;margin-bottom:12px;}
+.glossary-box dl{margin:0;padding:0;} .glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+table.modes-table{width:100%;border-collapse:collapse;background:#0f172a;border-radius:8px;overflow:hidden;margin:20px 0;}
+table.modes-table th{background:#1d4ed8;color:white;padding:12px 16px;text-align:right;}
+table.modes-table td{border:1px solid #334155;padding:12px 16px;color:#cbd5e1;}
+table.modes-table tr:nth-child(even){background:#1e293b;}
+.sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:20px;margin:24px 0;}
+.sim-box h4{color:#60a5fa;margin-bottom:12px;}
+.sim-inline{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:16px 0;}
+.sim-inline input{background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:6px;padding:8px 12px;font-size:14px;width:180px;}
+.sim-inline .arrow{color:#10b981;font-size:18px;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 4.1 — כיווני <term>Binding</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין את ארבעת כיווני ה-Binding; ב) לדעת מתי להשתמש בכל כיוון; ג) ליישם Binding נכון ב-TextBox, TextBlock ו-Label.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>Binding</term> — חיבור נתונים</dt>
+<dd>מנגנון WPF שמחבר בין <strong>מקור נתונים</strong> (ViewModel) ל־<strong>רכיב UI</strong> (View). השינוי באחד משפיע על השני לפי כיוון ה-Binding.</dd>
+<dt><term>TwoWay</term></dt>
+<dd>זרימה דו-כיוונית: שינוי ב-ViewModel מתעדכן ב-UI, ושינוי ב-UI (למשל הקלדה ב-TextBox) מתעדכן ב-ViewModel. מתאים לשדות עריכה.</dd>
+<dt><term>OneWay</term></dt>
+<dd>זרימה מקור→יעד בלבד. שינוי ב-ViewModel מתעדכן ב-UI. שינוי ב-UI לא משפיע על המקור. מתאים ל-TextBlock, Label.</dd>
+<dt><term>OneTime</term></dt>
+<dd>קריאה חד-פעמית בהעמסת הדף. לא מתעדכן כשמשנים את המקור. מתאים לטקסט קבוע.</dd>
+<dt><term>OneWayToSource</term></dt>
+<dd>זרימה יעד→מקור בלבד. המשתמש משנה את ה-UI, והערך נשמר במקור. מתאים לשמירת ערך מהממשק בלי להציג עדכונים מהמקור.</dd>
+</dl>
+</div>
+
+<h2>📋 טבלת השוואה — כיווני Binding</h2>
+<table class="modes-table">
+<thead><tr><th>כיוון</th><th>מקור → יעד</th><th>יעד → מקור</th><th>דוגמה טיפוסית</th></tr></thead>
+<tbody>
+<tr><td><strong>TwoWay</strong></td><td>✅</td><td>✅</td><td>TextBox, CheckBox, Slider</td></tr>
+<tr><td><strong>OneWay</strong></td><td>✅</td><td>❌</td><td>TextBlock, Label, Image</td></tr>
+<tr><td><strong>OneTime</strong></td><td>✅ (פעם אחת)</td><td>❌</td><td>כותרת קבועה, הערה</td></tr>
+<tr><td><strong>OneWayToSource</strong></td><td>❌</td><td>✅</td><td>שדה שמעדכן את המקור בלבד</td></tr>
+</tbody>
+</table>
+
+<div class="why-card">
+<strong>❓ למה זה חשוב?</strong><br><br>
+בחירת הכיוון הנכון חוסכת עדכונים מיותרים ומשפיעה על ביצועים. TextBlock לא צריך TwoWay כי המשתמש לא עורך אותו. TextBox חייב TwoWay כדי שההקלדה תשמר ב-ViewModel.
+</div>
+
+<h2>💻 דוגמאות קוד מה-Demo</h2>
+
+<h3>TwoWay — TextBox</h3>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1">&lt;TextBox Text="{Binding TwoWayText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/&gt;</pre>
+</div>
+<p style="color:#94a3b8;font-size:14px;">שני TextBox-ים מחוברים לאותו Property — עריכה באחד מעדכנת את השני. (BindingDemoView.xaml)</p>
+
+<h3>OneWay — TextBlock</h3>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+<pre id="code2">&lt;TextBlock Text="{Binding DisplayText, Mode=OneWay}"/&gt;</pre>
+</div>
+<p style="color:#94a3b8;font-size:14px;">TextBlock מציג ערך מה-ViewModel אך המשתמש לא עורך אותו.</p>
+
+<h3>OneTime — ערך קבוע</h3>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code3')">העתק</button>
+<pre id="code3">&lt;TextBlock Text="{Binding StaticTitle, Mode=OneTime}"/&gt;</pre>
+</div>
+
+<h3>OneWayToSource</h3>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code4')">העתק</button>
+<pre id="code4">&lt;TextBox Text="{Binding SearchQuery, Mode=OneWayToSource}"/&gt;</pre>
+</div>
+<p style="color:#94a3b8;font-size:14px;">ההקלדה נשמרת ב-ViewModel, אך ה-TextBox לא מקבל עדכונים מהמקור.</p>
+
+<h2>🖥️ סימולציה קצרה</h2>
+<div class="sim-box">
+<h4>זרימת נתונים — TwoWay</h4>
+<p style="color:#cbd5e1;margin-bottom:12px;">שנה את הערך בשדה — שני השדות מחוברים לאותו מקור (דמו):</p>
+<div class="sim-inline">
+<input type="text" id="simA" placeholder="שדה א׳" oninput="simTwoWay()"/>
+<span class="arrow">↔</span>
+<input type="text" id="simB" placeholder="שדה ב׳" oninput="simTwoWayB()"/>
+</div>
+<p style="color:#10b981;font-size:13px;margin-top:12px;">💡 ב-Demo המלא: פתח את <strong>דמו Data Binding</strong> בסרגל הצד ובחר TwoWay.</p>
+<p><a href="/simulators/binding_simulator.html" target="_blank" style="color:#60a5fa;">→ לפתוח סימולטור Binding מלא</a></p>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>חבר TextBox למשתנה Username עם <code>Mode=TwoWay</code>.</li>
+<li>חבר TextBlock להצגת הודעת ברכה עם <code>Mode=OneWay</code>.</li>
+<li>בדוק ב-Demo את ארבעת המצבים: TwoWay, OneWay, OneTime, OneWayToSource.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/data-binding-overview" target="_blank" style="color:#60a5fa;">Data Binding Overview (WPF .NET)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.data.binding.mode" target="_blank" style="color:#60a5fa;">Binding.Mode Property</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){ var t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); event.target.textContent='הועתק!'; setTimeout(function(){event.target.textContent='העתק';},1500); }
+function simTwoWay(){ var a=document.getElementById('simA'); var b=document.getElementById('simB'); if(b.value!==a.value) b.value=a.value; }
+function simTwoWayB(){ var a=document.getElementById('simA'); var b=document.getElementById('simB'); if(a.value!==b.value) a.value=b.value; }
+function completeLesson(){ if(window.chrome&&window.chrome.webview) window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit4_lesson1'})); else window.location.href='/lessons/Unit4/lesson4_2.html'; }
+</script>
+</body>
+</html>

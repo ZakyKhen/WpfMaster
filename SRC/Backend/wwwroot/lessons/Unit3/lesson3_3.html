@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 3.3 — Dark/Light Mode + ResourceDictionary</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px 20px 20px 50px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .copy-btn:hover{background:#2563eb;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;} .kw{color:#c586c0;} .type{color:#4ec9b0;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;font-family:'Consolas',monospace;}
+        table{width:100%;border-collapse:collapse;margin:20px 0;}
+        th{background:#1e3a5f;color:#93c5fd;padding:10px 14px;text-align:right;}
+        td{padding:10px 14px;border-bottom:1px solid #1e293b;vertical-align:top;}
+        tr:hover td{background:#1e293b;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .task-box h3{color:#60a5fa;margin-top:0;} .task-box ol{color:#cbd5e1;padding-right:20px;} .task-box li{margin-bottom:10px;}
+        .tip-box{background:#1c1200;border:1px solid #fbbf24;border-radius:10px;padding:16px 20px;margin:20px 0;}
+        .tip-box strong{color:#fbbf24;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;transition:background 0.2s;}
+        .progress-btn:hover{background:#059669;}
+        .section-num{background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;}
+        .sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:20px 0;}
+        .sim-box h4{color:#60a5fa;margin:0 0 12px;font-size:14px;}
+    </style>
+</head>
+<body>
+<h1>🌙 שיעור 3.3 — Dark/Light Mode + <term>ResourceDictionary</term></h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    להבין את מבנה ה-<code>ResourceDictionary</code> ב-WPF ואיך בנויה מערכת ה-Theme
+    של האפליקציה הדמו — קובץ <code>DarkTheme.xaml</code> + <code>LightTheme.xaml</code>
+    שמוחלפים ב-Runtime.
+</div>
+
+<h2><span class="section-num">1</span> מבנה קבצי ה-Resources</h2>
+<table>
+    <tr><th>קובץ</th><th>מטרה</th><th>נטען ב</th></tr>
+    <tr><td><code>Colors.xaml</code></td><td>צבעי מותג קבועים — AccentBrush, ErrorBrush</td><td>App.xaml (תמיד)</td></tr>
+    <tr><td><code>DarkTheme.xaml</code></td><td>רקע/טקסט כהה</td><td>App.xaml (ברירת מחדל)</td></tr>
+    <tr><td><code>LightTheme.xaml</code></td><td>רקע/טקסט בהיר — אותן Keys, ערכים שונים</td><td>ToggleTheme() ב-Runtime</td></tr>
+    <tr><td><code>AppStyles.xaml</code></td><td>Styles לכל הרכיבים</td><td>App.xaml (תמיד)</td></tr>
+</table>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">&lt;!-- App.xaml — רישום ה-ResourceDictionaries --&gt;</span>
+<span class="tag">&lt;Application.Resources&gt;</span>
+    <span class="tag">&lt;ResourceDictionary&gt;</span>
+        <span class="tag">&lt;ResourceDictionary.MergedDictionaries&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/Colors.xaml"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/DarkTheme.xaml"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/AppStyles.xaml"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/ResourceDictionary.MergedDictionaries&gt;</span>
+
+        <span class="comment">&lt;!-- Converters --&gt;</span>
+        <span class="tag">&lt;conv:BoolToVisibilityConverter</span>
+            <span class="attr">x:Key</span>=<span class="val">"BoolToVisibility"</span>
+            <span class="attr">xmlns:conv</span>=<span class="val">"clr-namespace:YourApp.Wpf.Converters"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/ResourceDictionary&gt;</span>
+<span class="tag">&lt;/Application.Resources&gt;</span></pre>
+</div>
+
+<h2><span class="section-num">2</span> DarkTheme.xaml ו-LightTheme.xaml</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="comment">&lt;!-- DarkTheme.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary</span>
+    <span class="attr">xmlns</span>=<span class="val">"http://schemas.microsoft.com/winfx/2006/xaml/presentation"</span>
+    <span class="attr">xmlns:x</span>=<span class="val">"http://schemas.microsoft.com/winfx/2006/xaml"</span><span class="tag">&gt;</span>
+
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>   <span class="attr">Color</span>=<span class="val">"#0F172A"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"PanelBackground"</span>  <span class="attr">Color</span>=<span class="val">"#1E293B"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span>   <span class="attr">Color</span>=<span class="val">"#1E293B"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextPrimary"</span>      <span class="attr">Color</span>=<span class="val">"#F1F5F9"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextSecondary"</span>    <span class="attr">Color</span>=<span class="val">"#94A3B8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"BorderBrush"</span>      <span class="attr">Color</span>=<span class="val">"#334155"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"InputBackground"</span>  <span class="attr">Color</span>=<span class="val">"#0F172A"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/ResourceDictionary&gt;</span>
+
+<span class="comment">&lt;!-- LightTheme.xaml — אותן Keys! --&gt;</span>
+<span class="tag">&lt;ResourceDictionary</span> <span class="attr">...</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>   <span class="attr">Color</span>=<span class="val">"#FFFFFF"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"PanelBackground"</span>  <span class="attr">Color</span>=<span class="val">"#F8FAFC"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span>   <span class="attr">Color</span>=<span class="val">"#F1F5F9"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextPrimary"</span>      <span class="attr">Color</span>=<span class="val">"#1E293B"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextSecondary"</span>    <span class="attr">Color</span>=<span class="val">"#64748B"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"BorderBrush"</span>      <span class="attr">Color</span>=<span class="val">"#CBD5E1"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"InputBackground"</span>  <span class="attr">Color</span>=<span class="val">"#FFFFFF"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<!-- סימולטור Theme Viewer -->
+<div class="sim-box">
+    <h4>🎮 Theme Viewer — ראה את כל הצבעים</h4>
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <button onclick="simSetTheme('dark')" id="btnDark" style="background:#1d4ed8;color:white;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:12px;font-weight:bold;">🌙 Dark Mode</button>
+        <button onclick="simSetTheme('light')" id="btnLight" style="background:#334155;color:white;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:12px;">☀️ Light Mode</button>
+    </div>
+    <div id="themeViewer" style="border-radius:8px;padding:16px;transition:all 0.4s;">
+        <div id="tvPanel" style="border-radius:8px;padding:14px;margin-bottom:10px;border:1px solid;">
+            <div id="tvTitle" style="font-weight:bold;font-size:16px;margin-bottom:8px;">כותרת (TextPrimary)</div>
+            <div id="tvSub" style="font-size:13px;margin-bottom:12px;">תיאור משני (TextSecondary)</div>
+            <div style="display:flex;gap:8px;">
+                <div id="tvBtn1" style="padding:8px 16px;border-radius:6px;color:white;font-size:12px;font-weight:bold;">כפתור ראשי</div>
+                <div id="tvInput" style="padding:8px 12px;border-radius:6px;font-size:12px;flex:1;border:1px solid;">שדה קלט (InputBackground)</div>
+            </div>
+        </div>
+        <div id="tvXaml" style="background:#0f172a;border:1px solid #1e3a5f;border-radius:6px;padding:10px 14px;font-family:Consolas,monospace;font-size:11px;color:#10b981;white-space:pre;overflow-x:auto;"></div>
+    </div>
+</div>
+
+<div class="tip-box">
+    <strong>💡 הסדר חשוב ב-MergedDictionaries:</strong><br>
+    WPF מחפש Resource מהאחרון לראשון. לכן יש לשים את ה-Theme <strong>לפני</strong> AppStyles,
+    כך ש-AppStyles יכול להשתמש ב-Keys שהוגדרו ב-Theme.
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>פתח <code>DarkTheme.xaml</code> ו-<code>LightTheme.xaml</code> — ודא ש-Keys זהים בשניהם.</li>
+        <li>הוסף Key חדש: <code>SidebarBackground</code> בשני קבצי ה-Theme.</li>
+        <li>השתמש בו ב-<code>MainWindow.xaml</code>: <code>Background="{DynamicResource SidebarBackground}"</code>.</li>
+        <li>לחץ על כפתור Theme ובדוק שה-Sidebar משתנה.</li>
+    </ol>
+</div>
+
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/fundamentals/xaml-resources-merged-dictionaries" target="_blank" style="color:#60a5fa;">Merged Resource Dictionaries</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    const themes = {
+        dark: { bg:'#0F172A', panel:'#1E293B', title:'#F1F5F9', sub:'#94A3B8', border:'#334155', input:'#0F172A', inputText:'#F1F5F9' },
+        light:{ bg:'#FFFFFF', panel:'#F1F5F9', title:'#1E293B', sub:'#64748B', border:'#CBD5E1', input:'#FFFFFF', inputText:'#1E293B' }
+    };
+    function simSetTheme(t) {
+        const th = themes[t];
+        document.getElementById('themeViewer').style.background = th.bg;
+        const panel = document.getElementById('tvPanel');
+        panel.style.background = th.panel; panel.style.borderColor = th.border;
+        document.getElementById('tvTitle').style.color = th.title;
+        document.getElementById('tvSub').style.color = th.sub;
+        document.getElementById('tvBtn1').style.background = '#0984e3';
+        const inp = document.getElementById('tvInput');
+        inp.style.background = th.input; inp.style.color = th.inputText; inp.style.borderColor = th.border;
+        document.getElementById('btnDark').style.background = t==='dark' ? '#1d4ed8' : '#334155';
+        document.getElementById('btnLight').style.background = t==='light' ? '#0ea5e9' : '#334155';
+        document.getElementById('tvXaml').textContent =
+`<!-- ${t==='dark'?'DarkTheme':'LightTheme'}.xaml -->
+AppBackground   = "${th.bg}"
+PanelBackground = "${th.panel}"
+TextPrimary     = "${th.title}"
+TextSecondary   = "${th.sub}"
+BorderBrush     = "${th.border}"
+InputBackground = "${th.input}"`;
+    }
+    function copyCode(id) {
+        navigator.clipboard.writeText(document.getElementById(id).innerText);
+        event.target.textContent = '✅ הועתק!';
+        setTimeout(() => event.target.textContent = 'העתק', 1500);
+    }
+    function completeLesson() {
+        if (window.chrome?.webview) window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit3_lesson3' }));
+        else window.location.href = '/lessons/Unit3/lesson3_4.html';
+    }
+    simSetTheme('dark');
+</script>
+</body>
+</html>

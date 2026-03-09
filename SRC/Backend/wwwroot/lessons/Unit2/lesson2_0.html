@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>יחידה 2 — Layout: מבוא</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <style>
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+        tr:hover td { background: #1e293b; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+    </style>
+    <script src="/js/glossary-tooltip.js"></script>
+</head>
+<body>
+
+<h1>📐 יחידה 2 — Layout: מבוא</h1>
+
+<div class="why-card" style="background:#0a1628; border:2px solid #334155; border-radius:12px; padding:24px;">
+    <strong>📖 מהו Layout ב-WPF?</strong><br><br>
+    <term>Layout</term> הוא הדרך שבה WPF מארגנת ומציבה רכיבים על המסך. כל חלון, טופס או דף בנוי מקונטיינרים (Panels) שמכילים בתוכם רכיבים — כפתורים, תוויות, שדות קלט. בלי Layout מובנה, הרכיבים לא ידעו היכן להופיע ולא יהיה קשר בין גודל החלון לגודל התוכן.
+</div>
+
+<div class="pedagogy-card" style="background:#0f172a; border-right:4px solid #1d4ed8;">
+    <strong>🎯 מטרת יחידה 2 — Layout ועיצוב ממשק:</strong><br>
+    ביחידה זו תלמד איך לעצב את <em>המבנה והמראה</em> של כל מסך באפליקציה שלך: חלוקה לשורות ועמודות, שלד (Header/Sidebar/Content), עיצוב אחיד עם Styles, ומרווחים מקצועיים.
+</div>
+
+<div style="background:#0f2d1a; border:1px solid #059669; border-radius:10px; padding:18px 20px; margin:20px 0; color:#a7f3d0;">
+    <strong>מטרת עיצוב הדף:</strong> שבסוף היחידה תוכל לבנות מסך שנראה מקצועי — עם פריסה ברורה, כפתורים מיושרים ומרווחים עקביים. הכלי הראשון והחשוב ביותר לשם כך הוא <term>Grid</term>.
+</div>
+
+<h2>📦 סקירת כלי Layout ב-WPF</h2>
+<p>לפני שנצלול לשיעורים הספציפיים, הנה מבט כללי על ארבעת הקונטיינרים העיקריים שתלמד ביחידה הזו:</p>
+<table>
+    <tr>
+        <th>קונטיינר</th>
+        <th>תיאור</th>
+        <th>שימוש נפוץ</th>
+    </tr>
+    <tr>
+        <td><code>Grid</code></td>
+        <td>שורות ועמודות — פריסה מדויקת לפי תאים</td>
+        <td>טפסי Login, DataGrid, כל מסך עם חלוקה ברורה</td>
+    </tr>
+    <tr>
+        <td><code>DockPanel</code></td>
+        <td>הצמדה ל־Top / Bottom / Left / Right</td>
+        <td>Header, Sidebar, Footer — שלד האפליקציה</td>
+    </tr>
+    <tr>
+        <td><code>StackPanel</code></td>
+        <td>רכיבים בטור או בשורה (אחד אחרי השני)</td>
+        <td>רשימות, טפסים פשוטים, כפתורים בטור</td>
+    </tr>
+    <tr>
+        <td><code>WrapPanel</code></td>
+        <td>רכיבים שמתעטפים לשורה הבאה כשנגמר המקום</td>
+        <td>תגיות, גלריות, חיפוש לפי קטגוריות</td>
+    </tr>
+</table>
+<p style="color:#94a3b8; font-size:14px;">בשיעור הבא נתחיל עם <strong>Grid</strong> — הקונטיינר המרכזי שתשתמש בו בכל מסך.</p>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">המשך — שיעור 2.1 Grid</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function completeLesson(){
+    try {
+        if (window.chrome?.webview) {
+            window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson0' }));
+        } else {
+            window.location.href = '/lessons/Unit2/lesson2_1.html';
+        }
+    } catch (e) { alert('שגיאה: ' + e.message); }
+}
+</script>
+
+</body>
+</html>

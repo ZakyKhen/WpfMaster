@@ -1,0 +1,178 @@
+<Window x:Class="WpfMaster.Demo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WpfMaster.Demo.ViewModels"
+        xmlns:views="clr-namespace:WpfMaster.Demo.Views"
+        Title="WPF Masterclass — Demo App"
+        Height="700" Width="1100"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackground}"
+        FlowDirection="RightToLeft">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <!-- DataTemplates: כל ViewModel ממופה ל-View שלו אוטומטית -->
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:LoginViewModel}">
+            <views:LoginView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RegisterViewModel}">
+            <views:RegisterView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdminViewModel}">
+            <views:AdminDashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AdminShellViewModel}">
+            <views:AdminShellView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BindingDemoViewModel}">
+            <views:BindingDemoView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DataViewModel}">
+            <views:DataView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel LastChildFill="True">
+
+        <!-- Header -->
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource HeaderBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="🎓 WPF Masterclass Demo"
+                           Foreground="{DynamicResource PrimaryText}"
+                           FontSize="20" FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <!-- פרטי משתמש + כפתורי פעולה -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+
+                    <!-- שם משתמש ותפקיד — Binding ל-MainViewModel ישירות -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,16,0"
+                                Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding CurrentUser.Username}"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   FontWeight="Bold" VerticalAlignment="Center" FontSize="13"/>
+                        <TextBlock Text=" | "
+                                   Foreground="{DynamicResource SecondaryText}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding CurrentUser.Role}"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+
+                    <!-- Toggle Theme -->
+                    <Button Command="{Binding ToggleThemeCommand}"
+                            Style="{StaticResource NavButton}"
+                            Padding="8,4" Margin="0,0,4,0">
+                        <TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="☀️ בהיר"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsDarkMode}" Value="True">
+                                            <Setter Property="Text" Value="🌙 כהה"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Border DockPanel.Dock="Bottom"
+                Background="{DynamicResource CardBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="16,4">
+            <TextBlock Text="גרסה 1.0 | WPF Masterclass Demo © 2026"
+                       Foreground="{DynamicResource SecondaryText}"
+                       HorizontalAlignment="Center" FontSize="11"/>
+        </Border>
+
+        <!-- Sidebar — מוצג רק אחרי Login -->
+        <Border DockPanel.Dock="Left" Width="210"
+                Background="{DynamicResource SidebarBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,1,0"
+                Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVisibility}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- כותרת Sidebar -->
+                <Border Grid.Row="0" Padding="16,20,16,8"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBlock Text="📚 תפריט ראשי"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   FontSize="13" FontWeight="Bold"/>
+                        <TextBlock Foreground="{DynamicResource SecondaryText}"
+                                   FontSize="11" Margin="0,4,0,0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0} | {1}">
+                                    <Binding Path="CurrentUser.Username"/>
+                                    <Binding Path="CurrentUser.Role"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- כפתורי ניווט — NavItems מ-MainViewModel -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding NavItems}" Margin="8,8">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Label}"
+                                        Command="{Binding DataContext.NavigateCommand,
+                                                  RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding ViewName}"
+                                        Style="{StaticResource NavButton}"
+                                        Margin="0,2"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- כפתור יציאה בתחתית Sidebar -->
+                <Border Grid.Row="2"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="8,8">
+                    <Button Content="🚪 יציאה"
+                            Command="{Binding LogoutCommand}"
+                            Style="{StaticResource NavButton}"
+                            Foreground="{StaticResource ErrorBrush}"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- אזור תוכן ראשי -->
+        <ContentControl Content="{Binding CurrentView}" Margin="0"/>
+
+    </DockPanel>
+</Window>

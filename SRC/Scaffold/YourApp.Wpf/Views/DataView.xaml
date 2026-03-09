@@ -1,0 +1,134 @@
+<!--
+╔══════════════════════════════════════════════════════════╗
+║  DataView.xaml                                           ║
+║  תפקיד: ניהול הנתונים הראשיים — רשימה + CRUD + חיפוש   ║
+╚══════════════════════════════════════════════════════════╝
+
+מה יש לבנות כאן:
+[1] שדה חיפוש + placeholder — SearchText (OneWayToSource)
+[2] DataGrid — מחובר ל-FilteredItems, עמודות לפי המודל
+[3] טופס הוספה/עריכה — שדות עם TwoWay Binding
+[4] כפתורי Save / Cancel / Edit / Delete
+[5] FormTitle — OneWay Binding לכותרת הטופס
+ראה שיעורים: 4.1 (Binding), 4.4 (DataGrid), 6.2+6.3 (CRUD)
+-->
+<UserControl x:Class="YourApp.Wpf.Views.DataView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource AppBackground}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>  <!-- כותרת + חיפוש -->
+            <RowDefinition Height="*"/>     <!-- DataGrid -->
+            <RowDefinition Height="Auto"/>  <!-- טופס -->
+        </Grid.RowDefinitions>
+
+        <!-- ─── שורת כותרת וחיפוש ─── -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- TODO [1]: כותרת לפי הפרויקט שלך -->
+            <TextBlock Grid.Column="0"
+                       Text="📋 ניהול נתונים"
+                       Foreground="{DynamicResource PrimaryText}"
+                       FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+
+            <!-- TODO [1]: שדה חיפוש עם placeholder -->
+            <!-- Text="{Binding SearchText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}" -->
+            <Grid Grid.Column="1" Width="220">
+                <TextBox Background="#FFFFFF" Foreground="#1A1A2E"
+                         BorderBrush="{DynamicResource BorderBrush}"
+                         BorderThickness="1" Padding="10,7" FontSize="13"/>
+                <!-- TODO [1]: הוסף Binding לשדה חיפוש -->
+                <!-- TODO [1]: הוסף placeholder TextBlock עם DataTrigger -->
+            </Grid>
+        </Grid>
+
+        <!-- ─── DataGrid ─── -->
+        <!-- TODO [2]: הגדר עמודות לפי YourModel שלך -->
+        <!-- AutoGenerateColumns="False" לשליטה מלאה על העמודות -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding FilteredItems}"
+                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  Margin="0,0,0,16">
+            <DataGrid.Columns>
+                <!-- TODO [2]: הגדר עמודות לפי המודל שלך -->
+                <!-- דוגמה לפרויקט ספרייה:
+                <DataGridTextColumn Header="כותרת"  Binding="{Binding Title}"  Width="*"/>
+                <DataGridTextColumn Header="מחבר"   Binding="{Binding Author}" Width="*"/>
+                <DataGridTextColumn Header="זמינות" Binding="{Binding IsAvailable}" Width="100"/>
+                -->
+                <DataGridTextColumn Header="שם"     Binding="{Binding Name}"   Width="*"/>
+                <DataGridTextColumn Header="סטטוס"  Binding="{Binding Status}" Width="120"/>
+                <!-- TODO [2]: הוסף עמודות, מחק/שנה לפי המודל שלך -->
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ─── טופס הוספה/עריכה ─── -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource CardBackground}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1" CornerRadius="8" Padding="20">
+            <StackPanel>
+
+                <!-- TODO [5]: כותרת טופס דינמית -->
+                <!-- Text="{Binding FormTitle, Mode=OneWay}" -->
+                <TextBlock Text="הוספת רשומה חדשה"
+                           Foreground="{DynamicResource PrimaryText}"
+                           FontSize="16" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                <!-- TODO [3]: שדות הטופס -->
+                <!-- הגדר שדה לכל Property בטופס — TwoWay Binding -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <!-- TODO [3]: הוסף עמודות לפי כמות השדות -->
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="שם" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,4"/>
+                        <TextBox Text="{Binding FormName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="#FFFFFF" Foreground="#1A1A2E"
+                                 BorderBrush="{DynamicResource BorderBrush}"
+                                 BorderThickness="1" Padding="8,6" FontSize="13"/>
+                    </StackPanel>
+                    <!-- TODO [3]: הוסף שדות נוספים לפי המודל שלך -->
+                </Grid>
+
+                <!-- TODO [4]: כפתורי פעולה -->
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <!-- הוסף Command לכל כפתור -->
+                    <Button Content="💾 שמור"
+                            Style="{StaticResource SuccessButton}"
+                            Padding="20,8" Margin="0,0,8,0"/>
+                    <!-- TODO [4]: Command="{Binding SaveCommand}" -->
+
+                    <Button Content="✏️ ערוך"
+                            Style="{StaticResource PrimaryButton}"
+                            Padding="20,8" Margin="0,0,8,0"/>
+                    <!-- TODO [4]: Command="{Binding EditCommand}" -->
+
+                    <Button Content="🗑️ מחק"
+                            Style="{StaticResource DangerButton}"
+                            Padding="20,8" Margin="0,0,8,0"/>
+                    <!-- TODO [4]: Command="{Binding DeleteCommand}" -->
+
+                    <Button Content="✖ ביטול"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            Foreground="{DynamicResource PrimaryText}"
+                            Padding="20,8"/>
+                    <!-- TODO [4]: Command="{Binding CancelCommand}" -->
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

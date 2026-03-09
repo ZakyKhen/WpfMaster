@@ -1,0 +1,93 @@
+<UserControl x:Class="WpfMaster.App.Views.Admin.TeacherProgressView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource PanelBgBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📈 התקדמות כיתתית" FontSize="20" FontWeight="Bold"
+                   Foreground="{DynamicResource TextMainBrush}" Margin="0,0,0,16"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <ItemsControl x:Name="ClassesList" ItemsSource="{Binding Classes}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding Name}"
+                                Command="{Binding DataContext.SelectClassCommand, ElementName=ClassesList}"
+                                CommandParameter="{Binding}" Margin="0,0,8,0" Padding="12,8"
+                                Background="#334155" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Content="🔄 רענן" Command="{Binding RefreshCommand}" Margin="8,0,0,0" Padding="12,8"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,0,8">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#F59E0B" FontSize="14"
+                       TextWrapping="Wrap" VerticalAlignment="Center"/>
+            <Button Content="🌱 יצירת כיתות" Command="{Binding SeedClassesAsyncCommand}"
+                    Visibility="{Binding ShowSeedButton, Converter={StaticResource BooleanToVisibilityConverter}}"
+                    Margin="12,0,0,0" Padding="12,8" Background="#059669" Foreground="White"
+                    BorderThickness="0" Cursor="Hand" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16"
+                Margin="0,32,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{Binding ClassName}" FontSize="16" Foreground="{DynamicResource TextMainBrush}" Margin="0,0,0,12"/>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Students}" SelectedItem="{Binding SelectedStudent}"
+                          AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          Background="#1E293B" Foreground="#F8FAFC" RowBackground="#1E293B" AlternatingRowBackground="#0F172A"
+                          BorderThickness="0" GridLinesVisibility="None">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Foreground" Value="#F8FAFC"/>
+                            <Setter Property="Background" Value="#334155"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Foreground" Value="#F8FAFC"/>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Foreground" Value="#F8FAFC"/>
+                            <Setter Property="Padding" Value="12,8"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="תלמיד" Binding="{Binding Username}" Width="*"/>
+                        <DataGridTextColumn Header="אימייל" Binding="{Binding Email}" Width="*"/>
+                        <DataGridTextColumn Header="התקדמות" Binding="{Binding TotalPercent, StringFormat={}{0}%}" Width="80"/>
+                        <DataGridTextColumn Header="שיעורים" Binding="{Binding CompletedCount}" Width="70" MinWidth="70"/>
+                        <DataGridTemplateColumn Header="פעולות" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="איפוס" Command="{Binding DataContext.ResetProgressCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" Padding="8,4" FontSize="12"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

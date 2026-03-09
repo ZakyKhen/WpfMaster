@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 6.4 — CRUD מלא ב-AdminDashboard</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 6.4 — CRUD מלא ב-<term>AdminDashboard</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) לחבר DataGrid + טופס ל-DatabaseService; ב) לממש Add, Edit, Delete, Load; ג) להציג אישור לפני מחיקה (MessageBox).
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>CRUD</term></dt>
+<dd>Create, Read, Update, Delete — ארבע הפעולות הבסיסיות על נתונים.</dd>
+<dt><term>ObservableCollection</term></dt>
+<dd>רשימה ש-WPF מאזין לה — שינויים מתעדכנים אוטומטית ב-UI.</dd>
+<dt><term>SelectedItem</term></dt>
+<dd>הפריט הנבחר ב-DataGrid — מחובר ל-SelectedUser ב-ViewModel.</dd>
+<dt><term>LoadUsers</term></dt>
+<dd>טוען מחדש את הרשימה מה-DB — קוראים אחרי Add, Delete, ולעתים אחרי Edit.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה LoadUsers אחרי כל פעולה?</strong><br><br>
+ObservableCollection לא מתעדכן אוטומטית מה-DB. אחרי Add — מוסיפים למודל או טוענים מחדש. אחרי Delete — חייבים לרענן כדי שהשורה תיעלם.
+</div>
+
+<h2>💻 דוגמאות קוד</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// LoadUsers — טעינה מה-DB</span>
+private void LoadUsers() {
+    Users.Clear();
+    foreach (var u in _db.GetAllUsers()) Users.Add(u);
+}
+
+<span class="comment">// SaveCommand — Add או Update</span>
+SaveCommand → (SelectedUser.Id == 0) ? _db.AddUser(...) : _db.UpdateUser(...);
+LoadUsers();
+
+<span class="comment">// DeleteCommand — אישור + מחיקה</span>
+DeleteCommand → if (MessageBox.Show(...) == MessageBoxResult.Yes) {
+    _db.DeleteUser(SelectedUser.Id); LoadUsers();
+}</pre>
+</div>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>חבר AdminViewModel ל-DatabaseService.</li>
+<li>LoadUsers בטעינה ובאחרי Add/Delete.</li>
+<li>חיפוש מעדכן את Users מ-SearchUsers.</li>
+<li>אישור לפני מחיקה (MessageBox).</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/datagrid" target="_blank" style="color:#60a5fa;">DataGrid Control</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1" target="_blank" style="color:#60a5fa;">ObservableCollection</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){var t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);event.target.textContent='הועתק!';setTimeout(function(){event.target.textContent='העתק';},1500);}
+function completeLesson(){try{if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit6_lesson4'}));else location.href='/lessons/Unit7/lesson7_1.html';}catch(e){alert('שגיאה: '+e.message);}}
+</script>
+</body>
+</html>

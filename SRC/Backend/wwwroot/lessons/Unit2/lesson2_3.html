@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 2.3 — Styles & Resources: עיצוב אחיד לכל האפליקציה</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/bridge.js"></script>
+    <style>
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px 20px 20px 50px;
+            position: relative;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13.5px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #2563eb; }
+        .tag { color: #569cd6; }
+        .attr { color: #9cdcfe; }
+        .val { color: #ce9178; }
+        .comment { color: #6a9955; }
+        .keyword { color: #c586c0; }
+        .type { color: #4ec9b0; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+        tr:hover td { background: #1e293b; }
+        .task-box {
+            background: #0f172a;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .task-box h3 { color: #60a5fa; margin-top: 0; }
+        .task-box ol { color: #cbd5e1; padding-right: 20px; }
+        .task-box li { margin-bottom: 10px; }
+        .tip-box {
+            background: #1c1200;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .tip-box strong { color: #fbbf24; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+        .section-num {
+            background: #1d4ed8;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        /* הדמיות כפתורים */
+        .btn-demo-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            align-items: center;
+        }
+        .btn-demo {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: default;
+        }
+        .btn-primary { background: #1d4ed8; color: white; }
+        .btn-success { background: #059669; color: white; }
+        .btn-danger  { background: #dc2626; color: white; }
+        .btn-nav     { background: transparent; color: #93c5fd; border: 1px solid #334155; }
+        .static-vs-dynamic {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .static-box, .dynamic-box {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 16px;
+            border: 2px solid;
+        }
+        .static-box { border-color: #dc2626; }
+        .dynamic-box { border-color: #10b981; }
+        .static-box h4 { color: #f87171; margin-top: 0; }
+        .dynamic-box h4 { color: #34d399; margin-top: 0; }
+    </style>
+<script src="/js/glossary-tooltip.js"></script>
+</head>
+<body>
+
+<h1>🎨 שיעור 2.3 — Styles & Resources: עיצוב אחיד לכל האפליקציה</h1>
+
+<!-- הקשר ליחידה 2 -->
+<div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:16px 20px; margin:20px 0; color:#94a3b8; font-size:14px;">
+    <strong style="color:#60a5fa;">המשך יחידה 2:</strong> למדנו Grid ו-DockPanel — המבנה של המסך. עכשיו נעסוק ב<strong>עיצוב אחיד</strong> — איך לגרום לכל הכפתורים, השדות והצבעים להיראות עקביים ולשנות אותם ממקום אחד.
+</div>
+
+<!-- מטרה -->
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד להגדיר <strong>Styles</strong> וצבעים ב-ResourceDictionary כדי לא לכתוב את אותו
+    עיצוב שוב ושוב. שיעור זה מסביר גם את ההבדל הקריטי בין <code>StaticResource</code>
+    ל-<code>DynamicResource</code> — ה"קסם" שמאחורי Dark/Light Mode.
+</div>
+
+<!-- למה -->
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    דמיין שעיצבת 20 כפתורים בצבע כחול. עכשיו הלקוח רוצה ירוק. בלי Styles —
+    20 שינויים ידניים. עם Style אחד — שינוי אחד, הכל מתעדכן.
+    זה לא רק נוח — זה הבדל בין קוד שאפשר לתחזק לקוד שקשה לעבוד איתו.
+</div>
+
+<!-- חלק 1 — ResourceDictionary -->
+<h2><span class="section-num">1</span> ResourceDictionary — ה"מאגר" הגלובלי</h2>
+<p>
+    ב-WPF, <code>ResourceDictionary</code> הוא קובץ XAML שמכיל הגדרות שניתן לשתף בכל האפליקציה.
+    הפרויקט שלנו משתמש בשלושה קבצים:
+</p>
+
+<table>
+    <tr>
+        <th>קובץ</th>
+        <th>תוכן</th>
+        <th>מתי משתנה?</th>
+    </tr>
+    <tr>
+        <td><code>Colors.xaml</code></td>
+        <td>צבעי הבסיס: <code>AccentBrush</code>, <code>ErrorBrush</code>, <code>SuccessBrush</code></td>
+        <td>לעולם לא — אלה הצבעים הקבועים של המותג</td>
+    </tr>
+    <tr>
+        <td><code>DarkTheme.xaml</code></td>
+        <td>רקע כהה, טקסט בהיר, צבעי Border כהים</td>
+        <td>נטען בהפעלה, ניתן להחלפה ב-Runtime</td>
+    </tr>
+    <tr>
+        <td><code>LightTheme.xaml</code></td>
+        <td>רקע בהיר, טקסט כהה, Border בהיר</td>
+        <td>נטען בלחיצה על "מצב בהיר"</td>
+    </tr>
+    <tr>
+        <td><code>AppStyles.xaml</code></td>
+        <td>Style לכל כפתור, TextBox, DataGrid...</td>
+        <td>לא משתנה — מגדיר מראה לרכיבים</td>
+    </tr>
+</table>
+
+<!-- Colors.xaml -->
+<h2><span class="section-num">2</span> Colors.xaml — הגדרת הצבעים</h2>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-colors').innerText)">העתק</button>
+    <pre id="code-colors"><span class="comment">&lt;!-- Assets/Styles/Colors.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary</span>
+    <span class="attr">xmlns</span>=<span class="val">"http://schemas.microsoft.com/winfx/2006/xaml/presentation"</span>
+    <span class="attr">xmlns:x</span>=<span class="val">"http://schemas.microsoft.com/winfx/2006/xaml"</span><span class="tag">&gt;</span>
+
+    <span class="comment">&lt;!-- צבעי בסיס — לא משתנים בין Themes --&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AccentBrush"</span>  <span class="attr">Color</span>=<span class="val">"#0984E3"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"SuccessBrush"</span> <span class="attr">Color</span>=<span class="val">"#00B894"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"ErrorBrush"</span>   <span class="attr">Color</span>=<span class="val">"#D63031"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"WarningBrush"</span> <span class="attr">Color</span>=<span class="val">"#FDCB6E"</span><span class="tag">/&gt;</span>
+
+<span class="tag">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<!-- AppStyles -->
+<h2><span class="section-num">3</span> AppStyles.xaml — Style לכפתורים</h2>
+<p>
+    במקום לכתוב עיצוב לכל כפתור בנפרד, מגדירים <code>Style</code> אחד בקובץ מרכזי
+    ומשתמשים בו בכל המסכים:
+</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-styles').innerText)">העתק</button>
+    <pre id="code-styles"><span class="comment">&lt;!-- Assets/Styles/AppStyles.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary</span> <span class="attr">...</span><span class="tag">&gt;</span>
+
+    <span class="comment">&lt;!-- כפתור ראשי — כחול --&gt;</span>
+    <span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryButton"</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span>   <span class="attr">Value</span>=<span class="val">"{StaticResource AccentBrush}"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Foreground"</span>   <span class="attr">Value</span>=<span class="val">"White"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"BorderThickness"</span> <span class="attr">Value</span>=<span class="val">"0"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Padding"</span>      <span class="attr">Value</span>=<span class="val">"16,8"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"FontWeight"</span>   <span class="attr">Value</span>=<span class="val">"SemiBold"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Cursor"</span>       <span class="attr">Value</span>=<span class="val">"Hand"</span><span class="tag">/&gt;</span>
+        <span class="comment">&lt;!-- ControlTemplate עם CornerRadius --&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Template"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;Setter.Value&gt;</span>
+                <span class="tag">&lt;ControlTemplate</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;Border</span> <span class="attr">Background</span>=<span class="val">"{TemplateBinding Background}"</span>
+                            <span class="attr">CornerRadius</span>=<span class="val">"8"</span>
+                            <span class="attr">Padding</span>=<span class="val">"{TemplateBinding Padding}"</span><span class="tag">&gt;</span>
+                        <span class="tag">&lt;ContentPresenter</span> <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span>
+                                          <span class="attr">VerticalAlignment</span>=<span class="val">"Center"</span><span class="tag">/&gt;</span>
+                    <span class="tag">&lt;/Border&gt;</span>
+                <span class="tag">&lt;/ControlTemplate&gt;</span>
+            <span class="tag">&lt;/Setter.Value&gt;</span>
+        <span class="tag">&lt;/Setter&gt;</span>
+    <span class="tag">&lt;/Style&gt;</span>
+
+    <span class="comment">&lt;!-- כפתור הצלחה — ירוק --&gt;</span>
+    <span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"SuccessButton"</span> <span class="attr">BasedOn</span>=<span class="val">"{StaticResource PrimaryButton}"</span>
+           <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{StaticResource SuccessBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/Style&gt;</span>
+
+    <span class="comment">&lt;!-- כפתור מחיקה — אדום --&gt;</span>
+    <span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"DangerButton"</span> <span class="attr">BasedOn</span>=<span class="val">"{StaticResource PrimaryButton}"</span>
+           <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{StaticResource ErrorBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/Style&gt;</span>
+
+<span class="tag">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<!-- תצוגה ויזואלית -->
+<p>כך נראים הכפתורים שהוגדרו למעלה:</p>
+<div class="btn-demo-row">
+    <button class="btn-demo btn-primary">💾 שמור (PrimaryButton)</button>
+    <button class="btn-demo btn-success">✅ אישור (SuccessButton)</button>
+    <button class="btn-demo btn-danger">🗑️ מחק (DangerButton)</button>
+    <button class="btn-demo btn-nav">← ניווט (NavButton)</button>
+</div>
+<p style="color:#64748b; font-size:13px;">כל כפתור בכל מסך שמשתמש ב-<code>Style="{StaticResource PrimaryButton}"</code> נראה בדיוק כך — אוטומטית.</p>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- סימולטור 1 — Style Builder                          -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div style="background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:24px 0;">
+    <h4 style="color:#60a5fa;margin:0 0 14px;">🎨 Style Builder — בנה Style בעצמך</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;">
+        <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">צבע רקע:</label>
+            <select id="sb_bg" onchange="updateStyleBuilder()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;">
+                <option value="#1d4ed8">כחול (AccentBrush)</option>
+                <option value="#059669">ירוק (SuccessBrush)</option>
+                <option value="#dc2626">אדום (ErrorBrush)</option>
+                <option value="#7c3aed">סגול (PurpleBrush)</option>
+            </select>
+        </div>
+        <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">גודל פונט:</label>
+            <select id="sb_fs" onchange="updateStyleBuilder()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;">
+                <option value="12">12px</option>
+                <option value="14" selected>14px</option>
+                <option value="16">16px</option>
+                <option value="18">18px</option>
+            </select>
+        </div>
+        <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">Padding:</label>
+            <select id="sb_pad" onchange="updateStyleBuilder()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;">
+                <option value="8,4">קטן (8,4)</option>
+                <option value="16,8" selected>בינוני (16,8)</option>
+                <option value="24,12">גדול (24,12)</option>
+            </select>
+        </div>
+        <div>
+            <label style="font-size:12px;color:#94a3b8;display:block;margin-bottom:4px;">עיגול פינות:</label>
+            <select id="sb_radius" onchange="updateStyleBuilder()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;">
+                <option value="0">ללא (0)</option>
+                <option value="4">קטן (4)</option>
+                <option value="8" selected>בינוני (8)</option>
+                <option value="20">עגול (20)</option>
+            </select>
+        </div>
+    </div>
+    <!-- Preview -->
+    <div style="background:#020817;border-radius:8px;padding:20px;display:flex;align-items:center;justify-content:center;min-height:80px;margin-bottom:12px;">
+        <button id="sb_preview" style="border:none;color:white;font-weight:bold;cursor:default;transition:all 0.2s;">
+            כפתור (PrimaryButton)
+        </button>
+    </div>
+    <!-- XAML output -->
+    <div id="sb_xaml" style="background:#020817;border:1px solid #1e3a5f;border-radius:6px;padding:10px 14px;font-family:Consolas,monospace;font-size:12px;color:#10b981;white-space:pre;overflow-x:auto;"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- סימולטור 2 — BasedOn / ירושת Styles                 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div style="background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:24px 0;">
+    <h4 style="color:#60a5fa;margin:0 0 6px;">🧬 BasedOn — ירושת Styles</h4>
+    <p style="font-size:12px;color:#94a3b8;margin:0 0 14px;">שנה את Base Style — וראה איך Derived ו-Override עוקבים אוטומטית!</p>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <label style="font-size:12px;color:#94a3b8;">Base Color:</label>
+        <select id="bo_base" onchange="updateBasedOn()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;">
+            <option value="#1d4ed8">כחול</option>
+            <option value="#059669">ירוק</option>
+            <option value="#7c3aed">סגול</option>
+        </select>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;">
+        <!-- Base -->
+        <div style="flex:1;min-width:160px;background:#0f172a;border-radius:8px;padding:14px;border:1px solid #1e3a5f;">
+            <div style="font-size:11px;color:#64748b;margin-bottom:8px;">Base Style</div>
+            <button id="bo_btn_base" style="border:none;color:white;font-weight:bold;padding:10px 20px;border-radius:8px;cursor:default;width:100%;font-size:13px;transition:background 0.3s;"></button>
+            <code style="font-size:10px;color:#94a3b8;display:block;margin-top:8px;">x:Key="PrimaryButton"<br>Background=[Base]</code>
+        </div>
+        <!-- Derived -->
+        <div style="flex:1;min-width:160px;background:#0f172a;border-radius:8px;padding:14px;border:1px solid #1e3a5f;">
+            <div style="font-size:11px;color:#64748b;margin-bottom:8px;">Derived — BasedOn + Override</div>
+            <button id="bo_btn_derived" style="border:none;color:white;font-weight:bold;padding:10px 20px;border-radius:8px;cursor:default;width:100%;font-size:13px;transition:all 0.3s;"></button>
+            <code style="font-size:10px;color:#94a3b8;display:block;margin-top:8px;">BasedOn="PrimaryButton"<br>Background=#DC2626 (override)</code>
+        </div>
+        <!-- Inherit all -->
+        <div style="flex:1;min-width:160px;background:#0f172a;border-radius:8px;padding:14px;border:1px solid #1e3a5f;">
+            <div style="font-size:11px;color:#64748b;margin-bottom:8px;">Inherit — BasedOn בלבד</div>
+            <button id="bo_btn_inherit" style="border:none;color:white;font-weight:bold;padding:10px 20px;border-radius:8px;cursor:default;width:100%;font-size:20px;transition:background 0.3s;"></button>
+            <code style="font-size:10px;color:#94a3b8;display:block;margin-top:8px;">BasedOn="PrimaryButton"<br>FontSize=20 (רק שינוי גודל)</code>
+        </div>
+    </div>
+    <div id="bo_xaml" style="background:#020817;border:1px solid #1e3a5f;border-radius:6px;padding:10px 14px;font-family:Consolas,monospace;font-size:12px;color:#10b981;white-space:pre;overflow-x:auto;"></div>
+</div>
+
+<!-- StaticResource vs DynamicResource -->
+<h2><span class="section-num">4</span> StaticResource לעומת DynamicResource</h2>
+<p>זה ההבדל שמאפשר Dark/Light Mode:</p>
+
+<div class="static-vs-dynamic">
+    <div class="static-box">
+        <h4>🔒 StaticResource</h4>
+        <p style="color:#cbd5e1; font-size:14px;">
+            נקרא <strong>פעם אחת</strong> בעת טעינת ה-XAML.<br>
+            לא מתעדכן אם ה-Resource משתנה.<br><br>
+            <strong>מתי להשתמש:</strong><br>
+            צבעים קבועים שלא ישתנו — AccentBrush, ErrorBrush, Styles.
+        </p>
+        <code style="font-size:12px;">Background="{StaticResource AccentBrush}"</code>
+    </div>
+    <div class="dynamic-box">
+        <h4>🔄 DynamicResource</h4>
+        <p style="color:#cbd5e1; font-size:14px;">
+            מאזין לשינויים ומתעדכן <strong>אוטומטית</strong> ב-Runtime.<br>
+            מעט איטי יותר, אבל מאפשר Theme switching.<br><br>
+            <strong>מתי להשתמש:</strong><br>
+            צבעי Theme שמשתנים — AppBackground, CardBackground, PrimaryText.
+        </p>
+        <code style="font-size:12px;">Background="{DynamicResource AppBackground}"</code>
+    </div>
+</div>
+
+<!-- Dark Mode בפועל -->
+<h2><span class="section-num">5</span> איך Dark/Light Mode עובד בפועל</h2>
+<p>
+    ב-<code>MainViewModel</code>, כפתור המצב מחליף את ה-ResourceDictionary של ה-Theme:
+</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-theme').innerText)">העתק</button>
+    <pre id="code-theme"><span class="comment">// ב-MainViewModel.cs — ToggleTheme()</span>
+<span class="keyword">private void</span> <span class="type">ToggleTheme</span>()
+{
+    _isDarkMode = !_isDarkMode;
+    <span class="keyword">var</span> dict = Application.Current.Resources.MergedDictionaries;
+
+    <span class="comment">// מסיר את ה-Theme הנוכחי</span>
+    <span class="keyword">var</span> themeDict = dict.FirstOrDefault(d =>
+        d.Source?.OriginalString.Contains(<span class="val">"Theme"</span>) == <span class="keyword">true</span>);
+    <span class="keyword">if</span> (themeDict != <span class="keyword">null</span>) dict.Remove(themeDict);
+
+    <span class="comment">// מוסיף את ה-Theme החדש</span>
+    dict.Insert(<span class="val">0</span>, <span class="keyword">new</span> ResourceDictionary
+    {
+        Source = <span class="keyword">new</span> Uri(
+            _isDarkMode
+                ? <span class="val">"Assets/Styles/DarkTheme.xaml"</span>
+                : <span class="val">"Assets/Styles/LightTheme.xaml"</span>,
+            UriKind.Relative)
+    });
+}</pre>
+</div>
+
+<div class="tip-box">
+    <strong>💡 כלל הזהב:</strong><br>
+    השתמש ב-<code>StaticResource</code> לכל מה שמוגדר ב-<code>Colors.xaml</code> ו-<code>AppStyles.xaml</code>.<br>
+    השתמש ב-<code>DynamicResource</code> לכל מה שמוגדר ב-<code>DarkTheme.xaml</code> / <code>LightTheme.xaml</code>.
+</div>
+
+<!-- רישום ב-App.xaml -->
+<h2><span class="section-num">6</span> רישום קבצים ב-App.xaml</h2>
+<p>כל ה-ResourceDictionaries חייבים להירשם ב-<code>App.xaml</code> כדי שיהיו זמינים לכל החלון:</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-app').innerText)">העתק</button>
+    <pre id="code-app"><span class="tag">&lt;Application.Resources&gt;</span>
+    <span class="tag">&lt;ResourceDictionary&gt;</span>
+        <span class="tag">&lt;ResourceDictionary.MergedDictionaries&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/Colors.xaml"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/DarkTheme.xaml"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;ResourceDictionary</span> <span class="attr">Source</span>=<span class="val">"Assets/Styles/AppStyles.xaml"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/ResourceDictionary.MergedDictionaries&gt;</span>
+
+        <span class="comment">&lt;!-- Converters --&gt;</span>
+        <span class="tag">&lt;conv:BoolToVisibilityConverter</span> <span class="attr">x:Key</span>=<span class="val">"BoolToVisibility"</span>
+            <span class="attr">xmlns:conv</span>=<span class="val">"clr-namespace:YourApp.Wpf.Converters"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/ResourceDictionary&gt;</span>
+<span class="tag">&lt;/Application.Resources&gt;</span></pre>
+</div>
+
+<!-- מיני-סימולטור: StaticResource vs DynamicResource -->
+<h2><span class="section-num" style="background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;">🎮</span> נסה בעצמך — Static לעומת Dynamic</h2>
+<p>לחץ על "עבור ל-Light Mode" וראה מה קורה לכל כפתור:</p>
+
+<div style="background:#0a1628; border:1px solid #334155; border-radius:12px; padding:16px; margin:20px 0;">
+    <div style="display:flex; gap:12px; margin-bottom:16px; align-items:center;">
+        <button id="themeBtn" onclick="toggleTheme()" style="background:#1d4ed8;color:white;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:bold;">
+            ☀️ עבור ל-Light Mode
+        </button>
+        <span style="font-size:12px;color:#64748b;">לחץ לראות את ההבדל בין Static לDynamic</span>
+    </div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">StaticResource — לא משתנה:</div>
+            <div id="staticBtn" style="background:#1e40af;color:white;padding:12px 20px;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;transition:none;">
+                כפתור (Static)
+            </div>
+            <code style="font-size:11px;color:#fbbf24;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;">
+                Background="{StaticResource AccentBrush}"
+            </code>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">DynamicResource — משתנה עם Theme:</div>
+            <div id="dynamicBtn" style="background:#1e293b;color:#f1f5f9;padding:12px 20px;border-radius:8px;text-align:center;font-weight:bold;font-size:13px;transition:background 0.4s, color 0.4s;">
+                כפתור (Dynamic)
+            </div>
+            <code style="font-size:11px;color:#fbbf24;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;">
+                Background="{DynamicResource CardBackground}"
+            </code>
+        </div>
+        <div style="flex:1; min-width:200px;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">טקסט עם DynamicResource:</div>
+            <div id="dynamicText" style="background:#1e293b;color:#f1f5f9;padding:12px 20px;border-radius:8px;text-align:center;font-size:13px;transition:all 0.4s;">
+                טקסט רגיל
+            </div>
+            <code style="font-size:11px;color:#fbbf24;display:block;margin-top:6px;background:#0f172a;padding:4px 8px;border-radius:4px;">
+                Foreground="{DynamicResource TextPrimary}"
+            </code>
+        </div>
+    </div>
+    <div id="themeNote" style="margin-top:12px;font-size:12px;color:#64748b;padding:8px;background:#0f172a;border-radius:6px;">
+        🌙 Dark Mode פעיל — CardBackground=#1e293b, TextPrimary=#f1f5f9
+    </div>
+</div>
+
+<!-- משימה -->
+<div class="task-box">
+    <h3>✅ המשימה שלך — עיצוב הפרויקט</h3>
+    <ol>
+        <li>פתח <code>Assets/Styles/Colors.xaml</code> ושנה את <code>AccentBrush</code> לצבע שמתאים לפרויקט שלך.</li>
+        <li>ודא שבכל כפתור "שמור" בפרויקט שלך יש <code>Style="{StaticResource SuccessButton}"</code>.</li>
+        <li>ודא שבכל כפתור "מחק" יש <code>Style="{StaticResource DangerButton}"</code>.</li>
+        <li>פתח <code>MainWindow.xaml</code> ובדוק שה-Header משתמש ב-<code>{StaticResource AccentBrush}</code>.</li>
+        <li><strong>בונוס:</strong> לחץ על כפתור ה-Theme באפליקציה ובדוק שכל הצבעים משתנים.</li>
+    </ol>
+    <p style="color:#64748b; font-size:13px;">💡 חפש <code>DynamicResource AppBackground</code> בקבצי ה-XAML שלך — כל מקום כזה תומך ב-Theme switching אוטומטית.</p>
+</div>
+
+<!-- שאלת הבנה -->
+<h2>🧠 שאלת הבנה</h2>
+<p>
+    יש לך כפתור עם <code>Background="{StaticResource AccentBrush}"</code>.
+    כשמשתמש עובר ל-Light Mode — האם צבע הכפתור ישתנה? למה?
+</p>
+
+<!-- קישורים -->
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/fundamentals/xaml-resources-define" target="_blank" style="color:#60a5fa;">XAML Resources — הגדרה ושימוש</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/styles-templates-overview" target="_blank" style="color:#60a5fa;">Styles and Templates in WPF</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/control-styles-and-templates" target="_blank" style="color:#60a5fa;">Control Styles and Templates</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    /* ─── Style Builder ─── */
+    function updateStyleBuilder() {
+        const bg     = document.getElementById('sb_bg').value;
+        const fs     = document.getElementById('sb_fs').value;
+        const padVal = document.getElementById('sb_pad').value;
+        const radius = document.getElementById('sb_radius').value;
+
+        const padParts = padVal.split(',');
+        const padH = padParts[0], padV = padParts[1];
+
+        const btn = document.getElementById('sb_preview');
+        btn.style.background    = bg;
+        btn.style.fontSize      = fs + 'px';
+        btn.style.padding       = `${padV}px ${padH}px`;
+        btn.style.borderRadius  = radius + 'px';
+
+        const xaml = `<Style x:Key="MyButton" TargetType="Button">
+    <Setter Property="Background"      Value="${bg}"/>
+    <Setter Property="Foreground"      Value="White"/>
+    <Setter Property="FontSize"        Value="${fs}"/>
+    <Setter Property="Padding"         Value="${padH},${padV}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}"
+                  CornerRadius="${radius}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+</Style>`;
+        document.getElementById('sb_xaml').textContent = xaml;
+    }
+
+    /* ─── BasedOn ─── */
+    function updateBasedOn() {
+        const base = document.getElementById('bo_base').value;
+
+        document.getElementById('bo_btn_base').style.background    = base;
+        document.getElementById('bo_btn_base').textContent         = 'שמור (Base)';
+
+        document.getElementById('bo_btn_derived').style.background = '#dc2626';
+        document.getElementById('bo_btn_derived').textContent      = 'מחק (Derived)';
+
+        document.getElementById('bo_btn_inherit').style.background = base;
+        document.getElementById('bo_btn_inherit').textContent      = 'OK';
+
+        const xaml = `<!-- Base Style -->
+<Style x:Key="PrimaryButton" TargetType="Button">
+    <Setter Property="Background" Value="${base}"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding"    Value="16,8"/>
+    <Setter Property="FontSize"   Value="13"/>
+</Style>
+
+<!-- Derived — BasedOn + Override Background -->
+<Style x:Key="DangerButton" BasedOn="{StaticResource PrimaryButton}"
+       TargetType="Button">
+    <Setter Property="Background" Value="#DC2626"/>
+</Style>
+
+<!-- Inherit — BasedOn + Override FontSize בלבד -->
+<Style x:Key="LargeButton" BasedOn="{StaticResource PrimaryButton}"
+       TargetType="Button">
+    <Setter Property="FontSize" Value="20"/>
+</Style>`;
+        document.getElementById('bo_xaml').textContent = xaml;
+    }
+
+    let isDark = true;
+
+    function toggleTheme() {
+        isDark = !isDark;
+        const btn = document.getElementById('themeBtn');
+        const dynBtn = document.getElementById('dynamicBtn');
+        const dynText = document.getElementById('dynamicText');
+        const note = document.getElementById('themeNote');
+        // staticBtn NEVER changes — that's the point
+        if (isDark) {
+            btn.textContent = '☀️ עבור ל-Light Mode';
+            btn.style.background = '#1d4ed8';
+            dynBtn.style.background = '#1e293b';
+            dynBtn.style.color = '#f1f5f9';
+            dynText.style.background = '#1e293b';
+            dynText.style.color = '#f1f5f9';
+            note.textContent = '🌙 Dark Mode פעיל — CardBackground=#1e293b, TextPrimary=#f1f5f9';
+        } else {
+            btn.textContent = '🌙 עבור ל-Dark Mode';
+            btn.style.background = '#0ea5e9';
+            dynBtn.style.background = '#f1f5f9';
+            dynBtn.style.color = '#1e293b';
+            dynText.style.background = '#f1f5f9';
+            dynText.style.color = '#1e293b';
+            note.textContent = '☀️ Light Mode פעיל — CardBackground=#f1f5f9, TextPrimary=#1e293b | הכפתור הירוק (Static) לא השתנה!';
+        }
+    }
+
+    function copyToClipboard(btn, text) {
+        navigator.clipboard.writeText(text);
+        btn.textContent = '✅ הועתק!';
+        setTimeout(() => btn.textContent = 'העתק', 1500);
+    }
+
+    function completeLesson() {
+        if (window.chrome && window.chrome.webview) {
+            window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson3' }));
+        } else {
+            window.location.href = '/lessons/Unit2/lesson2_4.html';
+        }
+    }
+
+    // Init simulators
+    updateStyleBuilder();
+    updateBasedOn();
+</script>
+
+</body>
+</html>

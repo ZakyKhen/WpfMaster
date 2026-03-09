@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Binding — סיכום יחידה 4</title>
+    <style>
+        :root { --bg: #0f172a; --panel: #1e293b; --border: #334155; --blue: #3b82f6; --green: #10b981; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #f1f5f9; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .top-bar { background: #1d4ed8; padding: 10px 20px; flex-shrink: 0; }
+        .top-bar h2 { font-size: 16px; }
+        .tabs { display: flex; gap: 8px; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .tab { background: transparent; color: #94a3b8; border: 1px solid var(--border); border-radius: 8px; padding: 10px 20px; cursor: pointer; font-size: 13px; }
+        .tab:hover { background: #334155; color: #f1f5f9; }
+        .tab.active { background: var(--blue); color: white; border-color: var(--blue); }
+        .frame-wrap { flex: 1; padding: 0; overflow: hidden; }
+        .frame-wrap iframe { width: 100%; height: 100%; border: none; }
+        .frame-wrap .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 16px; color: #94a3b8; }
+        .frame-wrap .placeholder a { color: var(--blue); text-decoration: none; }
+        .frame-wrap .placeholder a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="top-bar"><h2>🔗 Data Binding — סימולטורים מסכמים ליחידה 4</h2></div>
+<div class="tabs">
+    <button class="tab active" data-sim="binding">Binding Modes</button>
+    <button class="tab" data-sim="converter">Converter</button>
+    <button class="tab" data-sim="validation">Validation</button>
+</div>
+<div class="frame-wrap">
+    <iframe id="simFrame" src="/simulators/binding_simulator.html"></iframe>
+</div>
+<script>
+    document.querySelectorAll('.tab').forEach(btn => {
+        btn.onclick = function() {
+            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const sim = this.dataset.sim;
+            const urls = { binding: '/simulators/binding_simulator.html', converter: '/simulators/converter_simulator.html', validation: '/simulators/validation_simulator.html' };
+            document.getElementById('simFrame').src = urls[sim];
+        };
+    });
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>

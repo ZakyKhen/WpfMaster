@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 4.4 — ObservableCollection + DataGrid</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;} .kw{color:#c586c0;} .type{color:#4ec9b0;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+        .tip-box{background:#1c1200;border:1px solid #fbbf24;border-radius:10px;padding:16px 20px;margin:20px 0;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+        .section-num{background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;}
+    </style>
+</head>
+<body>
+<h1>📊 שיעור 4.4 — <term>ObservableCollection</term> + DataGrid</h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    בסוף השיעור תוכל/י: א) להבין את ההבדל בין List ל-ObservableCollection; ב) לחבר DataGrid ל-ObservableCollection עם Add/Remove; ג) להשתמש ב-SelectedItem ל-CRUD.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box" style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;">
+<dl>
+<dt style="color:#fbbf24;margin-top:12px;"><term>ObservableCollection&lt;T&gt;</term></dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">אוסף שמממש INotifyCollectionChanged. כשמוסיפים, מוחקים או מחליפים פריטים — ה-UI מקבל התראה ומתעדכן אוטומטית.</dd>
+<dt style="color:#fbbf24;margin-top:12px;"><term>INotifyCollectionChanged</term></dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">ממשק שמפעיל אירוע CollectionChanged כשהאוסף משתנה. DataGrid מאזין לו כדי לרענן את השורות.</dd>
+</dl>
+</div>
+
+<h2>תפקידים</h2>
+<p style="color:#cbd5e1;"><strong>ViewModel</strong> — מספק ObservableCollection ומטפל ב-CRUD. <strong>DataGrid</strong> — Consumer שמציג את הנתונים ומעדכן את SelectedItem לפי בחירת המשתמש.</p>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    <code>List&lt;T&gt;</code> לא מפעיל אירועים. כשמוסיפים פריט לרשימה — ה-DataGrid לא מתעדכן.
+    <code>ObservableCollection&lt;T&gt;</code> מממש <code>INotifyCollectionChanged</code> — ה-UI מתעדכן אוטומטית.
+</div>
+
+<h2><span class="section-num">1</span> קוד מה-Demo — AdminViewModel</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code0')">העתק</button>
+    <pre id="code0"><span class="comment">// AdminViewModel.cs — ObservableCollection של משתמשים</span>
+<span class="kw">private</span> ObservableCollection&lt;<span class="type">User</span>&gt; _users = <span class="kw">new</span>();
+
+<span class="kw">public</span> ObservableCollection&lt;<span class="type">User</span>&gt; Users {
+    <span class="kw">get</span> => _users;
+    <span class="kw">private set</span> => SetProperty(<span class="kw">ref</span> _users, value);
+}
+
+<span class="kw">public</span> <span class="type">User</span>? SelectedUser {
+    <span class="kw">get</span> => _selectedUser;
+    <span class="kw">set</span> { SetProperty(<span class="kw">ref</span> _selectedUser, value); DeleteCommand.RaiseCanExecuteChanged(); }
+}</pre>
+</div>
+
+<h2><span class="section-num">2</span> הבעיה עם List</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">// ❌ DataGrid לא יתעדכן כשמוסיפים פריט!</span>
+<span class="kw">public List</span>&lt;<span class="type">User</span>&gt; Users { <span class="kw">get</span>; <span class="kw">set</span>; } = <span class="kw">new</span> List&lt;<span class="type">User</span>&gt;();
+Users.Add(<span class="kw">new</span> User { Name = <span class="val">"אנה"</span> });  <span class="comment">// ה-Grid לא יראה אותה</span>
+
+<span class="comment">// ✅ ObservableCollection — ה-UI מתעדכן אוטומטית</span>
+<span class="kw">public</span> ObservableCollection&lt;<span class="type">User</span>&gt; Users { <span class="kw">get</span>; } = <span class="kw">new</span> ObservableCollection&lt;<span class="type">User</span>&gt;();
+Users.Add(<span class="kw">new</span> User { Name = <span class="val">"אנה"</span> });  <span class="comment">// ה-Grid מתעדכן מיד</span></pre>
+</div>
+
+<h2><span class="section-num">3</span> DataGrid עם ItemsSource</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="tag">&lt;DataGrid</span> <span class="attr">ItemsSource</span>=<span class="val">"{Binding Users}"</span>
+          <span class="attr">AutoGenerateColumns</span>=<span class="val">"False"</span>
+          <span class="attr">CanUserAddRows</span>=<span class="val">"False"</span>
+          <span class="attr">SelectionMode</span>=<span class="val">"Single"</span>
+          <span class="attr">SelectedItem</span>=<span class="val">"{Binding SelectedUser, Mode=TwoWay}"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;DataGrid.Columns&gt;</span>
+        <span class="tag">&lt;DataGridTextColumn</span> <span class="attr">Header</span>=<span class="val">"שם"</span>    <span class="attr">Binding</span>=<span class="val">"{Binding Name}"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;DataGridTextColumn</span> <span class="attr">Header</span>=<span class="val">"אימייל"</span> <span class="attr">Binding</span>=<span class="val">"{Binding Email}"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;DataGridTextColumn</span> <span class="attr">Header</span>=<span class="val">"תפקיד"</span> <span class="attr">Binding</span>=<span class="val">"{Binding Role}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/DataGrid.Columns&gt;</span>
+<span class="tag">&lt;/DataGrid&gt;</span></pre>
+</div>
+
+<h2><span class="section-num">4</span> CRUD — Add, Remove, Clear</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code3')">העתק</button>
+    <pre id="code3">Users.Add(<span class="kw">new</span> User { Name = <span class="val">"חדש"</span>, Email = <span class="val">"a@b.com"</span> });
+Users.Remove(SelectedUser);
+Users.Clear();
+
+<span class="comment">// עדכון פריט קיים — אם User מממש INotifyPropertyChanged, התא יתעדכן</span>
+SelectedUser.Name = <span class="val">"שם מעודכן"</span>;  <span class="comment">// רק אם User מממש INPC</span></pre>
+</div>
+
+<h2>🖥️ סימולציה — Add / Remove</h2>
+<div class="sim-box" style="background:#0a1628;border:1px solid #334155;border-radius:12px;padding:20px;margin:24px 0;">
+<p style="color:#cbd5e1;margin-bottom:12px;">הוסף/הסר פריטים — כמו ObservableCollection. עם List — הרשימה לא הייתה מתעדכנת.</p>
+<input type="text" id="simName" placeholder="שם פריט" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:6px;padding:8px 12px;margin-left:8px;width:120px;"/>
+<button onclick="simAdd()" style="background:#10b981;color:white;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;margin-left:4px;">הוסף</button>
+<button onclick="simRemove()" style="background:#ef4444;color:white;border:none;border-radius:6px;padding:8px 16px;cursor:pointer;margin-right:4px;">הסר נבחר</button>
+<ul id="simList" style="color:#cbd5e1;margin-top:16px;padding-right:24px;min-height:60px;"></ul>
+</div>
+
+<div class="tip-box">
+    <strong>💡 AutoGenerateColumns:</strong><br>
+    <code>True</code> = WPF יוצר עמודות אוטומטית לפי ה-Properties של האובייקט.
+    <code>False</code> = אתה מגדיר בדיוק אילו עמודות להציג — מומלץ לשליטה מלאה.
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>החלף <code>List&lt;User&gt;</code> ב-<code>ObservableCollection&lt;User&gt;</code> ב-AdminViewModel.</li>
+        <li>ודא ש-<code>SelectedUser</code> מחובר ל-<code>DataGrid.SelectedItem</code> (TwoWay).</li>
+        <li>בדוק ש-Add/Delete מעדכן את ה-Grid מיד.</li>
+    </ol>
+</div>
+
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1" target="_blank" style="color:#60a5fa;">ObservableCollection</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/datagrid" target="_blank" style="color:#60a5fa;">DataGrid Control</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    var simItems = [];
+    var simSelected = -1;
+    function simAdd(){ var n=document.getElementById('simName').value.trim(); if(n){ simItems.push(n); renderSim(); document.getElementById('simName').value=''; } }
+    function simRemove(){ if(simSelected>=0){ simItems.splice(simSelected,1); simSelected=-1; renderSim(); } }
+    function renderSim(){
+        var ul=document.getElementById('simList'); ul.innerHTML='';
+        simItems.forEach(function(it,i){
+            var li=document.createElement('li'); li.textContent=it;
+            li.style.cursor='pointer'; li.style.background=(i===simSelected?'#334155':'transparent');
+            li.onclick=function(){ simSelected=i; renderSim(); };
+            ul.appendChild(li);
+        });
+    }
+    function copyCode(id){ navigator.clipboard.writeText(document.getElementById(id).innerText); event.target.textContent='✅ הועתק!'; setTimeout(()=>event.target.textContent='העתק',1500); }
+    function completeLesson(){
+        try {
+            if (window.chrome?.webview) window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit4_lesson4'}));
+            else window.location.href = '/lessons/Unit5/lesson5_1.html';
+        } catch(err){ alert('שגיאה: '+err.message); }
+    }
+</script>
+</body>
+</html>

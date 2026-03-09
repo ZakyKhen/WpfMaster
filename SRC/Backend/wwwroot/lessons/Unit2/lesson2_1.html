@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 2.1 — Grid Panel</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <style>
+        /* ─── Mini Simulator ─── */
+        .sim-box {
+            background: #0a1628;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        .sim-box h4 { color: #60a5fa; margin: 0 0 12px 0; font-size: 14px; }
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .sim-controls label { font-size: 12px; color: #94a3b8; }
+        .sim-controls select {
+            background: #1e293b;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+        .sim-preview {
+            height: 180px;
+            background: #020817;
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            gap: 4px;
+            padding: 6px;
+            transition: all 0.3s ease;
+        }
+        .sim-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            border-radius: 5px;
+            color: white;
+        }
+        .sim-cell:nth-child(1) { background: #1d4ed8; }
+        .sim-cell:nth-child(2) { background: #059669; }
+        .sim-cell:nth-child(3) { background: #b45309; }
+        .sim-cell:nth-child(4) { background: #7c3aed; }
+        .sim-cell:nth-child(5) { background: #be123c; }
+        .sim-cell:nth-child(6) { background: #0e7490; }
+        .sim-xaml {
+            margin-top: 10px;
+            background: #020817;
+            border: 1px solid #1e3a5f;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #10b981;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* ─── Lesson styles ─── */
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px 20px 20px 50px;
+            position: relative;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .copy-btn:hover { background: #2563eb; }
+        .tag { color: #569cd6; }
+        .attr { color: #9cdcfe; }
+        .val { color: #ce9178; }
+        .comment { color: #6a9955; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; }
+        tr:hover td { background: #1e293b; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        .task-box {
+            background: #0f172a;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .task-box h3 { color: #60a5fa; margin-top: 0; }
+        .task-box ol { color: #cbd5e1; padding-right: 20px; }
+        .task-box li { margin-bottom: 10px; }
+        .tip-box {
+            background: #1c1200;
+            border: 1px solid #fbbf24;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .tip-box strong { color: #fbbf24; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+        .section-num {
+            background: #1d4ed8;
+            color: white;
+            border-radius: 50%;
+            width: 28px; height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+    </style>
+<script src="/js/glossary-tooltip.js"></script>
+</head>
+<body>
+
+<h1>📐 שיעור 2.1 — שליטה ב-Grid Panel</h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד לחלק מסך ל-<strong>שורות ועמודות</strong> גמישות ומדויקות באמצעות <term>Grid</term> —
+    הקונטיינר המרכזי ב-<term>WPF</term> שתשתמש בו בכל מסך בפרויקט שלך.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box" style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;">
+<dl style="margin:0;padding:0;">
+<dt style="color:#fbbf24;margin-top:12px;">Grid</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">קונטיינר המרכזי ב-WPF. מחלק את השטח לשורות ועמודות. כל רכיב ממוקם ב-Grid.Row ו-Grid.Column.</dd>
+<dt style="color:#fbbf24;margin-top:12px;">Auto</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">גודל לפי תוכן — הרכיב תופס בדיוק את גודל הילדים שלו.</dd>
+<dt style="color:#fbbf24;margin-top:12px;">Star (*)</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">חלוקה יחסית — 1* ו-2* מחלקים את השטח 1:2. משתמשים בשטח שנותר אחרי Auto.</dd>
+<dt style="color:#fbbf24;margin-top:12px;">ColumnSpan / RowSpan</dt>
+<dd style="color:#cbd5e1;margin:4px 0 0 20px;">מיזוג תאים — רכיב שתופס כמה עמודות או שורות.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    כמעט כל מסך ב-<term>WPF</term> בנוי עם <term>Grid</term>: טפסי Login, פאנלי Admin, <term>DataGrid</term> עם חיפוש.
+    ההבדל בין מתחיל למקצועי הוא יכולת ל<strong>שלוט בגדלים</strong> — <term>Auto</term>, Star (*) ו-Pixel.
+</div>
+
+<!-- חלק 1 -->
+<h2><span class="section-num">1</span> שלושה סוגי גדלים</h2>
+<p>כל <code>ColumnDefinition</code> ו-<code>RowDefinition</code> מקבל Width/Height בשלושה פורמטים. כדי לנצל את <term>Grid</term> כראוי, חשוב להכיר את כל שלושתם:</p>
+
+<table>
+    <tr>
+        <th>סוג</th>
+        <th>תיאור</th>
+        <th>XAML</th>
+        <th>שימוש נפוץ</th>
+    </tr>
+    <tr>
+        <td><code>Auto</code></td>
+        <td>תופס בדיוק את גודל התוכן</td>
+        <td><code>Width="Auto"</code></td>
+        <td>תוויות (Label), כותרות</td>
+    </tr>
+    <tr>
+        <td><code>*</code> (Star)</td>
+        <td>מחלק את השטח שנותר בצורה יחסית</td>
+        <td><code>Width="2*"</code></td>
+        <td>עמודות תוכן, שדות טופס</td>
+    </tr>
+    <tr>
+        <td><code>Pixel</code></td>
+        <td>גודל קבוע בפיקסלים</td>
+        <td><code>Width="200"</code></td>
+        <td>Sidebar, תמונות</td>
+    </tr>
+</table>
+
+<!-- מיני-סימולטור 1: גדלי עמודות -->
+<div class="sim-box">
+    <h4>🎮 נסה בעצמך — שנה יחסי העמודות</h4>
+    <div class="sim-controls">
+        <label>עמודה 1:</label>
+        <select id="col1" onchange="updateGridSim()">
+            <option value="1fr">1* (יחסי)</option>
+            <option value="2fr">2* (כפול)</option>
+            <option value="auto">Auto (לפי תוכן)</option>
+            <option value="120px">120px (קבוע)</option>
+        </select>
+        <label>עמודה 2:</label>
+        <select id="col2" onchange="updateGridSim()">
+            <option value="1fr">1* (יחסי)</option>
+            <option value="2fr" selected>2* (כפול)</option>
+            <option value="auto">Auto (לפי תוכן)</option>
+            <option value="120px">120px (קבוע)</option>
+        </select>
+        <label>עמודה 3:</label>
+        <select id="col3" onchange="updateGridSim()">
+            <option value="none" selected>— (ללא)</option>
+            <option value="1fr">1* (יחסי)</option>
+            <option value="auto">Auto</option>
+            <option value="80px">80px</option>
+        </select>
+    </div>
+    <div class="sim-preview" id="gridSim">
+        <!-- built by JS -->
+    </div>
+    <div class="sim-xaml" id="gridXaml"></div>
+</div>
+
+<!-- סימולטור Grid מורחב: שורות + עמודות -->
+<div class="sim-box">
+    <h4>🎮 סימולטור Grid — שורות ועמודות</h4>
+    <div class="sim-controls">
+        <label>עמודה 1:</label>
+        <select id="rc_col1" onchange="updateRowColSim()">
+            <option value="1fr" selected>1*</option>
+            <option value="2fr">2*</option>
+            <option value="auto">Auto</option>
+            <option value="100px">100px</option>
+        </select>
+        <label>עמודה 2:</label>
+        <select id="rc_col2" onchange="updateRowColSim()">
+            <option value="1fr">1*</option>
+            <option value="2fr" selected>2*</option>
+            <option value="auto">Auto</option>
+            <option value="100px">100px</option>
+        </select>
+        <label>שורה 1:</label>
+        <select id="rc_row1" onchange="updateRowColSim()">
+            <option value="auto" selected>Auto</option>
+            <option value="1fr">1*</option>
+            <option value="80px">80px</option>
+        </select>
+        <label>שורה 2:</label>
+        <select id="rc_row2" onchange="updateRowColSim()">
+            <option value="1fr" selected>1*</option>
+            <option value="auto">Auto</option>
+            <option value="60px">60px</option>
+        </select>
+    </div>
+    <div id="rcGridSim" style="display:grid; gap:4px; background:#020817; border-radius:8px; padding:8px; min-height:160px;"></div>
+    <div class="sim-xaml" id="rcGridXaml"></div>
+</div>
+
+<!-- כפתור סימולטור מלא -->
+<div style="text-align:center; margin: 16px 0 24px 0;">
+    <button onclick="openFullSimulator()" style="background:#1d4ed8;color:white;border:none;border-radius:8px;padding:11px 28px;font-size:14px;font-weight:bold;cursor:pointer;">
+        🚀 פתח סימולטור Grid מלא
+    </button>
+    <p style="color:#64748b;font-size:12px;margin:6px 0 0;">יפתח סימולטור Grid אינטראקטיבי מלא — שנה עמודות, שורות, Items ועוד</p>
+</div>
+
+<!-- חלק 2 -->
+<h2><span class="section-num">2</span> Grid.Row ו-Grid.Column — מיקום רכיבים</h2>
+<p>כל רכיב בתוך <term>Grid</term> מקבל <term>Attached Property</term> שמגדיר היכן הוא יושב — <code>Grid.Row</code> ו-<code>Grid.Column</code>:</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="tag">&lt;Grid&gt;</span>
+    <span class="tag">&lt;Grid.ColumnDefinitions&gt;</span>
+        <span class="tag">&lt;ColumnDefinition</span> <span class="attr">Width</span>=<span class="val">"Auto"</span><span class="tag">/&gt;</span>   <span class="comment">&lt;!-- עמודה 0: תווית --&gt;</span>
+        <span class="tag">&lt;ColumnDefinition</span> <span class="attr">Width</span>=<span class="val">"1*"</span><span class="tag">/&gt;</span>    <span class="comment">&lt;!-- עמודה 1: שדה קלט --&gt;</span>
+    <span class="tag">&lt;/Grid.ColumnDefinitions&gt;</span>
+    <span class="tag">&lt;Grid.RowDefinitions&gt;</span>
+        <span class="tag">&lt;RowDefinition</span> <span class="attr">Height</span>=<span class="val">"Auto"</span><span class="tag">/&gt;</span>  <span class="comment">&lt;!-- שורה 0: שם משתמש --&gt;</span>
+        <span class="tag">&lt;RowDefinition</span> <span class="attr">Height</span>=<span class="val">"Auto"</span><span class="tag">/&gt;</span>  <span class="comment">&lt;!-- שורה 1: סיסמה --&gt;</span>
+        <span class="tag">&lt;RowDefinition</span> <span class="attr">Height</span>=<span class="val">"1*"</span><span class="tag">/&gt;</span>   <span class="comment">&lt;!-- שורה 2: שטח פנוי --&gt;</span>
+    <span class="tag">&lt;/Grid.RowDefinitions&gt;</span>
+
+    <span class="comment">&lt;!-- Grid.Row="0", Grid.Column="0" = שורה ראשונה, עמודה ראשונה --&gt;</span>
+    <span class="tag">&lt;TextBlock</span> <span class="attr">Grid.Row</span>=<span class="val">"0"</span> <span class="attr">Grid.Column</span>=<span class="val">"0"</span>
+               <span class="attr">Text</span>=<span class="val">"שם משתמש:"</span> <span class="attr">Margin</span>=<span class="val">"0,0,8,8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;TextBox</span>  <span class="attr">Grid.Row</span>=<span class="val">"0"</span> <span class="attr">Grid.Column</span>=<span class="val">"1"</span>
+              <span class="attr">Text</span>=<span class="val">"{Binding Username}"</span><span class="tag">/&gt;</span>
+
+    <span class="tag">&lt;TextBlock</span> <span class="attr">Grid.Row</span>=<span class="val">"1"</span> <span class="attr">Grid.Column</span>=<span class="val">"0"</span>
+               <span class="attr">Text</span>=<span class="val">"סיסמה:"</span> <span class="attr">Margin</span>=<span class="val">"0,0,8,0"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;PasswordBox</span> <span class="attr">Grid.Row</span>=<span class="val">"1"</span> <span class="attr">Grid.Column</span>=<span class="val">"1"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Grid&gt;</span></pre>
+</div>
+
+<!-- מיני-סימולטור 2: Span -->
+<h2><span class="section-num">3</span> ColumnSpan ו-RowSpan — מיזוג תאים</h2>
+<p>
+    בדיוק כמו <code>colspan</code> ב-HTML, ניתן לגרום לרכיב לתפוס <strong>מספר עמודות/שורות</strong> — <term>ColumnSpan</term> ו-<term>RowSpan</term>:
+</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="comment">&lt;!-- כפתור שתופס 3 עמודות --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Grid.Row</span>=<span class="val">"2"</span> <span class="attr">Grid.Column</span>=<span class="val">"0"</span>
+        <span class="attr">Grid.ColumnSpan</span>=<span class="val">"3"</span>
+        <span class="attr">Content</span>=<span class="val">"התחבר"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- תמונה שתופסת 2 שורות --&gt;</span>
+<span class="tag">&lt;Image</span> <span class="attr">Grid.Row</span>=<span class="val">"0"</span> <span class="attr">Grid.Column</span>=<span class="val">"2"</span>
+       <span class="attr">Grid.RowSpan</span>=<span class="val">"2"</span>
+       <span class="attr">Source</span>=<span class="val">"logo.png"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<!-- סימולטור Span -->
+<div class="sim-box">
+    <h4>🎮 דוגמה חיה — Span בפעולה</h4>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">
+        Grid עם 3 עמודות: שני תאים רגילים + כפתור בשורה שנייה שתופס את כל הרוחב
+    </p>
+    <div style="
+        display:grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 80px 56px;
+        gap: 6px;
+        height: 152px;
+        background: #020817;
+        border-radius: 8px;
+        padding: 8px;
+    ">
+        <div class="sim-cell">שדה 1<br><small style="font-weight:normal;color:#93c5fd">Col=0</small></div>
+        <div class="sim-cell" style="background:#059669">שדה 2<br><small style="font-weight:normal;color:#a7f3d0">Col=1</small></div>
+        <div class="sim-cell" style="background:#7c3aed">שדה 3<br><small style="font-weight:normal;color:#d8b4fe">Col=2</small></div>
+        <div class="sim-cell" style="grid-column: span 3; background:#1d4ed8; font-size:14px">
+            כפתור — ColumnSpan="3"
+        </div>
+    </div>
+</div>
+
+<!-- Tip -->
+<div class="tip-box">
+    <strong>💡 טיפ מקצועי:</strong><br>
+    ב-WPF, אם לא כתבת <code>Grid.Row</code> או <code>Grid.Column</code> — ברירת המחדל היא <code>0,0</code>.
+    כלומר, כל הרכיבים ייערמו מעל זה על זה! תמיד הגדר מיקום מפורש.
+</div>
+
+<!-- משימה -->
+<div class="task-box">
+    <h3>✅ המשימה שלך — LoginView ב-Scaffold</h3>
+    <ol>
+        <li>פתח <code>LoginView.xaml</code> בפרויקט שלך.</li>
+        <li>הגדר Grid עם 2 עמודות: <code>Auto</code> לתוויות ו-<code>1*</code> לשדות.</li>
+        <li>הוסף שורות: שם משתמש, סיסמה, כפתור (עם <code>ColumnSpan="2"</code>).</li>
+        <li>חפש <code>// TODO [1]</code> ב-<code>LoginView.xaml</code> — זה בדיוק המקום.</li>
+        <li><strong>בונוס:</strong> הוסף שורת <code>Auto</code> נוספת לתצוגת שגיאה.</li>
+    </ol>
+</div>
+
+<!-- קריאה מורחבת -->
+<h2>📚 קריאה מורחבת — Microsoft Learn</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/grid" target="_blank" style="color:#60a5fa;">Grid Panel — תיעוד רשמי</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/panels-overview" target="_blank" style="color:#60a5fa;">Panels Overview — Grid, Stack, Dock, Wrap</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    function updateGridSim() {
+        const c1 = document.getElementById('col1').value;
+        const c2 = document.getElementById('col2').value;
+        const c3 = document.getElementById('col3').value;
+
+        const useCols = c3 === 'none' ? [c1, c2] : [c1, c2, c3];
+        const template = useCols.join(' ');
+
+        const sim = document.getElementById('gridSim');
+        sim.style.gridTemplateColumns = template;
+        sim.style.gridTemplateRows = '1fr 1fr';
+
+        // Rebuild cells
+        const labels = useCols.length === 2
+            ? [['A','B'],['C','D']]
+            : [['A','B','C'],['D','E','F']];
+        let html = '';
+        labels.flat().slice(0, useCols.length * 2).forEach((l, i) => {
+            html += `<div class="sim-cell">רכיב ${l}</div>`;
+        });
+        sim.innerHTML = html;
+
+        // XAML
+        function cssToXaml(v) {
+            if (v.endsWith('fr')) return v.replace('fr','') === '1' ? '1*' : v.replace('fr','') + '*';
+            if (v === 'auto') return 'Auto';
+            return v.replace('px','');
+        }
+        let xaml = '<Grid>\n  <Grid.ColumnDefinitions>\n';
+        useCols.forEach(c => xaml += `    <ColumnDefinition Width="${cssToXaml(c)}"/>\n`);
+        xaml += '  </Grid.ColumnDefinitions>\n</Grid>';
+        document.getElementById('gridXaml').textContent = xaml;
+    }
+
+    function updateRowColSim() {
+        const c1 = document.getElementById('rc_col1').value;
+        const c2 = document.getElementById('rc_col2').value;
+        const r1 = document.getElementById('rc_row1').value;
+        const r2 = document.getElementById('rc_row2').value;
+
+        const sim = document.getElementById('rcGridSim');
+        sim.style.gridTemplateColumns = `${c1} ${c2}`;
+        sim.style.gridTemplateRows = `${r1} ${r2}`;
+
+        const colors = ['#1d4ed8','#059669','#7c3aed','#b45309'];
+        const labels = [
+            ['Row=0, Col=0','Row=0, Col=1'],
+            ['Row=1, Col=0','Row=1, Col=1']
+        ];
+        let html = '';
+        let ci = 0;
+        for (let r = 0; r < 2; r++) {
+            for (let c = 0; c < 2; c++) {
+                html += `<div class="sim-cell" style="background:${colors[ci++]};min-height:60px;">
+                    <span style="font-size:11px;text-align:center;">${labels[r][c]}</span>
+                </div>`;
+            }
+        }
+        sim.innerHTML = html;
+
+        function toXaml(v) {
+            if (v.endsWith('fr')) return v === '1fr' ? '1*' : v.replace('fr','') + '*';
+            if (v === 'auto') return 'Auto';
+            return v.replace('px','');
+        }
+        const xaml = `<Grid>
+  <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="${toXaml(c1)}"/>
+    <ColumnDefinition Width="${toXaml(c2)}"/>
+  </Grid.ColumnDefinitions>
+  <Grid.RowDefinitions>
+    <RowDefinition Height="${toXaml(r1)}"/>
+    <RowDefinition Height="${toXaml(r2)}"/>
+  </Grid.RowDefinitions>
+</Grid>`;
+        document.getElementById('rcGridXaml').textContent = xaml;
+    }
+
+    function openFullSimulator() {
+        if (window.chrome && window.chrome.webview) {
+            window.chrome.webview.postMessage(JSON.stringify({ type: 'OPEN_URL', url: '/simulators/layout_sandbox.html?panel=Grid' }));
+        } else {
+            window.open('/simulators/layout_sandbox.html?panel=Grid', '_blank');
+        }
+    }
+
+    function copyCode(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text);
+        event.target.textContent = '✅ הועתק!';
+        setTimeout(() => event.target.textContent = 'העתק', 1500);
+    }
+
+    function completeLesson() {
+        try {
+            if (window.chrome?.webview) {
+                window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson1' }));
+            } else {
+                window.location.href = '/lessons/Unit2/lesson2_2.html';
+            }
+        } catch (err) { alert('שגיאה: ' + err.message); }
+    }
+
+    // Init
+    updateGridSim();
+    updateRowColSim();
+</script>
+
+</body>
+</html>

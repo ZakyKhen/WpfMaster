@@ -1,0 +1,748 @@
+<Window x:Class="WpfMaster.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        xmlns:vm="clr-namespace:WpfMaster.App.ViewModels"
+        xmlns:conv="clr-namespace:WpfMaster.App.Converters"
+        xmlns:views="clr-namespace:WpfMaster.App.Views.Admin"
+        mc:Ignorable="d"
+        Title="WPF Masterclass - מדריך הלמידה החכם" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BgBrush}">
+    
+    <Window.Resources>
+    </Window.Resources>
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{Binding IsAdminView, Converter={StaticResource AdminSidebarWidthConverter}}"/>
+            <ColumnDefinition Width="*"/>
+            <!-- עמודה 2: המילון — 0 כשסגור, 310 כשפתוח -->
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo/Title -->
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="WPF MASTER" Foreground="{DynamicResource TextMainBrush}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Learning System" Foreground="{DynamicResource TextDimBrush}" FontSize="12"/>
+                </StackPanel>
+
+                <!-- Navigation List (Syllabus) -->
+                <ScrollViewer Grid.Row="1" Margin="10,20">
+                    <ItemsControl ItemsSource="{Binding Chapters}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,15">
+                                    <DockPanel LastChildFill="False" Margin="10,0,10,8">
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextDimBrush}" FontSize="11" FontWeight="Bold" DockPanel.Dock="Left"/>
+                                        <Button Content="🔄" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextDimBrush}" 
+                                                Command="{Binding DataContext.LoadSyllabusCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                VerticalAlignment="Center" FontSize="10" DockPanel.Dock="Right" ToolTip="טען מחדש מהשרת"/>
+                                    </DockPanel>
+                                    <ListBox ItemsSource="{Binding Lessons}" Background="Transparent" BorderThickness="0">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                            <Border x:Name="ItemBorder" Background="Transparent" CornerRadius="8" Margin="0,2" Padding="15,8">
+                                                                <ContentPresenter/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#334155"/>
+                                                                </Trigger>
+                                                                <Trigger Property="IsSelected" Value="True">
+                                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#3B82F6"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Command="{Binding DataContext.SelectLessonCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Left">
+                                                    <TextBlock Text="{Binding Title}" Foreground="White" FontSize="13"/>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Footer User Info -->
+                <Border Grid.Row="2" Background="{DynamicResource BgBrush}" Padding="15" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextDimBrush}" FontSize="11" Margin="0,0,0,10" TextWrapping="Wrap" TextAlignment="Center"/>
+                        <UniformGrid Columns="2" Margin="0,5">
+                            <Button Content="יציאה" Background="#EF4444" Foreground="White" Padding="8,6" BorderThickness="0" Command="{Binding LogoutCommand}" Margin="0,0,5,0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="4"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button Content="איפוס" Background="#334155" Foreground="#94A3B8" Padding="8,6" BorderThickness="0" Command="{Binding ResetProgressCommand}" Margin="5,0,0,0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="4"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="{DynamicResource PanelBgBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/> <!-- Nav & Welcome -->
+                        <ColumnDefinition Width="*"/>    <!-- Credits -->
+                        <ColumnDefinition Width="Auto"/> <!-- Theme & Glossary -->
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" x:Name="HeaderNav">
+                        <Button Content="חזרה ללימוד" FontSize="13" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextMainBrush}" Command="{Binding ReturnToLearningCommand}" Padding="8" Margin="0,0,10,0" ToolTip="חזרה לשיעורים">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAdminView}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="🏠" FontSize="14" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextMainBrush}" Command="{Binding NavigateToDashboardCommand}" Padding="8" Margin="0,0,10,0" ToolTip="חזרה לדף הראשי">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAdminView}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <StackPanel Orientation="Horizontal" Margin="10,0">
+                        <Button Content="▶" FontSize="16" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextMainBrush}" Command="{Binding NavigateNextCommand}" Padding="8" ToolTip="שיעור הבא">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAdminView}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="◀" FontSize="16" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource TextMainBrush}" Command="{Binding NavigatePreviousCommand}" Padding="8" ToolTip="שיעור הקודם">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAdminView}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        </StackPanel>
+                        <TextBlock Text="ברוך הבא למערכת הלמידה" Foreground="{DynamicResource TextMainBrush}" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Margin="10,0"/>
+                    </StackPanel>
+
+                    <!-- Credits (Centered) -->
+                    <TextBlock Grid.Column="1" Text="פותח ועוצב ע&quot;י: זכריה חן | © 2026" Foreground="{DynamicResource TextMainBrush}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <!-- Admin Dashboard - visible for admins when in lessons mode (to switch TO admin) -->
+                        <Button Content="לוח בקרה" Background="Transparent" BorderThickness="0" Command="{Binding ToggleAdminViewCommand}" Margin="0,0,10,0" ToolTip="מעבר ללוח בקרת מנהל">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsAdminMode}" Value="True"/>
+                                                <Condition Binding="{Binding IsAdminView}" Value="False"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource TextMainBrush}"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <!-- Theme Toggle -->
+                        <Button Background="Transparent" BorderThickness="0" Command="{Binding ToggleThemeCommand}" Margin="0,0,10,0" ToolTip="החלף מצב יום/לילה">
+                            <TextBlock Text="{Binding IsDarkMode, Converter={StaticResource ThemeIconConverter}}" Foreground="{DynamicResource TextMainBrush}" FontSize="18"/>
+                        </Button>
+                        
+                        <!-- Glossary Toggle -->
+                        <Button Content="📚 מילון מונחים" Command="{Binding ToggleGlossaryCommand}" Background="{DynamicResource BorderBrush}" Foreground="{DynamicResource TextMainBrush}" Padding="15,6" BorderThickness="0" VerticalAlignment="Center" x:Name="GlossaryToggleBtn">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Content Container -->
+            <Grid Grid.Row="1" Margin="10" Visibility="{Binding IsLoggedIn, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <Grid>
+                    <!-- Lesson content (WebView) - hidden when in admin view -->
+                    <Border Background="{DynamicResource PanelBgBrush}" CornerRadius="12" Padding="0"
+                            Visibility="{Binding IsAdminView, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                        <wv2:WebView2 Name="MainWebView" />
+                    </Border>
+                    <!-- Admin content - visible when in admin view -->
+                    <ContentControl Content="{Binding AdminShellViewModel}"
+                                    Visibility="{Binding IsAdminView, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate>
+                                <views:AdminShellView/>
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Login Overlay -->
+        <Border Grid.ColumnSpan="3" Background="#0F172A" Visibility="{Binding IsLoggedIn, Converter={StaticResource InverseBooleanToVisibilityConverter}}" Panel.ZIndex="100">
+            <Border Background="#1E293B" Width="400" VerticalAlignment="Center" CornerRadius="16" Padding="40" BorderBrush="#334155" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="{Binding IsRegisterMode, Converter={StaticResource RegisterModeToTitleConverter}}" 
+                               Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    
+                    <TextBlock Text="שם משתמש" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                    <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="White" BorderBrush="#334155" Padding="12,10" Margin="0,0,0,20"/>
+
+                    <!-- Email Field (Only in Register Mode) -->
+                    <StackPanel Visibility="{Binding IsRegisterMode, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="אימייל" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="White" BorderBrush="#334155" Padding="12,10" Margin="0,0,0,20"/>
+                        <TextBlock Text="קוד כיתה (אופציונלי)" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                        <TextBox Text="{Binding ClassCode, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="White" BorderBrush="#334155" Padding="12,10" Margin="0,0,0,20" 
+                                 ToolTip="הזן קוד כיתה שקיבלת מהמורה, לדוגמה CLASS100"/>
+                    </StackPanel>
+
+                    <TextBlock Text="סיסמה" Foreground="#94A3B8" Margin="0,0,0,8"/>
+                    <Grid Margin="0,0,0,30">
+                        <!-- PasswordBox (Hidden when mask is off) -->
+                        <PasswordBox x:Name="PassBox" Background="#0F172A" Foreground="White" BorderBrush="#334155" Padding="12,10,45,10"
+                                     Visibility="{Binding IsPasswordVisible, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                        
+                        <!-- Visible TextBox (Hidden when mask is on) -->
+                        <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Background="#0F172A" Foreground="White" BorderBrush="#334155" Padding="12,10,45,10"
+                                 Visibility="{Binding IsPasswordVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+
+                        <!-- Eye Toggle Button -->
+                        <Button HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Padding="10" Command="{Binding TogglePasswordVisibilityCommand}">
+                            <TextBlock Text="{Binding IsPasswordVisible, Converter={StaticResource PasswordEyeConverter}}" Foreground="#94A3B8" FontSize="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    <Button x:Name="SubmitBtn" Click="SubmitBtn_Click" Background="#3B82F6" Foreground="White" FontWeight="Bold" Padding="0,12" BorderThickness="0">
+                        <Button.Content>
+                            <TextBlock Text="{Binding IsRegisterMode, Converter={StaticResource RegisterModeToButtonConverter}}"/>
+                        </Button.Content>
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <TextBlock Text="או באמצעות" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,20" FontSize="11"/>
+
+                    <!-- Social Logins -->
+                    <UniformGrid Columns="3">
+                        <!-- Google -->
+                        <Button Command="{Binding GoogleLoginCommand}" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" Margin="4" Padding="0,10"
+                                ToolTip="התחברות באמצעות חשבון Google">
+                            <TextBlock Text="G" Foreground="#4285F4" FontWeight="Bold" FontSize="20" FontFamily="Segoe UI Black"/>
+                        </Button>
+                        <!-- GitHub -->
+                        <Button Command="{Binding GitHubLoginCommand}" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" Margin="4" Padding="0,10"
+                                ToolTip="התחברות באמצעות חשבון GitHub">
+                            <TextBlock Text="GitHub" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+                        </Button>
+                        <!-- Microsoft -->
+                        <Button Command="{Binding MicrosoftLoginCommand}" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" Margin="4" Padding="0,10"
+                                ToolTip="התחברות באמצעות חשבון Microsoft">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Grid Width="16" Height="16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
+                                    <Rectangle Grid.Row="0" Grid.Column="0" Fill="#F25022" Margin="1"/>
+                                    <Rectangle Grid.Row="0" Grid.Column="1" Fill="#7FBA00" Margin="1"/>
+                                    <Rectangle Grid.Row="1" Grid.Column="0" Fill="#00A4EF" Margin="1"/>
+                                    <Rectangle Grid.Row="1" Grid.Column="1" Fill="#FFB900" Margin="1"/>
+                                </Grid>
+                            </StackPanel>
+                        </Button>
+                    </UniformGrid>
+
+                    <!-- Toggle Mode Link -->
+                    <Button Command="{Binding ToggleRegisterModeCommand}" Background="Transparent" BorderThickness="0" Margin="0,20,0,0">
+                        <TextBlock Text="{Binding IsRegisterMode, Converter={StaticResource RegisterModeToLinkConverter}}" 
+                                   Foreground="#3B82F6" TextDecorations="Underline" HorizontalAlignment="Center"/>
+                    </Button>
+
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#F87171" HorizontalAlignment="Center" Margin="0,15,0,0" 
+                               Visibility="{Binding StatusMessage, Converter={StaticResource StringToVisibilityConverter}}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Glossary Sidebar — עמודה 3, לצד ה-WebView2          -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <Border Grid.Column="2"
+                Width="310"
+                Background="{DynamicResource PanelBgBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0"
+                Visibility="{Binding IsGlossaryOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>  <!-- Header -->
+                    <RowDefinition Height="*"/>     <!-- Content -->
+                </Grid.RowDefinitions>
+
+                <!-- ─── Header ─── -->
+                <Border Grid.Row="0" Background="#0F172A" Padding="16,12" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                    <DockPanel LastChildFill="True">
+                        <Button Content="✕" DockPanel.Dock="Right"
+                                Command="{Binding ToggleGlossaryCommand}"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{DynamicResource TextDimBrush}"
+                                FontSize="16" Padding="4" Cursor="Hand"/>
+                        <!-- Back button — visible only in expanded mode -->
+                        <Button DockPanel.Dock="Right" Margin="0,0,8,0"
+                                Content="← חזור"
+                                Command="{Binding BackToGlossaryListCommand}"
+                                Visibility="{Binding IsGlossaryExpanded, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="#60A5FA" FontSize="12" Padding="4" Cursor="Hand"/>
+                        <TextBlock Foreground="{DynamicResource TextMainBrush}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="📚 מילון מונחים"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsGlossaryExpanded}" Value="True">
+                                            <Setter Property="Text" Value="{Binding SelectedGlossaryItem.Term}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </DockPanel>
+                </Border>
+
+                <!-- ─── State 1: List View ─── -->
+                <Grid Grid.Row="1"
+                      Visibility="{Binding IsGlossaryExpanded, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>  <!-- Search -->
+                        <RowDefinition Height="Auto"/>  <!-- Unit filter tabs -->
+                        <RowDefinition Height="*"/>     <!-- Items -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Search Box -->
+                    <Border Grid.Row="0" Margin="12,10,12,6" Background="#0F172A"
+                            BorderBrush="#334155" BorderThickness="1" CornerRadius="6">
+                        <DockPanel Margin="8,6">
+                            <TextBlock DockPanel.Dock="Left" Text="🔍" Foreground="#64748B"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBox Text="{Binding GlossarySearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     Background="Transparent" BorderThickness="0"
+                                     Foreground="{DynamicResource TextMainBrush}"
+                                     VerticalAlignment="Center" FontSize="13">
+                                <TextBox.Resources>
+                                    <Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Unit Filter Tabs — WrapPanel מאפשר גלילה ל-2 שורות כשלא נכנס -->
+                    <WrapPanel Grid.Row="1" Margin="12,0,12,8">
+                        <WrapPanel.Resources>
+                            <Style x:Key="FilterTab" TargetType="Button">
+                                <Setter Property="Background"   Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding"      Value="10,4"/>
+                                <Setter Property="Cursor"       Value="Hand"/>
+                                <Setter Property="Foreground"   Value="#64748B"/>
+                                <Setter Property="FontSize"     Value="11"/>
+                                <Setter Property="Margin"       Value="0,0,4,0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </WrapPanel.Resources>
+                        <Button Content="הכל"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="הכל">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="הכל">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 1"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 1">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 1">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 2"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 2">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 2">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 3"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 3">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 3">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 4"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 4">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 4">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 5"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 5">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 5">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 6"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 6">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 6">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 7"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 7">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 7">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Unit 8"
+                                Command="{Binding SetUnitFilterCommand}" CommandParameter="Unit 8">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource FilterTab}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActiveUnitFilter}" Value="Unit 8">
+                                            <Setter Property="Background"  Value="#1D4ED8"/>
+                                            <Setter Property="Foreground"  Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </WrapPanel>
+
+                    <!-- Items List -->
+                    <ListBox Grid.Row="2" x:Name="GlossaryListBox"
+                             Background="Transparent" BorderThickness="0"
+                             ItemsSource="{Binding FilteredGlossaryItems}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             Padding="0">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background"       Value="Transparent"/>
+                                <Setter Property="BorderThickness"  Value="0"/>
+                                <Setter Property="Padding"          Value="0"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#0F2040"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="14,10" BorderBrush="#1E293B" BorderThickness="0,0,0,1"
+                                        Cursor="Hand">
+                                    <Border.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick"
+                                                      Command="{Binding DataContext.OpenGlossaryItemCommand,
+                                                                RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                      CommandParameter="{Binding}"/>
+                                        <MouseBinding MouseAction="RightClick"
+                                                      Command="{Binding DataContext.OpenGlossaryItemCommand,
+                                                                RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                      CommandParameter="{Binding}"/>
+                                    </Border.InputBindings>
+                                    <!-- Tooltip on hover -->
+                                    <Border.ToolTip>
+                                        <ToolTip Background="#1E3A5F" BorderBrush="#3B82F6"
+                                                 BorderThickness="1" Padding="12">
+                                            <StackPanel MaxWidth="260">
+                                                <TextBlock Text="{Binding Term}"
+                                                           Foreground="#60A5FA"
+                                                           FontWeight="Bold" FontSize="13"/>
+                                                <TextBlock Text="{Binding Definition}"
+                                                           Foreground="#CBD5E1"
+                                                           TextWrapping="Wrap" FontSize="12"
+                                                           Margin="0,6,0,0"/>
+                                                <TextBlock Text="{Binding UnitTag}"
+                                                           Foreground="#475569" FontSize="10"
+                                                           Margin="0,6,0,0"/>
+                                            </StackPanel>
+                                        </ToolTip>
+                                    </Border.ToolTip>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left"
+                                                   Text="{Binding Term}"
+                                                   Foreground="#60A5FA" FontWeight="SemiBold"
+                                                   FontSize="13" VerticalAlignment="Center"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="›"
+                                                   Foreground="#334155" FontSize="18"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding UnitTag}"
+                                                   Foreground="#334155" FontSize="10"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Right"
+                                                   Margin="0,0,8,0"/>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+
+                <!-- ─── State 2: Expanded Detail View ─── -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding IsGlossaryExpanded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel Margin="16" x:Name="GlossaryDetailPanel">
+
+                        <!-- Unit tag -->
+                        <Border Background="#1E3A5F" CornerRadius="10" Padding="8,3"
+                                HorizontalAlignment="Left" Margin="0,0,0,12">
+                            <TextBlock Text="{Binding SelectedGlossaryItem.UnitTag}"
+                                       Foreground="#60A5FA" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+
+                        <!-- Short definition -->
+                        <TextBlock Text="{Binding SelectedGlossaryItem.Definition}"
+                                   Foreground="{DynamicResource TextDimBrush}"
+                                   FontSize="13" TextWrapping="Wrap"
+                                   Margin="0,0,0,16" FontStyle="Italic"/>
+
+                        <!-- Separator -->
+                        <Border Height="1" Background="#1E293B" Margin="0,0,0,16"/>
+
+                        <!-- Extended explanation -->
+                        <TextBlock Text="הסבר מפורט" Foreground="#94A3B8"
+                                   FontSize="11" FontWeight="SemiBold"
+                                   Margin="0,0,0,8" TextDecorations="Underline"/>
+                        <TextBlock Text="{Binding SelectedGlossaryItem.Extended}"
+                                   Foreground="{DynamicResource TextMainBrush}"
+                                   FontSize="12" TextWrapping="Wrap"
+                                   LineHeight="20" Margin="0,0,0,16"/>
+
+                        <!-- Code Example -->
+                        <TextBlock Text="דוגמת קוד" Foreground="#94A3B8"
+                                   FontSize="11" FontWeight="SemiBold"
+                                   Margin="0,0,0,8" TextDecorations="Underline"
+                                   Visibility="{Binding SelectedGlossaryItem.CodeExample,
+                                       Converter={StaticResource StringToVisibilityConverter}}"/>
+                        <Border Background="#020817" BorderBrush="#334155"
+                                BorderThickness="1" CornerRadius="8" Padding="12"
+                                Margin="0,0,0,20"
+                                Visibility="{Binding SelectedGlossaryItem.CodeExample,
+                                    Converter={StaticResource StringToVisibilityConverter}}">
+                            <Grid>
+                                <TextBox Text="{Binding SelectedGlossaryItem.CodeExample}"
+                                         IsReadOnly="True" Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#10B981"
+                                         FontFamily="Consolas" FontSize="11"
+                                         TextWrapping="Wrap"
+                                         FlowDirection="LeftToRight"/>
+                                <Button Content="📋" HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Background="Transparent" BorderThickness="0"
+                                        Foreground="#64748B" FontSize="14" Padding="4"
+                                        Cursor="Hand"
+                                        x:Name="CopyCodeBtn"
+                                        Click="CopyCode_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Navigate to lesson button -->
+                        <Button Margin="0,0,0,8" Cursor="Hand"
+                                Command="{Binding NavigateToGlossaryLessonCommand}"
+                                CommandParameter="{Binding SelectedGlossaryItem}"
+                                Visibility="{Binding SelectedGlossaryItem.LessonTitle,
+                                    Converter={StaticResource StringToVisibilityConverter}}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="#1D4ED8" CornerRadius="8"
+                                            Padding="14,10">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="→"
+                                                       Foreground="White" FontSize="16"
+                                                       VerticalAlignment="Center"/>
+                                            <StackPanel>
+                                                <TextBlock Text="עבור לשיעור"
+                                                           Foreground="#93C5FD" FontSize="11"/>
+                                                <TextBlock Text="{Binding SelectedGlossaryItem.LessonTitle,
+                                                               RelativeSource={RelativeSource AncestorType=Button}}"
+                                                           Foreground="White" FontSize="13"
+                                                           FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Border.Background" Value="#2563EB"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+        <!-- Social Auth Overlay (WebView) -->
+        <Border Grid.ColumnSpan="3" Background="#0F172A" Visibility="{Binding IsExternalAuthOpen, Converter={StaticResource BooleanToVisibilityConverter}}" Panel.ZIndex="200">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <Border Background="#1E293B" Padding="20,10" BorderBrush="#334155" BorderThickness="0,0,0,1">
+                    <DockPanel LastChildFill="False">
+                        <TextBlock Text="התחברות חיצונית מאובטחת" Foreground="White" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
+                        <Button Content="ביטול וחזרה" Command="{Binding CloseExternalAuthCommand}" HorizontalAlignment="Right" 
+                                Background="#334155" Foreground="White" Padding="15,6" BorderThickness="0" DockPanel.Dock="Right">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </DockPanel>
+                </Border>
+                
+                <wv2:WebView2 x:Name="AuthWebView" Grid.Row="1" Margin="20"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

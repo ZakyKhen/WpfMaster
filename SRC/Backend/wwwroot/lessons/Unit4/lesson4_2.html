@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שיעור 4.2 — INotifyPropertyChanged + BaseViewModel</title>
+<link rel="stylesheet" href="/css/master.css">
+<script src="/js/glossary-tooltip.js"></script>
+<style>
+.pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+.why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+.code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;position:relative;margin:20px 0;font-family:Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+.copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+.tag{color:#569cd6;}.attr{color:#9cdcfe;}.val{color:#ce9178;}.comment{color:#6a9955;}.kw{color:#c586c0;}.type{color:#4ec9b0;}
+.task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+.task-box h3{color:#60a5fa;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+.progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+.glossary-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.glossary-box dt{color:#fbbf24;margin-top:12px;} .glossary-box dd{color:#cbd5e1;margin:4px 0 0 20px;}
+.flow-box{background:#0a1628;border:1px solid #10b981;border-radius:10px;padding:20px;margin:20px 0;font-family:Consolas,monospace;font-size:13px;}
+.flow-box .step{color:#10b981;margin:8px 0;}
+.compare-box{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:20px;margin:20px 0;}
+.compare-box h4{color:#60a5fa;margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<h1>שיעור 4.2 — <term>INotifyPropertyChanged</term> + <term>BaseViewModel</term></h1>
+
+<div class="pedagogy-card">
+<strong>🎯 מטרת השיעור:</strong><br>
+בסוף השיעור תוכל/י: א) להבין מדוע WPF לא מעדכן את ה-UI כשמשנים Property רגיל; ב) לממש INotifyPropertyChanged באמצעות BaseViewModel; ג) להשתמש ב-SetProperty בכל ה-ViewModels שלך.
+</div>
+
+<h2>📚 מילון מושגים</h2>
+<div class="glossary-box">
+<dl>
+<dt><term>INotifyPropertyChanged</term> (INPC)</dt>
+<dd>ממשק של .NET שמאפשר לאובייקט להודיע ל-WPF כשערך Property השתנה. ה-Binding מאזין ל-PropertyChanged ומעדכן את ה-UI.</dd>
+<dt><term>PropertyChanged</term></dt>
+<dd>אירוע שמופעל כשערך Property השתנה. מקבל את שם ה-Property כדי שה-UI ידע מה לעדכן.</dd>
+<dt><term>SetProperty</term></dt>
+<dd>מתודה עזר שבודקת אם הערך השתנה, מעדכנת את ה-field, ומפעילה OnPropertyChanged — חוסכת קוד חוזר בכל setter.</dd>
+<dt><term>BaseViewModel</term></dt>
+<dd>מחלקת בסיס שכל ViewModel יורש ממנה. מממשת INotifyPropertyChanged פעם אחת, ושאר ה-ViewModels משתמשים ב-SetProperty.</dd>
+</dl>
+</div>
+
+<div class="why-card">
+<strong>❓ למה זה חשוב?</strong><br><br>
+Property רגיל (<code>public string Name { get; set; }</code>) לא מפעיל אירועים. כשאתה משנה <code>Name = "חדש"</code> — ה-TextBlock המחובר אליו <strong>לא יתעדכן</strong>. WPF צריך לשמוע "הערך השתנה!" — וזה מה ש-INotifyPropertyChanged מספק.
+</div>
+
+<h2>🔄 מסלול הזרימה — איך העדכון מגיע ל-UI</h2>
+<div class="flow-box">
+<div class="step">1. ViewModel: SetProperty(ref _username, "דנה")</div>
+<div class="step">2. SetProperty מעדכן את _username ומפעיל OnPropertyChanged("Username")</div>
+<div class="step">3. PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Username"))</div>
+<div class="step">4. ה-Binding מאזין לאירוע — מזהה ש-Username השתנה</div>
+<div class="step">5. WPF מעדכן את ה-TextBlock/TextBox אוטומטית</div>
+</div>
+
+<h2>💻 קוד מה-Demo — BaseViewModel.cs</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+<pre id="code1"><span class="comment">// WpfMaster.Demo/ViewModels/BaseViewModel.cs</span>
+<span class="kw">using</span> System.ComponentModel;
+<span class="kw">using</span> System.Runtime.CompilerServices;
+
+<span class="kw">public class</span> <span class="type">BaseViewModel</span> : <span class="type">INotifyPropertyChanged</span>
+{
+    <span class="kw">public event</span> PropertyChangedEventHandler? PropertyChanged;
+
+    <span class="kw">protected void</span> OnPropertyChanged([CallerMemberName] <span class="kw">string</span>? name = null) =>
+        PropertyChanged?.Invoke(<span class="kw">this</span>, <span class="kw">new</span> PropertyChangedEventArgs(name));
+
+    <span class="kw">protected bool</span> SetProperty&lt;<span class="type">T</span>&gt;(<span class="kw">ref</span> <span class="type">T</span> field, <span class="type">T</span> value, [CallerMemberName] <span class="kw">string</span>? name = null)
+    {
+        <span class="kw">if</span> (EqualityComparer&lt;<span class="type">T</span>&gt;.Default.Equals(field, value)) <span class="kw">return false</span>;
+        field = value;
+        OnPropertyChanged(name);
+        <span class="kw">return true</span>;
+    }
+}</pre>
+</div>
+
+<h2>שימוש ב-SetProperty ב-ViewModel</h2>
+<div class="code-block">
+<button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+<pre id="code2"><span class="comment">// דוגמה מ-AdminViewModel</span>
+<span class="kw">private string</span> _searchText = <span class="val">""</span>;
+
+<span class="kw">public string</span> SearchText
+{
+    <span class="kw">get</span> => _searchText;
+    <span class="kw">set</span> { SetProperty(<span class="kw">ref</span> _searchText, value); ApplyFilter(); }
+}</pre>
+</div>
+
+<h2>השוואה: SetProperty ידני מול [ObservableProperty]</h2>
+<div class="compare-box">
+<h4>SetProperty (מה-Demo שלנו)</h4>
+<p style="color:#cbd5e1;">כתיבה ידנית, שליטה מלאה. מתאים לפרויקט ללא תלויות חיצוניות.</p>
+<pre style="color:#94a3b8;margin:8px 0;">private string _name;
+public string Name { get => _name; set => SetProperty(ref _name, value); }</pre>
+
+<h4>CommunityToolkit.Mvvm — [ObservableProperty]</h4>
+<p style="color:#cbd5e1;">Source Generator יוצר את הקוד אוטומטית. דורש NuGet: CommunityToolkit.Mvvm.</p>
+<pre style="color:#94a3b8;margin:8px 0;">[ObservableProperty]
+private string _name;  // → יוצר אוטומטית את המאפיין Name</pre>
+</div>
+
+<h2>תפקידים</h2>
+<ul style="color:#cbd5e1;">
+<li><strong>ViewModel</strong> — מממש INotifyPropertyChanged, מכיל Properties שמשתמשים ב-SetProperty</li>
+<li><strong>View (XAML)</strong> — מחובר ב-Binding; מקשיב ל-PropertyChanged ומעדכן את הרכיב</li>
+<li><strong>BaseViewModel</strong> — תשתית משותפת; חוסך כתיבת OnPropertyChanged בכל ViewModel</li>
+</ul>
+
+<div class="task-box">
+<h3>✅ המשימה שלך</h3>
+<ol>
+<li>צור BaseViewModel שיורש INotifyPropertyChanged עם SetProperty.</li>
+<li>כל ViewModel שיצרת — ירש מ-BaseViewModel.</li>
+<li>בכל Property שמחובר ל-UI — השתמש ב-SetProperty במקום set רגיל.</li>
+</ol>
+</div>
+
+<h2>📖 קריאה מורחבת</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.inotifypropertychanged" target="_blank" style="color:#60a5fa;">INotifyPropertyChanged Interface</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/data/how-to-implement-property-change-notification" target="_blank" style="color:#60a5fa;">How to implement property change notification</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+function copyCode(id){ var t=document.getElementById(id).innerText; navigator.clipboard.writeText(t); event.target.textContent='הועתק!'; setTimeout(function(){event.target.textContent='העתק';},1500); }
+function completeLesson(){ if(window.chrome&&window.chrome.webview) window.chrome.webview.postMessage(JSON.stringify({type:'LESSON_COMPLETE',lessonId:'unit4_lesson2'})); else window.location.href='/lessons/Unit4/lesson4_3.html'; }
+</script>
+</body>
+</html>

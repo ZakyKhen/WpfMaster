@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Validation Simulator — טופס + כפתור Disabled</title>
+    <style>
+        :root {
+            --bg: #020617;
+            --panel: #0f172a;
+            --border: #1f2937;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --red: #ef4444;
+            --amber: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #f9fafb;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-bar {
+            background: #1d4ed8;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .top-bar h2 { font-size: 16px; flex: 1; }
+        .main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .form-wrap {
+            flex: 1;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .xaml-wrap {
+            width: 420px;
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .field {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            color: #e5e7eb;
+            margin-bottom: 4px;
+        }
+        input[type=text], input[type=password] {
+            width: 100%;
+            background: #020617;
+            color: #f9fafb;
+            border-radius: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .error {
+            margin-top: 3px;
+            font-size: 11px;
+            color: #fecaca;
+            display: none;
+        }
+        .error.visible { display: block; }
+        .hint {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+        .strength {
+            margin-top: 4px;
+            font-size: 11px;
+        }
+        .strength-1 { color: var(--red); }
+        .strength-2 { color: var(--amber); }
+        .strength-3 { color: var(--green); }
+        .submit-row {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        button {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 9px 26px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, opacity .2s, transform .05s;
+        }
+        button:disabled {
+            background: #4b5563;
+            cursor: not-allowed;
+            opacity: .6;
+        }
+        .status-pill {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,118,110,.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16,185,129,.5);
+        }
+        pre {
+            background: #020617;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #e5e7eb;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        h3 {
+            font-size: 13px;
+            margin: 10px 0 6px 0;
+            color: #e5e7eb;
+        }
+        .xaml-header {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <h2>✅ Validation Simulator — טופס הרשמה + כפתור Disabled</h2>
+    <span style="font-size:12px;color:#c7d2fe;">כתוב ערכים, ראה שגיאות בזמן אמת וכיצד הכפתור משתחרר</span>
+</div>
+
+<div class="main">
+    <div class="form-wrap">
+        <div class="field">
+            <label>Username</label>
+            <input id="uName" type="text" oninput="onChange()">
+            <div id="errUser" class="error">שם המשתמש חייב להיות באורך 3+ תווים.</div>
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input id="uEmail" type="text" oninput="onChange()">
+            <div id="errEmail" class="error">נא להכניס אימייל תקין (name@example.com).</div>
+        </div>
+        <div class="field">
+            <label>Password</label>
+            <input id="uPass" type="password" oninput="onChange()">
+            <div class="hint">מינימום 6 תווים, לפחות ספרה אחת.</div>
+            <div id="strength" class="strength"></div>
+            <div id="errPass" class="error">הסיסמה חלשה מדי.</div>
+        </div>
+        <div class="field">
+            <label>Confirm Password</label>
+            <input id="uConfirm" type="password" oninput="onChange()">
+            <div id="errConfirm" class="error">הסיסמאות אינן תואמות.</div>
+        </div>
+
+        <div class="submit-row">
+            <button id="submitBtn" disabled>צור חשבון</button>
+            <span id="formStatus" class="status-pill">HasErrors = true → הכפתור כבוי</span>
+        </div>
+    </div>
+
+    <div class="xaml-wrap">
+        <div class="xaml-header">📄 XAML — הצגת שגיאות + Enabled/Disabled</div>
+        <pre>&lt;StackPanel&gt;
+    &lt;TextBox Text=&quot;{Binding Username}&quot;
+             BorderBrush=&quot;{Binding HasUsernameError, Converter={StaticResource ErrorToBorderBrush}}&quot; /&gt;
+    &lt;TextBlock Text=&quot;{Binding UsernameError}&quot;
+               Visibility=&quot;{Binding HasUsernameError, Converter={StaticResource BoolToVisibility}}&quot; /&gt;
+
+    &lt;PasswordBox x:Name=&quot;PassBox&quot; /&gt;
+
+    &lt;Button Content=&quot;צור חשבון&quot;
+            Command=&quot;{Binding RegisterCommand}&quot;
+            IsEnabled=&quot;{Binding RegisterCommand.CanExecute, Mode=OneWay}&quot; /&gt;
+&lt;/StackPanel&gt;</pre>
+
+        <h3>ViewModel — CanExecute + Validate()</h3>
+        <pre>public RelayCommand RegisterCommand { get; }
+
+public RegisterViewModel() {
+    RegisterCommand = new RelayCommand(
+        execute: DoRegister,
+        canExecute: () =&gt; !HasUsernameError &amp;&amp; !HasEmailError
+                         &amp;&amp; !HasPasswordError &amp;&amp; !HasConfirmPasswordError
+                         &amp;&amp; PasswordsMatch);
+}
+
+void OnUsernameChanged(string value) {
+    Username = value;
+    ValidateUsername();
+    RegisterCommand.RaiseCanExecuteChanged();
+}</pre>
+    </div>
+</div>
+
+<script>
+    function hasUsernameError(v) {
+        return !v || v.trim().length < 3;
+    }
+    function hasEmailError(v) {
+        return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v || '');
+    }
+    function passwordStrength(v) {
+        if (!v) return 0;
+        let score = 0;
+        if (v.length >= 6) score++;
+        if (/\d/.test(v)) score++;
+        if (v.length >= 10 && /[A-Z]/.test(v)) score++;
+        return Math.min(score, 3);
+    }
+    function hasPasswordError(v) {
+        return passwordStrength(v) < 2;
+    }
+
+    function onChange() {
+        const u = document.getElementById('uName').value;
+        const e = document.getElementById('uEmail').value;
+        const p = document.getElementById('uPass').value;
+        const c = document.getElementById('uConfirm').value;
+
+        const uErr = hasUsernameError(u);
+        const eErr = hasEmailError(e);
+        const pErr = hasPasswordError(p);
+        const cErr = !c || c !== p;
+
+        document.getElementById('errUser').classList.toggle('visible', uErr);
+        document.getElementById('errEmail').classList.toggle('visible', eErr);
+        document.getElementById('errPass').classList.toggle('visible', pErr);
+        document.getElementById('errConfirm').classList.toggle('visible', cErr);
+
+        // strength label
+        const s = passwordStrength(p);
+        const sEl = document.getElementById('strength');
+        if (!p) {
+            sEl.textContent = '';
+            sEl.className = 'strength';
+        } else if (s === 1) {
+            sEl.textContent = 'חוזק: חלשה';
+            sEl.className = 'strength strength-1';
+        } else if (s === 2) {
+            sEl.textContent = 'חוזק: בינונית';
+            sEl.className = 'strength strength-2';
+        } else {
+            sEl.textContent = 'חוזק: חזקה';
+            sEl.className = 'strength strength-3';
+        }
+
+        const hasErrors = uErr || eErr || pErr || cErr;
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = hasErrors;
+
+        const status = document.getElementById('formStatus');
+        if (hasErrors) {
+            status.textContent = 'HasErrors = true → הכפתור כבוי';
+        } else {
+            status.textContent = 'HasErrors = false → RegisterCommand.CanExecute = true';
+        }
+    }
+
+    // Init
+    onChange();
+</script>
+<nav class="nav-bottom-bar" style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-top:1px solid #334155;padding:12px 20px;">
+<button id="navPrevBtn" onclick="navPrev()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">← שיעור קודם</button>
+<button id="navNextBtn" onclick="navNext()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:8px 16px;cursor:pointer;">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();</script>
+</body>
+</html>
+

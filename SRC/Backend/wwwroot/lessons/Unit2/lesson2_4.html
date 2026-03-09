@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 2.4 — Margin, Padding & Alignment: כלל ה-8</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/bridge.js"></script>
+    <style>
+        .pedagogy-card {
+            background: #0f2d1a;
+            border-right: 4px solid #10b981;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            color: #a7f3d0;
+        }
+        .why-card {
+            background: #1c1200;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px 20px 20px 50px;
+            position: relative;
+            margin: 20px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13.5px;
+            line-height: 1.7;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #2563eb; }
+        .tag { color: #569cd6; }
+        .attr { color: #9cdcfe; }
+        .val { color: #ce9178; }
+        .comment { color: #6a9955; }
+        code { background: #1e293b; color: #fbbf24; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #1e3a5f; color: #93c5fd; padding: 10px 14px; text-align: right; }
+        td { padding: 10px 14px; border-bottom: 1px solid #1e293b; vertical-align: top; }
+        tr:hover td { background: #1e293b; }
+        .task-box {
+            background: #0f172a;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .task-box h3 { color: #60a5fa; margin-top: 0; }
+        .task-box ol { color: #cbd5e1; padding-right: 20px; }
+        .task-box li { margin-bottom: 10px; }
+        .tip-box {
+            background: #0a1628;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .tip-box strong { color: #60a5fa; }
+        .rule-box {
+            background: #1c1200;
+            border: 2px solid #fbbf24;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+            text-align: center;
+        }
+        .rule-box .rule-num {
+            font-size: 48px;
+            font-weight: 900;
+            color: #fbbf24;
+            line-height: 1;
+        }
+        .rule-box .rule-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fbbf24;
+            margin: 8px 0;
+        }
+        .rule-box p { color: #cbd5e1; margin: 8px 0 0; }
+        .progress-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: background 0.2s;
+        }
+        .progress-btn:hover { background: #059669; }
+        .section-num {
+            background: #1d4ed8;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        /* הדמיית Margin vs Padding */
+        .demo-area {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .demo-outer {
+            border: 2px dashed #3b82f6;
+            border-radius: 4px;
+            position: relative;
+        }
+        .demo-outer::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -20px;
+            right: 0;
+            color: #3b82f6;
+            font-size: 11px;
+        }
+        .demo-inner {
+            background: #1d4ed8;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            text-align: center;
+            border-radius: 4px;
+        }
+        /* הדמיית Alignment */
+        .align-demo {
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .align-box {
+            background: #1d4ed8;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            position: absolute;
+        }
+        .unit-summary {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .unit-summary h2 { color: #fbbf24; border: none; margin-top: 0; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .summary-item {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #334155;
+        }
+        .summary-item .icon { font-size: 24px; }
+        .summary-item .label { color: #94a3b8; font-size: 12px; margin-top: 4px; }
+        .summary-item .done { color: #10b981; font-weight: bold; font-size: 13px; }
+    </style>
+<script src="/js/glossary-tooltip.js"></script>
+</head>
+<body>
+
+<h1>📐 שיעור 2.4 — Margin, Padding & Alignment: כלל ה-8</h1>
+
+<!-- הקשר ליחידה 2 -->
+<div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:16px 20px; margin:20px 0; color:#94a3b8; font-size:14px;">
+    <strong style="color:#60a5fa;">המשך יחידה 2:</strong> יש לך מבנה (Grid, DockPanel) ועיצוב (Styles). עכשיו נשלים עם <strong>מרווחים ויישור</strong> — הכללים שיהפכו את הממשק ממבולגן למקצועי.
+</div>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    להבין את ההבדל בין <code>Margin</code> ל-<code>Padding</code>, לשלוט ב-Alignment,
+    וללמוד את "כלל ה-8" — הכלל שהופך ממשק מבולגן למקצועי.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    רוב ה"חוסר מקצועיות" בממשקים נובע לא מצבעים גרועים, אלא ממרווחים אקראיים:
+    כפתור צמוד מדי לשדה, כותרת עם 7 פיקסלים מהשוליים, רכיב שלא מיושר.
+    כלל ה-8 פותר זאת בשניה.
+</div>
+
+<!-- כלל ה-8 -->
+<div class="rule-box">
+    <div class="rule-num">8</div>
+    <div class="rule-title">כלל ה-8 — הסוד לממשק מקצועי</div>
+    <p>
+        כל מרווח (<code>Margin</code>, <code>Padding</code>) חייב להיות <strong>כפולה של 8</strong>: 8, 16, 24, 32, 40, 48...<br>
+        לעולם לא 7, 11, 13, 17, 22. <strong>תמיד כפולה של 8.</strong>
+    </p>
+</div>
+
+<!-- Margin vs Padding -->
+<h2><span class="section-num">1</span> Margin לעומת Padding — מה ההבדל?</h2>
+
+<table>
+    <tr>
+        <th>מאפיין</th>
+        <th>מה הוא עושה</th>
+        <th>משל</th>
+    </tr>
+    <tr>
+        <td><code>Margin</code></td>
+        <td>מרחק <strong>מחוץ</strong> לרכיב — מרחיק אותו מהשכנים שלו</td>
+        <td>המרחק בין תמונות בגלריה</td>
+    </tr>
+    <tr>
+        <td><code>Padding</code></td>
+        <td>מרחק <strong>פנימי</strong> — רווח בין שפת הרכיב לתוכן שלו</td>
+        <td>הריפוד בתוך מעטפה</td>
+    </tr>
+</table>
+
+<!-- הדמיה ויזואלית -->
+<div class="demo-area">
+    <div>
+        <p style="color:#64748b; font-size:12px; text-align:center; margin-bottom:8px;">Margin="16" — רווח חיצוני</p>
+        <div style="background:#1e293b; padding:4px; border-radius:6px;">
+            <div style="margin:16px;">
+                <div style="background:#1d4ed8; color:white; padding:10px 20px; border-radius:4px; font-weight:bold; font-size:13px;">
+                    Button
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:6px; display:flex; gap:4px; justify-content:center; align-items:center;">
+            <div style="width:16px; height:3px; background:#fbbf24;"></div>
+            <span style="color:#fbbf24; font-size:11px;">16px Margin מכל צד</span>
+            <div style="width:16px; height:3px; background:#fbbf24;"></div>
+        </div>
+    </div>
+
+    <div>
+        <p style="color:#64748b; font-size:12px; text-align:center; margin-bottom:8px;">Padding="16,8" — ריפוד פנימי</p>
+        <div style="background:#1e293b; padding:4px; border-radius:6px;">
+            <div style="display:inline-block;">
+                <div style="background:#1d4ed8; color:white; padding:16px 24px; border-radius:4px; font-weight:bold; font-size:13px; position:relative;">
+                    Button
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:6px; display:flex; gap:4px; justify-content:center; align-items:center;">
+            <div style="width:16px; height:3px; background:#10b981;"></div>
+            <span style="color:#10b981; font-size:11px;">24px מימין/שמאל, 16px מעלה/מטה</span>
+            <div style="width:16px; height:3px; background:#10b981;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- פורמטים של Margin -->
+<h2><span class="section-num">2</span> פורמטים של Margin ו-Padding</h2>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-margin').innerText)">העתק</button>
+    <pre id="code-margin"><span class="comment">&lt;!-- ① ערך אחד — אותו רווח מכל 4 הצדדים --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Margin</span>=<span class="val">"16"</span><span class="tag">/&gt;</span>            <span class="comment">&lt;!-- Top=16 Right=16 Bottom=16 Left=16 --&gt;</span>
+
+<span class="comment">&lt;!-- ② שני ערכים — Left/Right, Top/Bottom --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Padding</span>=<span class="val">"24,8"</span><span class="tag">/&gt;</span>         <span class="comment">&lt;!-- Left=24 Right=24 Top=8 Bottom=8 --&gt;</span>
+
+<span class="comment">&lt;!-- ③ ארבעה ערכים — Left, Top, Right, Bottom --&gt;</span>
+<span class="tag">&lt;TextBox</span> <span class="attr">Margin</span>=<span class="val">"0,0,0,16"</span><span class="tag">/&gt;</span>   <span class="comment">&lt;!-- רווח תחתון בלבד, שאר 0 --&gt;</span>
+
+<span class="comment">&lt;!-- דוגמאות עם כלל ה-8 --&gt;</span>
+<span class="tag">&lt;StackPanel</span> <span class="attr">Margin</span>=<span class="val">"24"</span><span class="tag">&gt;</span>           <span class="comment">&lt;!-- ✅ 24 = 8×3 --&gt;</span>
+    <span class="tag">&lt;TextBlock</span> <span class="attr">Margin</span>=<span class="val">"0,0,0,8"</span><span class="tag">/&gt;</span>  <span class="comment">&lt;!-- ✅ 8 = 8×1 --&gt;</span>
+    <span class="tag">&lt;TextBox</span>   <span class="attr">Padding</span>=<span class="val">"10,8"</span><span class="tag">/&gt;</span>    <span class="comment">&lt;!-- ✅ 8 = 8×1 (10 מקובל לשדות) --&gt;</span>
+    <span class="tag">&lt;Button</span>    <span class="attr">Margin</span>=<span class="val">"0,16,0,0"</span><span class="tag">/&gt;</span><span class="comment">&lt;!-- ✅ 16 = 8×2 --&gt;</span>
+<span class="tag">&lt;/StackPanel&gt;</span></pre>
+</div>
+
+<!-- Alignment -->
+<h2><span class="section-num">3</span> Alignment — יישור רכיבים</h2>
+
+<table>
+    <tr>
+        <th>מאפיין</th>
+        <th>ערכים</th>
+        <th>שימוש נפוץ</th>
+    </tr>
+    <tr>
+        <td><code>HorizontalAlignment</code></td>
+        <td><code>Left</code>, <code>Center</code>, <code>Right</code>, <code>Stretch</code></td>
+        <td>כפתור מיושר לימין, כותרת במרכז</td>
+    </tr>
+    <tr>
+        <td><code>VerticalAlignment</code></td>
+        <td><code>Top</code>, <code>Center</code>, <code>Bottom</code>, <code>Stretch</code></td>
+        <td>טקסט ממורכז אנכית ב-Border</td>
+    </tr>
+    <tr>
+        <td><code>TextAlignment</code></td>
+        <td><code>Right</code>, <code>Center</code>, <code>Left</code></td>
+        <td>יישור טקסט בתוך TextBlock</td>
+    </tr>
+</table>
+
+<!-- הדמיה Alignment -->
+<p style="color:#94a3b8; font-size:14px;">הדמיה — HorizontalAlignment בפעולה:</p>
+<div class="align-demo">
+    <div class="align-box" style="right: 16px;">Right ←</div>
+    <div class="align-box" style="left: 50%; transform: translateX(-50%);">Center</div>
+    <div class="align-box" style="left: 16px;">→ Left</div>
+</div>
+
+<!-- שגיאות נפוצות -->
+<h2><span class="section-num">4</span> 3 הטעויות הנפוצות ביותר</h2>
+
+<table>
+    <tr>
+        <th>❌ טעות</th>
+        <th>✅ התיקון</th>
+    </tr>
+    <tr>
+        <td><code>Margin="13,7,0,0"</code> — מספרים אקראיים</td>
+        <td><code>Margin="16,8,0,0"</code> — כפולות של 8</td>
+    </tr>
+    <tr>
+        <td>Padding על Border, Margin על TextBlock — לא עקבי</td>
+        <td>Padding על הקונטיינר, Margin בין רכיבים</td>
+    </tr>
+    <tr>
+        <td><code>HorizontalAlignment="Stretch"</code> על Button בתוך StackPanel — כפתור ממלא רוחב מלא</td>
+        <td>הוסף <code>HorizontalAlignment="Left"</code> או עטוף ב-<code>DockPanel</code></td>
+    </tr>
+</table>
+
+<!-- קוד מהדמו -->
+<h2><span class="section-num">5</span> מה שנמצא בפרויקט Demo שלנו</h2>
+<p>כך נראים הערכים ב-<code>RegisterView.xaml</code> לפי כלל ה-8:</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyToClipboard(this, document.getElementById('code-demo').innerText)">העתק</button>
+    <pre id="code-demo"><span class="comment">&lt;!-- RegisterView.xaml -- Layout מקצועי עם כלל ה-8 --&gt;</span>
+<span class="tag">&lt;Border</span> <span class="attr">CornerRadius</span>=<span class="val">"12"</span>
+        <span class="attr">Padding</span>=<span class="val">"40"</span>           <span class="comment">&lt;!-- ✅ 40 = 8×5 --&gt;</span>
+        <span class="attr">Width</span>=<span class="val">"420"</span>
+        <span class="attr">VerticalAlignment</span>=<span class="val">"Center"</span>
+        <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;StackPanel&gt;</span>
+
+        <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"שם משתמש"</span>
+                   <span class="attr">Margin</span>=<span class="val">"0,0,0,4"</span><span class="tag">/&gt;</span>    <span class="comment">&lt;!-- ✅ 4 = 8/2 (חריג מקובל לתוויות) --&gt;</span>
+        <span class="tag">&lt;TextBox</span>  <span class="attr">Padding</span>=<span class="val">"10,8"</span>
+                  <span class="attr">Margin</span>=<span class="val">"0,0,0,16"</span><span class="tag">/&gt;</span>   <span class="comment">&lt;!-- ✅ 16 = 8×2 --&gt;</span>
+
+        <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"סיסמה"</span>
+                   <span class="attr">Margin</span>=<span class="val">"0,0,0,4"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;PasswordBox</span> <span class="attr">Padding</span>=<span class="val">"10,8"</span>
+                     <span class="attr">Margin</span>=<span class="val">"0,0,0,24"</span><span class="tag">/&gt;</span>  <span class="comment">&lt;!-- ✅ 24 = 8×3 — יותר רווח לפני הכפתור --&gt;</span>
+
+        <span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"הרשמה"</span>
+                <span class="attr">Padding</span>=<span class="val">"0,13"</span>          <span class="comment">&lt;!-- ✅ 13 = חריג מקובל לגובה כפתורים ראשיים --&gt;</span>
+                <span class="attr">HorizontalAlignment</span>=<span class="val">"Stretch"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/StackPanel&gt;</span>
+<span class="tag">&lt;/Border&gt;</span></pre>
+</div>
+
+<div class="tip-box">
+    <strong>💡 טיפ — Visual Studio Live Preview:</strong><br>
+    ב-VS 2022, פתח את <strong>Live Visual Tree</strong> (Debug → Windows → Live Visual Tree)
+    בזמן ריצה. לחץ על כל רכיב ותראה את ה-Margin/Padding שלו בפועל.
+    זה הכלי הכי שימושי לדיבוג Layout.
+</div>
+
+<!-- מיני-סימולטור Margin/Padding -->
+<h2>🎮 נסה בעצמך — שנה Margin ו-Padding</h2>
+<p>הזז את הסליידרים וראה בזמן אמת איך Margin ו-Padding משפיעים על הרכיב:</p>
+
+<div style="background:#0a1628; border:1px solid #334155; border-radius:12px; padding:16px; margin:20px 0;">
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:180px;">
+            <label style="font-size:12px;color:#94a3b8;">Margin (רווח חיצוני): <span id="marginVal" style="color:#fbbf24;">16</span>px</label>
+            <input type="range" id="marginSlider" min="0" max="40" step="8" value="16" oninput="updateBoxSim()" style="width:100%;cursor:pointer;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px; min-width:180px;">
+            <label style="font-size:12px;color:#94a3b8;">Padding (ריפוד פנימי): <span id="paddingVal" style="color:#fbbf24;">8</span>px</label>
+            <input type="range" id="paddingSlider" min="0" max="32" step="4" value="8" oninput="updateBoxSim()" style="width:100%;cursor:pointer;">
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+            <label style="font-size:12px;color:#94a3b8;">כלל 8:</label>
+            <select id="rule8" onchange="applyRule8()" style="background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:4px 8px;font-size:12px;">
+                <option value="">בחר ערך...</option>
+                <option value="0">0</option>
+                <option value="8">8</option>
+                <option value="16">16</option>
+                <option value="24">24</option>
+                <option value="32">32</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Box Model Visual -->
+    <div style="display:flex; justify-content:center; align-items:center; min-height:200px; background:#020817; border-radius:8px; padding:20px;">
+        <div id="outerBox" style="background:#334155; display:inline-flex; align-items:center; justify-content:center; transition:all 0.2s;">
+            <div id="innerBox" style="background:#1d4ed8; color:white; font-weight:bold; font-size:14px; border-radius:4px; transition:all 0.2s; white-space:nowrap;">
+                כפתור / TextBox
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; font-size:12px;">
+        <span><span style="display:inline-block;width:12px;height:12px;background:#334155;border-radius:2px;margin-left:4px;"></span>Margin (אפור)</span>
+        <span><span style="display:inline-block;width:12px;height:12px;background:#1d4ed8;border-radius:2px;margin-left:4px;"></span>Padding + תוכן (כחול)</span>
+    </div>
+
+    <div id="simXaml" style="margin-top:10px; background:#020817; border:1px solid #1e3a5f; border-radius:6px; padding:10px 14px; font-family:Consolas,monospace; font-size:12px; color:#10b981;"></div>
+</div>
+
+<!-- משימה -->
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>פתח <code>LoginView.xaml</code> בפרויקט שלך ובדוק שכל <code>Margin</code> ו-<code>Padding</code> הם כפולות של 8.</li>
+        <li>ודא שהטופס מיושר למרכז — <code>VerticalAlignment="Center"</code> ו-<code>HorizontalAlignment="Center"</code>.</li>
+        <li>ודא שכל תווית (<code>TextBlock</code>) מעל שדה מרווחת ב-<code>Margin="0,0,0,4"</code>.</li>
+        <li>ודא שכל שדה (<code>TextBox</code>, <code>PasswordBox</code>) מרווח ב-<code>Margin="0,0,0,16"</code> ממה שאחריו.</li>
+        <li><strong>בונוס:</strong> פתח את Live Visual Tree בזמן ריצה ובדוק שהמרווחים נראים נכון.</li>
+    </ol>
+</div>
+
+<!-- סיכום Unit 2 -->
+<div class="unit-summary">
+    <h2>🏆 סיכום Unit 2 — Layout & Design</h2>
+    <p style="color:#94a3b8;">את כל הנושאים האלה למדת ביחידה זו:</p>
+    <div class="summary-grid">
+        <div class="summary-item">
+            <div class="icon">📦</div>
+            <div class="done">✅ Grid</div>
+            <div class="label">שיעור 2.1 — שורות ועמודות</div>
+        </div>
+        <div class="summary-item">
+            <div class="icon">🏗️</div>
+            <div class="done">✅ DockPanel</div>
+            <div class="label">שיעור 2.2 — שלד האפליקציה</div>
+        </div>
+        <div class="summary-item">
+            <div class="icon">🎨</div>
+            <div class="done">✅ Styles</div>
+            <div class="label">שיעור 2.3 — ResourceDictionary</div>
+        </div>
+        <div class="summary-item">
+            <div class="icon">📐</div>
+            <div class="done">✅ Margin/Padding</div>
+            <div class="label">שיעור 2.4 — כלל ה-8</div>
+        </div>
+    </div>
+    <p style="margin-top: 20px; color:#94a3b8;">
+        <strong style="color:#fbbf24;">היחידה הבאה: Data Binding</strong> — איך לחבר את ה-UI לנתונים ב-ViewModel
+    </p>
+</div>
+
+<!-- קישורים -->
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/alignment-margin-padding-overview" target="_blank" style="color:#60a5fa;">Alignment, Margin, and Padding Overview</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/layout" target="_blank" style="color:#60a5fa;">Layout System in WPF</a></li>
+    <li><a href="https://8thlight.com/insights/the-8-point-grid" target="_blank" style="color:#60a5fa;">The 8-Point Grid System — מדריך עיצובי</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    function updateBoxSim() {
+        const margin = parseInt(document.getElementById('marginSlider').value);
+        const padding = parseInt(document.getElementById('paddingSlider').value);
+
+        document.getElementById('marginVal').textContent = margin;
+        document.getElementById('paddingVal').textContent = padding;
+
+        const outer = document.getElementById('outerBox');
+        const inner = document.getElementById('innerBox');
+
+        outer.style.padding = margin + 'px';
+        inner.style.padding = padding + 'px ' + (padding * 2) + 'px';
+
+        // Highlight rule of 8
+        const isMultiple = (n) => n % 8 === 0;
+        document.getElementById('marginVal').style.color = isMultiple(margin) ? '#10b981' : '#ef4444';
+        document.getElementById('paddingVal').style.color = isMultiple(padding) ? '#10b981' : '#fbbf24';
+
+        document.getElementById('simXaml').textContent =
+            `<TextBox Margin="${margin}" Padding="${padding*2},${padding}"/>\n` +
+            `<!-- XAML: Margin="${margin}" = ${margin}px מכל הכיוונים -->\n` +
+            `<!-- Padding="${padding*2},${padding}" = ${padding*2}px אופקי, ${padding}px אנכי -->`;
+    }
+
+    function applyRule8() {
+        const val = document.getElementById('rule8').value;
+        if (!val) return;
+        document.getElementById('marginSlider').value = Math.min(val, 40);
+        document.getElementById('paddingSlider').value = Math.min(val, 32);
+        updateBoxSim();
+    }
+
+    function copyToClipboard(btn, text) {
+        navigator.clipboard.writeText(text);
+        btn.textContent = '✅ הועתק!';
+        setTimeout(() => btn.textContent = 'העתק', 1500);
+    }
+
+    function completeLesson() {
+        if (window.chrome && window.chrome.webview) {
+            window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit2_lesson4' }));
+        } else {
+            window.location.href = '/lessons/Unit2/lesson2_5.html';
+        }
+    }
+
+    updateBoxSim();
+</script>
+
+</body>
+</html>

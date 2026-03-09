@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 3.4 — פונטים + אייקונים</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px 20px 20px 50px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;font-family:'Consolas',monospace;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .task-box h3{color:#60a5fa;margin-top:0;} .task-box ol{color:#cbd5e1;padding-right:20px;}
+        .tip-box{background:#1c1200;border:1px solid #fbbf24;border-radius:10px;padding:16px 20px;margin:20px 0;}
+        .tip-box strong{color:#fbbf24;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;}
+        .section-num{background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;}
+        .sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:20px 0;}
+        .sim-box h4{color:#60a5fa;margin:0 0 12px;}
+    </style>
+</head>
+<body>
+<h1>🔤 שיעור 3.4 — פונטים + אייקונים</h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד להוסיף פונטים מותאמים (למשל Segoe UI, Heebo) ואייקונים — emoji, Segoe MDL2, או FontAwesome.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    פונט עברי מקצועי משפר קריאות. אייקונים מקצועיים (🏠 → 🏠 חכם) משפרים את המראה.
+    WPF תומך ב-Font embedding ובשימוש ב-Segoe MDL2 Assets שמותקן על Windows.
+</div>
+
+<h2><span class="section-num">1</span> פונטים ב-WPF</h2>
+<p><strong>ברירת מחדל:</strong> Segoe UI (Windows 10+). עברית מוצגת טוב.</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">&lt;!-- פונט גלובלי לכל החלון --&gt;</span>
+<span class="tag">&lt;Window</span> <span class="attr">FontFamily</span>=<span class="val">"Segoe UI"</span> <span class="attr">FontSize</span>=<span class="val">"14"</span><span class="tag">&gt;</span>
+
+<span class="comment">&lt;!-- פונט ספציפי --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">FontFamily</span>=<span class="val">"Heebo"</span>
+           <span class="attr">FontSize</span>=<span class="val">"20"</span>
+           <span class="attr">FontWeight</span>=<span class="val">"Bold"</span>
+           <span class="attr">Text</span>=<span class="val">"כותרת בעברית"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- Resource — שימוש חוזר --&gt;</span>
+<span class="tag">&lt;FontFamily</span> <span class="attr">x:Key</span>=<span class="val">"HeadingFont"</span><span class="tag">&gt;</span>Segoe UI Light<span class="tag">&lt;/FontFamily&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">FontFamily</span>=<span class="val">"{StaticResource HeadingFont}"</span>
+           <span class="attr">FontSize</span>=<span class="val">"24"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h2><span class="section-num">2</span> אייקונים</h2>
+<table style="width:100%;border-collapse:collapse;margin:20px 0;">
+    <tr><th style="background:#1e3a5f;color:#93c5fd;padding:10px;">אפשרות</th><th style="background:#1e3a5f;color:#93c5fd;">שימוש</th></tr>
+    <tr><td style="padding:10px;border-bottom:1px solid #1e293b;">Emoji</td><td><code>Content="🏠"</code> / <code>Content="שמור"</code> — פשוט, חינם</td></tr>
+    <tr><td style="padding:10px;border-bottom:1px solid #1e293b;">Segoe MDL2</td><td>אייקונים Windows — <code>FontFamily="Segoe MDL2 Assets"</code></td></tr>
+    <tr><td style="padding:10px;border-bottom:1px solid #1e293b;">FontAwesome</td><td>הורדת .ttf + Font embedding בפרויקט</td></tr>
+</table>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="comment">&lt;!-- Emoji — הכי פשוט --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"🏠 בית"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"💾 שמור"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- Segoe MDL2 Assets — אייקונים Windows --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">FontFamily</span>=<span class="val">"Segoe MDL2 Assets"</span>
+           <span class="attr">Text</span>=<span class="val">"&#xE10F;"</span>
+           <span class="attr">FontSize</span>=<span class="val">"20"</span>
+           <span class="attr">Foreground</span>=<span class="val">"{DynamicResource TextPrimary}"</span><span class="tag">/&gt;</span>
+<span class="comment">&lt;!-- E10F = Home icon --&gt;</span></pre>
+</div>
+
+<div class="sim-box">
+    <h4>🎮 דוגמאות אייקונים</h4>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <div style="background:#1e293b;padding:12px 20px;border-radius:8px;font-size:16px;">🏠 בית</div>
+        <div style="background:#1e293b;padding:12px 20px;border-radius:8px;font-size:16px;">💾 שמור</div>
+        <div style="background:#1e293b;padding:12px 20px;border-radius:8px;font-size:16px;">🗑️ מחק</div>
+        <div style="background:#1e293b;padding:12px 20px;border-radius:8px;font-size:16px;">✅ אישור</div>
+        <div style="background:#1e293b;padding:12px 20px;border-radius:8px;font-size:16px;">◀ ▶</div>
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin:12px 0 0;">כל אלה מוגדרים ב-Content או Text פשוט — אין צורך בחבילות חיצוניות.</p>
+</div>
+
+<div class="tip-box">
+    <strong>💡 Segoe MDL2:</strong><br>
+    קודי האייקונים נמצאים ב-<a href="https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-ui-symbol-font" target="_blank" style="color:#60a5fa;">Microsoft Docs</a>.
+    לדוגמה: Home=0xE10F, Save=0xE74E, Delete=0xE74D. כתוב ב-XAML: <code>Text="&#xE74E;"</code>.
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>הוסף כפתור "🏠 בית" ב-Header של MainWindow.</li>
+        <li>ודא שכל הכפתורים בפרויקט משתמשים ב-emoji או אייקון מתאים.</li>
+        <li>אם תרצה פונט עברי אחר — הורד Heebo מ-Google Fonts והוסף כ-Asset.</li>
+    </ol>
+</div>
+
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/pack-uris-in-wpf" target="_blank" style="color:#60a5fa;">Pack URIs in WPF</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-ui-symbol-font" target="_blank" style="color:#60a5fa;">Segoe MDL2 Assets</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    function copyCode(id){ navigator.clipboard.writeText(document.getElementById(id).innerText); event.target.textContent='✅ הועתק!'; setTimeout(()=>event.target.textContent='העתק',1500); }
+    function completeLesson(){
+        if (window.chrome?.webview) window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit3_lesson4' }));
+        else window.location.href = '/lessons/Unit4/lesson4_1.html';
+    }
+</script>
+</body>
+</html>

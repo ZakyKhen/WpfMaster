@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 3.2 — Styles גלובליים + ControlTemplate</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px 20px 20px 50px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .copy-btn:hover{background:#2563eb;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;} .kw{color:#c586c0;} .type{color:#4ec9b0;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;font-family:'Consolas',monospace;}
+        table{width:100%;border-collapse:collapse;margin:20px 0;}
+        th{background:#1e3a5f;color:#93c5fd;padding:10px 14px;text-align:right;}
+        td{padding:10px 14px;border-bottom:1px solid #1e293b;vertical-align:top;}
+        tr:hover td{background:#1e293b;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .task-box h3{color:#60a5fa;margin-top:0;}
+        .tip-box{background:#1c1200;border:1px solid #fbbf24;border-radius:10px;padding:16px 20px;margin:20px 0;}
+        .tip-box strong{color:#fbbf24;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;transition:background 0.2s;}
+        .progress-btn:hover{background:#059669;}
+        .section-num{background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;}
+        .sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:20px 0;}
+        .sim-box h4{color:#60a5fa;margin:0 0 12px;font-size:14px;}
+        .sim-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center;}
+        .sim-controls select{background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;}
+        .sim-xaml{margin-top:10px;background:#020817;border:1px solid #1e3a5f;border-radius:6px;padding:10px 14px;font-family:Consolas,monospace;font-size:12px;color:#10b981;white-space:pre;overflow-x:auto;}
+    </style>
+</head>
+<body>
+<h1>🖌️ שיעור 3.2 — Styles גלובליים + <term>ControlTemplate</term></h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    ללמוד ליצור <code>Style</code> גלובלי ב-<code>AppStyles.xaml</code> שחל על כל הרכיבים,
+    ולהבין איך <term>ControlTemplate</term> מאפשר לשנות לחלוטין את מראה כל רכיב — כולל עיגול פינות.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    WPF לא תומך ב-<code>CornerRadius</code> ישירות על <code>Button</code>.
+    הדרך היחידה לקבל כפתורים מעוגלים — <code>ControlTemplate</code> עם <code>Border</code> בתוכו.
+    זו גם הדרך שהאפליקציה הדמו בנויה.
+</div>
+
+<h2><span class="section-num">1</span> Style גלובלי ללא Key</h2>
+<p>כשמגדירים <code>Style</code> ללא <code>x:Key</code> — הוא חל על <strong>כל</strong> הרכיבים מאותו סוג:</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">&lt;!-- AppStyles.xaml --&gt;</span>
+
+<span class="comment">&lt;!-- חל על כל TextBox ללא יוצא מן הכלל --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">TargetType</span>=<span class="val">"TextBox"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span>   <span class="attr">Value</span>=<span class="val">"{DynamicResource InputBackground}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Foreground"</span>   <span class="attr">Value</span>=<span class="val">"{DynamicResource TextPrimary}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"BorderBrush"</span>  <span class="attr">Value</span>=<span class="val">"{DynamicResource BorderBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Padding"</span>      <span class="attr">Value</span>=<span class="val">"10,8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"FontSize"</span>     <span class="attr">Value</span>=<span class="val">"14"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Style&gt;</span>
+
+<span class="comment">&lt;!-- Style עם Key — חל רק כשמפורש --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryButton"</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{StaticResource AccentBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Foreground"</span> <span class="attr">Value</span>=<span class="val">"White"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Padding"</span>    <span class="attr">Value</span>=<span class="val">"16,10"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Style&gt;</span>
+
+<span class="comment">&lt;!-- שימוש: --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Style</span>=<span class="val">"{StaticResource PrimaryButton}"</span> <span class="attr">Content</span>=<span class="val">"שמור"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<h2><span class="section-num">2</span> ControlTemplate — כפתורים מעוגלים</h2>
+<p>
+    <code>Button</code> ב-WPF אינו תומך ב-<code>CornerRadius</code> ישירות.
+    הפתרון: <term>ControlTemplate</term> שבו מגדירים <code>Border</code> עם <code>CornerRadius</code>.
+</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryButton"</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span>       <span class="attr">Value</span>=<span class="val">"{StaticResource AccentBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Foreground"</span>       <span class="attr">Value</span>=<span class="val">"White"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Padding"</span>          <span class="attr">Value</span>=<span class="val">"16,10"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Cursor"</span>           <span class="attr">Value</span>=<span class="val">"Hand"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"BorderThickness"</span>  <span class="attr">Value</span>=<span class="val">"0"</span><span class="tag">/&gt;</span>
+
+    <span class="comment">&lt;!-- ControlTemplate מגדיר את המבנה הפיזי של הכפתור --&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Template"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Setter.Value&gt;</span>
+            <span class="tag">&lt;ControlTemplate</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+                <span class="tag">&lt;Border</span> <span class="attr">x:Name</span>=<span class="val">"Bd"</span>
+                        <span class="attr">Background</span>=<span class="val">"{TemplateBinding Background}"</span>
+                        <span class="attr">Padding</span>=<span class="val">"{TemplateBinding Padding}"</span>
+                        <span class="attr">CornerRadius</span>=<span class="val">"8"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;ContentPresenter</span>
+                        <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span>
+                        <span class="attr">VerticalAlignment</span>=<span class="val">"Center"</span><span class="tag">/&gt;</span>
+                <span class="tag">&lt;/Border&gt;</span>
+                <span class="comment">&lt;!-- Trigger: כהה בהover --&gt;</span>
+                <span class="tag">&lt;ControlTemplate.Triggers&gt;</span>
+                    <span class="tag">&lt;Trigger</span> <span class="attr">Property</span>=<span class="val">"IsMouseOver"</span> <span class="attr">Value</span>=<span class="val">"True"</span><span class="tag">&gt;</span>
+                        <span class="tag">&lt;Setter</span> <span class="attr">TargetName</span>=<span class="val">"Bd"</span>
+                                <span class="attr">Property</span>=<span class="val">"Opacity"</span> <span class="attr">Value</span>=<span class="val">"0.85"</span><span class="tag">/&gt;</span>
+                    <span class="tag">&lt;/Trigger&gt;</span>
+                    <span class="tag">&lt;Trigger</span> <span class="attr">Property</span>=<span class="val">"IsEnabled"</span> <span class="attr">Value</span>=<span class="val">"False"</span><span class="tag">&gt;</span>
+                        <span class="tag">&lt;Setter</span> <span class="attr">TargetName</span>=<span class="val">"Bd"</span>
+                                <span class="attr">Property</span>=<span class="val">"Opacity"</span> <span class="attr">Value</span>=<span class="val">"0.4"</span><span class="tag">/&gt;</span>
+                    <span class="tag">&lt;/Trigger&gt;</span>
+                <span class="tag">&lt;/ControlTemplate.Triggers&gt;</span>
+            <span class="tag">&lt;/ControlTemplate&gt;</span>
+        <span class="tag">&lt;/Setter.Value&gt;</span>
+    <span class="tag">&lt;/Setter&gt;</span>
+<span class="tag">&lt;/Style&gt;</span></pre>
+</div>
+
+<!-- סימולטור ControlTemplate -->
+<div class="sim-box">
+    <h4>🎮 ControlTemplate Builder</h4>
+    <div class="sim-controls">
+        <label style="font-size:12px;color:#94a3b8;">CornerRadius:</label>
+        <select id="ct_radius" onchange="updateCT()">
+            <option value="0">0 (ריבועי)</option>
+            <option value="4">4</option>
+            <option value="8" selected>8 (רגיל)</option>
+            <option value="20">20 (pill)</option>
+        </select>
+        <label style="font-size:12px;color:#94a3b8;">Hover:</label>
+        <select id="ct_hover" onchange="updateCT()">
+            <option value="opacity">Opacity 0.85</option>
+            <option value="darken">Darken</option>
+            <option value="scale">Scale 1.02</option>
+        </select>
+        <label style="font-size:12px;color:#94a3b8;">צבע:</label>
+        <select id="ct_color" onchange="updateCT()">
+            <option value="#1d4ed8">כחול</option>
+            <option value="#059669">ירוק</option>
+            <option value="#dc2626">אדום</option>
+            <option value="#7c3aed">סגול</option>
+        </select>
+    </div>
+    <div style="background:#020817;border-radius:8px;padding:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+        <button id="ct_btn1" onmouseover="ctHover(this,true)" onmouseout="ctHover(this,false)" style="border:none;color:white;font-weight:bold;cursor:pointer;transition:all 0.2s;">כפתור ראשי</button>
+        <button id="ct_btn2" onmouseover="ctHover(this,true)" onmouseout="ctHover(this,false)" style="border:none;color:white;font-weight:bold;cursor:pointer;transition:all 0.2s;opacity:0.4;" disabled>מושבת (IsEnabled=False)</button>
+    </div>
+    <div class="sim-xaml" id="ct_xaml"></div>
+</div>
+
+<h2><span class="section-num">3</span> BasedOn — ירושת Style</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code3')">העתק</button>
+    <pre id="code3"><span class="comment">&lt;!-- PrimaryButton הוא הבסיס --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryButton"</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="comment">&lt;!-- ... --&gt;</span>
+<span class="tag">&lt;/Style&gt;</span>
+
+<span class="comment">&lt;!-- DangerButton יורש הכל + מחליף צבע בלבד --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"DangerButton"</span>
+       <span class="attr">BasedOn</span>=<span class="val">"{StaticResource PrimaryButton}"</span>
+       <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{StaticResource ErrorBrush}"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Style&gt;</span>
+
+<span class="comment">&lt;!-- SuccessButton — ירוק --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"SuccessButton"</span>
+       <span class="attr">BasedOn</span>=<span class="val">"{StaticResource PrimaryButton}"</span>
+       <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{StaticResource SuccessBrush}"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Style&gt;</span></pre>
+</div>
+
+<div class="tip-box">
+    <strong>💡 TemplateBinding:</strong><br>
+    בתוך <code>ControlTemplate</code>, השתמש ב-<code>{TemplateBinding Property}</code> כדי לחבר לתכונות של הרכיב המוגדר.
+    <code>TemplateBinding Background</code> = "קח את Background שהוגדר על הכפתור".
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>פתח <code>AppStyles.xaml</code> בפרויקט שלך.</li>
+        <li>ודא שקיים <code>PrimaryButton</code> עם <code>ControlTemplate</code> ו-<code>CornerRadius</code>.</li>
+        <li>צור <code>DangerButton</code> שיורש מ-<code>PrimaryButton</code> ומחליף רק את הצבע.</li>
+        <li>השתמש ב-<code>DangerButton</code> על כפתור מחיקה בפרויקט.</li>
+    </ol>
+</div>
+
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/styles-templates-overview" target="_blank" style="color:#60a5fa;">Styles and Templates Overview</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/controls/control-styles-and-templates" target="_blank" style="color:#60a5fa;">Control Styles and Templates</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    let ctCurrentColor = '#1d4ed8';
+    let ctCurrentRadius = '8';
+    let ctHoverEffect = 'opacity';
+
+    function updateCT() {
+        ctCurrentColor = document.getElementById('ct_color').value;
+        ctCurrentRadius = document.getElementById('ct_radius').value;
+        ctHoverEffect = document.getElementById('ct_hover').value;
+        const btn1 = document.getElementById('ct_btn1');
+        const btn2 = document.getElementById('ct_btn2');
+        [btn1, btn2].forEach(b => {
+            b.style.background = ctCurrentColor;
+            b.style.borderRadius = ctCurrentRadius + 'px';
+            b.style.padding = '10px 24px';
+            b.style.fontSize = '14px';
+        });
+        document.getElementById('ct_xaml').textContent =
+`<Style x:Key="PrimaryButton" TargetType="Button">
+    <Setter Property="Background" Value="${ctCurrentColor}"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="${ctCurrentRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>`;
+    }
+
+    function ctHover(btn, isHover) {
+        if (btn.disabled) return;
+        if (ctHoverEffect === 'opacity') {
+            btn.style.opacity = isHover ? '0.85' : '1';
+        } else if (ctHoverEffect === 'darken') {
+            btn.style.filter = isHover ? 'brightness(0.8)' : 'brightness(1)';
+        } else {
+            btn.style.transform = isHover ? 'scale(1.03)' : 'scale(1)';
+        }
+    }
+
+    function copyCode(id) {
+        navigator.clipboard.writeText(document.getElementById(id).innerText);
+        event.target.textContent = '✅ הועתק!';
+        setTimeout(() => event.target.textContent = 'העתק', 1500);
+    }
+    function completeLesson() {
+        if (window.chrome?.webview) window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit3_lesson2' }));
+        else window.location.href = '/lessons/Unit3/lesson3_3.html';
+    }
+    updateCT();
+</script>
+</body>
+</html>

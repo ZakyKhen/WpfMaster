@@ -1,0 +1,20 @@
+<UserControl x:Class="WpfMaster.Demo.Views.AdminSimulatorsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource AppBackground}">
+    <StackPanel Margin="0">
+        <TextBlock Text="🎮 סימולטורים" Foreground="{DynamicResource PrimaryText}"
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,16"/>
+        <TextBlock Text="רשימת סימולטורים אינטראקטיביים בלומדה"
+                   Foreground="{DynamicResource SecondaryText}" FontSize="13" Margin="0,0,0,16"/>
+        <DataGrid ItemsSource="{Binding Simulators}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  HeadersVisibility="Column" CanUserResizeRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="שם" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="נתיב" Binding="{Binding Path}" Width="*"/>
+                <DataGridTextColumn Header="יחידה" Binding="{Binding Unit}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</UserControl>

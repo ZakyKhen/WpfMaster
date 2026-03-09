@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>דוגמאות קוד — WPF Masterclass</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a1a;
+    background: #ffffff;
+    margin: 40px;
+    direction: rtl;
+  }
+  h1 { font-size: 26px; color: #0984E3; border-bottom: 3px solid #0984E3; padding-bottom: 8px; }
+  h2 { font-size: 20px; color: #2D3436; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 32px; }
+  h3 { font-size: 16px; color: #2D3436; margin-top: 24px; }
+
+  /* ===== CODE BLOCK WRAPPER ===== */
+  .code-wrap {
+    margin: 16px 0 24px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #444;
+    direction: ltr;
+  }
+
+  /* כותרת הבלוק */
+  .code-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #313244;
+    padding: 6px 14px;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    font-size: 11px;
+    direction: ltr;
+  }
+  .code-header .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-red   { background: #F38BA8; }
+  .dot-yel   { background: #F9E2AF; }
+  .dot-grn   { background: #A6E3A1; }
+  .code-header .lang-label {
+    color: #CDD6F4;
+    margin-right: auto; /* ב-ltr זה דוחף שמאלה */
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+
+  /* גוף הקוד */
+  pre.code-body {
+    background: #1E1E2E;
+    margin: 0;
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    direction: ltr;
+    text-align: left;
+    border-left: 3px solid #89B4FA;
+  }
+
+  /* ===== SYNTAX COLORS ===== */
+  .kw   { color: #CBA6F7; }          /* מילות מפתח: public, class, void, if... */
+  .kw2  { color: #89DCEB; }          /* מילות מפתח שניוניות: new, using, var, ref */
+  .type { color: #89B4FA; }          /* סוגים: string, bool, int, List, Action */
+  .cls  { color: #89B4FA; }          /* שמות מחלקות */
+  .mth  { color: #89B4FA; }          /* שמות מתודות */
+  .str  { color: #A6E3A1; }          /* מחרוזות */
+  .num  { color: #FAB387; }          /* מספרים */
+  .cmt  { color: #6C7086; font-style: italic; } /* comments */
+  .attr { color: #89B4FA; }          /* XML attributes */
+  .tag  { color: #F38BA8; }          /* XML tags */
+  .val  { color: #A6E3A1; }          /* XML attribute values */
+  .bind { color: #FAB387; }          /* Binding expressions */
+  .sql-kw { color: #CBA6F7; }        /* SQL keywords */
+  .sql-type { color: #89DCEB; }      /* SQL types */
+  .sql-str { color: #A6E3A1; }       /* SQL strings */
+  .plain { color: #CDD6F4; }         /* טקסט רגיל */
+
+  /* טקסט רגיל בתוך pre */
+  pre.code-body, pre.code-body .plain { color: #CDD6F4; }
+
+  /* separator */
+  hr { border: none; border-top: 2px solid #eee; margin: 32px 0; }
+
+  /* note box */
+  .note {
+    background: #EBF5FB;
+    border-right: 4px solid #0984E3;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .warn {
+    background: #FEF9E7;
+    border-right: 4px solid #FDCB6E;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h1>💻 דוגמאות קוד — WPF Masterclass</h1>
+<p>מסמך זה מכיל את כל דוגמאות הקוד מהמדריך, עם syntax highlighting ברור לקריאה מיטבית.</p>
+
+<hr>
+
+<!-- ==================== SECTION 1: DATA BINDING ==================== -->
+<h2>📌 חלק ג' — Data Binding</h2>
+
+<h3>3.3.1 — TwoWay Binding (שדות טופס)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span>
+    <span class="dot dot-yel"></span>
+    <span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- LoginView.xaml — המשתמש מקליד ← ViewModel מתעדכן --&gt;</span>
+<span class="tag">&lt;TextBox</span> <span class="attr">Text</span>=<span class="val">"{Binding Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;PasswordBox</span> <span class="attr">x:Name</span>=<span class="val">"PasswordBox"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3.3.2 — OneWay Binding (הצגת נתונים)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- Dashboard.xaml — ViewModel שולח, המסך מציג --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding WelcomeMessage, Mode=OneWay}"</span> <span class="attr">FontSize</span>=<span class="val">"24"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding ErrorMessage,   Mode=OneWay}"</span> <span class="attr">Foreground</span>=<span class="val">"#D63031"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding ResultsCount,   Mode=OneWay}"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3.3.3 — OneTime Binding (קטגוריות קבועות)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- ComboBox עם קטגוריות שנטענות פעם אחת --&gt;</span>
+<span class="tag">&lt;ComboBox</span> <span class="attr">ItemsSource</span>=<span class="val">"{Binding Categories, Mode=OneTime}"</span>
+          <span class="attr">SelectedItem</span>=<span class="val">"{Binding SelectedCategory, Mode=TwoWay}"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3.3.4 — OneWayToSource Binding (שדה חיפוש)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- שדה חיפוש — שולח ל-ViewModel בלבד --&gt;</span>
+<span class="tag">&lt;TextBox</span> <span class="attr">Text</span>=<span class="val">"{Binding SearchText, Mode=OneWayToSource,
+               UpdateSourceTrigger=PropertyChanged}"</span>
+         <span class="attr">PlaceholderText</span>=<span class="val">"חפש..."</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<hr>
+
+<!-- ==================== SECTION 2: MVVM ==================== -->
+<h2>🏛️ חלק ג' — ארכיטקטורת MVVM</h2>
+
+<h3>3.4.1 — BaseViewModel (INotifyPropertyChanged)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// BaseViewModel.cs — כתוב פעם אחת, ירש לכולם</span>
+<span class="kw">public class</span> <span class="cls">BaseViewModel</span> : <span class="cls">INotifyPropertyChanged</span>
+{
+    <span class="kw">public event</span> <span class="cls">PropertyChangedEventHandler</span>? <span class="plain">PropertyChanged</span>;
+
+    <span class="kw">protected void</span> <span class="mth">OnPropertyChanged</span>([<span class="cls">CallerMemberName</span>] <span class="type">string</span>? <span class="plain">name</span> = <span class="kw">null</span>)
+        =&gt; <span class="plain">PropertyChanged</span>?.<span class="mth">Invoke</span>(<span class="kw">this</span>, <span class="kw2">new</span> <span class="cls">PropertyChangedEventArgs</span>(<span class="plain">name</span>));
+
+    <span class="kw">protected bool</span> <span class="mth">SetProperty</span>&lt;<span class="type">T</span>&gt;(<span class="kw">ref</span> <span class="type">T</span> <span class="plain">field</span>, <span class="type">T</span> <span class="plain">value</span>,
+        [<span class="cls">CallerMemberName</span>] <span class="type">string</span>? <span class="plain">name</span> = <span class="kw">null</span>)
+    {
+        <span class="kw">if</span> (<span class="cls">EqualityComparer</span>&lt;<span class="type">T</span>&gt;.<span class="plain">Default</span>.<span class="mth">Equals</span>(<span class="plain">field</span>, <span class="plain">value</span>)) <span class="kw">return false</span>;
+        <span class="plain">field</span> = <span class="plain">value</span>;
+        <span class="mth">OnPropertyChanged</span>(<span class="plain">name</span>);
+        <span class="kw">return true</span>;
+    }
+}</pre>
+</div>
+
+<h3>3.4.2 — LoginViewModel (שימוש ב-BaseViewModel)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// LoginViewModel.cs</span>
+<span class="kw">public class</span> <span class="cls">LoginViewModel</span> : <span class="cls">BaseViewModel</span>
+{
+    <span class="kw">private</span> <span class="type">string</span> <span class="plain">_username</span> = <span class="type">string</span>.<span class="plain">Empty</span>;
+    <span class="kw">public</span> <span class="type">string</span> <span class="plain">Username</span>
+    {
+        <span class="kw">get</span> =&gt; <span class="plain">_username</span>;
+        <span class="kw">set</span>
+        {
+            <span class="mth">SetProperty</span>(<span class="kw">ref</span> <span class="plain">_username</span>, <span class="plain">value</span>); <span class="cmt">// מפעיל PropertyChanged אוטומטית</span>
+            <span class="plain">LoginCommand</span>.<span class="mth">RaiseCanExecuteChanged</span>();
+        }
+    }
+}</pre>
+</div>
+
+<h3>3.4.3 — RelayCommand (ICommand)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// RelayCommand.cs — כתוב פעם אחת, השתמש בכל מקום</span>
+<span class="kw">public class</span> <span class="cls">RelayCommand</span> : <span class="cls">ICommand</span>
+{
+    <span class="kw">private readonly</span> <span class="cls">Action</span> <span class="plain">_execute</span>;
+    <span class="kw">private readonly</span> <span class="cls">Func</span>&lt;<span class="type">bool</span>&gt;? <span class="plain">_canExecute</span>;
+
+    <span class="kw">public</span> <span class="cls">RelayCommand</span>(<span class="cls">Action</span> <span class="plain">execute</span>, <span class="cls">Func</span>&lt;<span class="type">bool</span>&gt;? <span class="plain">canExecute</span> = <span class="kw">null</span>)
+    {
+        <span class="plain">_execute</span> = <span class="plain">execute</span>;
+        <span class="plain">_canExecute</span> = <span class="plain">canExecute</span>;
+    }
+
+    <span class="kw">public bool</span> <span class="mth">CanExecute</span>(<span class="type">object</span>? <span class="plain">parameter</span>) =&gt; <span class="plain">_canExecute</span>?.<span class="mth">Invoke</span>() ?? <span class="kw">true</span>;
+    <span class="kw">public void</span> <span class="mth">Execute</span>(<span class="type">object</span>? <span class="plain">parameter</span>) =&gt; <span class="plain">_execute</span>();
+    <span class="kw">public void</span> <span class="mth">RaiseCanExecuteChanged</span>() =&gt; <span class="plain">CanExecuteChanged</span>?.<span class="mth">Invoke</span>(<span class="kw">this</span>, <span class="cls">EventArgs</span>.<span class="plain">Empty</span>);
+    <span class="kw">public event</span> <span class="cls">EventHandler</span>? <span class="plain">CanExecuteChanged</span>;
+}</pre>
+</div>
+
+<h3>3.4.4 — שימוש ב-RelayCommand ב-ViewModel</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// LoginViewModel.cs</span>
+<span class="kw">public</span> <span class="cls">RelayCommand</span> <span class="plain">LoginCommand</span> { <span class="kw">get</span>; }
+
+<span class="kw">public</span> <span class="cls">LoginViewModel</span>()
+{
+    <span class="plain">LoginCommand</span> = <span class="kw2">new</span> <span class="cls">RelayCommand</span>(
+        <span class="plain">execute</span>:    () =&gt; <span class="mth">DoLogin</span>(),
+        <span class="plain">canExecute</span>: () =&gt; !<span class="type">string</span>.<span class="mth">IsNullOrWhiteSpace</span>(<span class="plain">Username</span>)
+                       &amp;&amp; !<span class="type">string</span>.<span class="mth">IsNullOrWhiteSpace</span>(<span class="plain">Password</span>)
+    );
+}</pre>
+</div>
+
+<h3>3.4.5 — חיבור Command ב-XAML</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- LoginView.xaml — Command במקום Click --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"כניסה"</span>
+        <span class="attr">Command</span>=<span class="val">"{Binding LoginCommand}"</span>
+        <span class="attr">IsEnabled</span>=<span class="val">"{Binding LoginCommand.CanExecute}"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3.4.6 — ObservableCollection לעומת List</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// ✅ נכון — המסך מתעדכן אוטומטית</span>
+<span class="kw">public</span> <span class="cls">ObservableCollection</span>&lt;<span class="cls">Product</span>&gt; <span class="plain">Products</span> { <span class="kw">get</span>; } = <span class="kw2">new</span>();
+
+<span class="cmt">// ❌ שגוי — המסך לא יודע שהרשימה השתנתה</span>
+<span class="kw">public</span> <span class="cls">List</span>&lt;<span class="cls">Product</span>&gt; <span class="plain">Products</span> { <span class="kw">get</span>; <span class="kw">set</span>; } = <span class="kw2">new</span>();</pre>
+</div>
+
+<hr>
+
+<!-- ==================== SECTION 3: CONVERTERS ==================== -->
+<h2>🔄 חלק ג' — IValueConverter</h2>
+
+<h3>3.6.1 — StatusToColorConverter</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// Converters/StatusToColorConverter.cs</span>
+<span class="kw">public class</span> <span class="cls">StatusToColorConverter</span> : <span class="cls">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">Convert</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                          <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+    {
+        <span class="kw">return</span> <span class="plain">value</span>?.<span class="mth">ToString</span>() <span class="kw">switch</span>
+        {
+            <span class="str">"active"</span>  =&gt; <span class="kw2">new</span> <span class="cls">SolidColorBrush</span>(<span class="cls">Color</span>.<span class="mth">FromRgb</span>(<span class="num">0</span>, <span class="num">184</span>, <span class="num">148</span>)),  <span class="cmt">// ירוק</span>
+            <span class="str">"warning"</span> =&gt; <span class="kw2">new</span> <span class="cls">SolidColorBrush</span>(<span class="cls">Color</span>.<span class="mth">FromRgb</span>(<span class="num">253</span>, <span class="num">203</span>, <span class="num">110</span>)), <span class="cmt">// כתום</span>
+            <span class="str">"expired"</span> =&gt; <span class="kw2">new</span> <span class="cls">SolidColorBrush</span>(<span class="cls">Color</span>.<span class="mth">FromRgb</span>(<span class="num">214</span>, <span class="num">48</span>, <span class="num">49</span>)),   <span class="cmt">// אדום</span>
+            _         =&gt; <span class="kw2">new</span> <span class="cls">SolidColorBrush</span>(<span class="cls">Colors</span>.<span class="plain">Gray</span>)
+        };
+    }
+
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">ConvertBack</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                              <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+        =&gt; <span class="kw">throw new</span> <span class="cls">NotImplementedException</span>();
+}</pre>
+</div>
+
+<h3>שימוש ב-XAML</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- רישום ב-Resources --&gt;</span>
+<span class="tag">&lt;local:StatusToColorConverter</span> <span class="attr">x:Key</span>=<span class="val">"StatusToColor"</span><span class="tag">/&gt;</span>
+
+<span class="cmt">&lt;!-- שימוש — צביעת Background של שורה --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding Status}"</span>
+           <span class="attr">Background</span>=<span class="val">"{Binding Status, Converter={StaticResource StatusToColor}}"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<h3>3.6.2 — DateToDaysRemainingConverter</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// Converters/DateToDaysRemainingConverter.cs</span>
+<span class="kw">public class</span> <span class="cls">DateToDaysRemainingConverter</span> : <span class="cls">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">Convert</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                          <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+    {
+        <span class="kw">if</span> (<span class="plain">value</span> <span class="kw">is not</span> <span class="cls">DateTime</span> <span class="plain">date</span>) <span class="kw">return</span> <span class="str">"—"</span>;
+
+        <span class="type">int</span> <span class="plain">days</span> = (<span class="plain">date</span> - <span class="cls">DateTime</span>.<span class="plain">Today</span>).<span class="plain">Days</span>;
+        <span class="kw">return</span> <span class="plain">days</span> <span class="kw">switch</span>
+        {
+            &lt; <span class="num">0</span>  =&gt; <span class="str">"⛔ פג תוקף!"</span>,
+            <span class="num">0</span>    =&gt; <span class="str">"⚠️ היום!"</span>,
+            <span class="num">1</span>    =&gt; <span class="str">"⚠️ מחר"</span>,
+            &lt;= <span class="num">7</span> =&gt; <span class="str">$"🟡 נותרו {<span class="plain">days</span>} ימים"</span>,
+            _    =&gt; <span class="str">$"✅ נותרו {<span class="plain">days</span>} ימים"</span>
+        };
+    }
+
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">ConvertBack</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                              <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+        =&gt; <span class="kw">throw new</span> <span class="cls">NotImplementedException</span>();
+}</pre>
+</div>
+
+<h3>3.6.3 — BoolToVisibilityConverter</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// Converters/BoolToVisibilityConverter.cs</span>
+<span class="kw">public class</span> <span class="cls">BoolToVisibilityConverter</span> : <span class="cls">IValueConverter</span>
+{
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">Convert</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                          <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+        =&gt; <span class="plain">value</span> <span class="kw">is true</span> ? <span class="cls">Visibility</span>.<span class="plain">Visible</span> : <span class="cls">Visibility</span>.<span class="plain">Collapsed</span>;
+
+    <span class="kw">public</span> <span class="type">object</span> <span class="mth">ConvertBack</span>(<span class="type">object</span> <span class="plain">value</span>, <span class="cls">Type</span> <span class="plain">targetType</span>,
+                              <span class="type">object</span> <span class="plain">parameter</span>, <span class="cls">CultureInfo</span> <span class="plain">culture</span>)
+        =&gt; <span class="plain">value</span> <span class="kw">is</span> <span class="cls">Visibility</span>.<span class="plain">Visible</span>;
+}</pre>
+</div>
+
+<h3>שימוש — הסתרת הודעת שגיאה</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- מוצג רק כש-HasError=true ב-ViewModel --&gt;</span>
+<span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding ErrorMessage}"</span>
+           <span class="attr">Foreground</span>=<span class="val">"#D63031"</span>
+           <span class="attr">Visibility</span>=<span class="val">"{Binding HasError, Converter={StaticResource BoolToVisibility}}"</span> <span class="tag">/&gt;</span></pre>
+</div>
+
+<hr>
+
+<!-- ==================== SECTION 4: SQLite ==================== -->
+<h2>💾 חלק ג' — SQLite + ADO.NET</h2>
+
+<h3>3.7.1 — Schema — טבלת Users</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">SQL</span>
+  </div>
+  <pre class="code-body"><span class="cmt">-- schema.sql — הרץ פעם אחת ליצירת ה-DB</span>
+<span class="sql-kw">CREATE TABLE IF NOT EXISTS</span> <span class="cls">Users</span> (
+    <span class="plain">Id</span>           <span class="sql-type">INTEGER</span> <span class="sql-kw">PRIMARY KEY AUTOINCREMENT</span>,
+    <span class="plain">Username</span>     <span class="sql-type">TEXT</span>    <span class="sql-kw">NOT NULL UNIQUE</span>,
+    <span class="plain">Email</span>        <span class="sql-type">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+    <span class="plain">PasswordHash</span> <span class="sql-type">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+    <span class="plain">Role</span>         <span class="sql-type">TEXT</span>    <span class="sql-kw">NOT NULL DEFAULT</span> <span class="sql-str">'User'</span>,  <span class="cmt">-- 'Admin' / 'User' / 'Guest'</span>
+    <span class="plain">CreatedAt</span>    <span class="sql-type">DATETIME</span> <span class="sql-kw">DEFAULT</span> <span class="plain">CURRENT_TIMESTAMP</span>
+);</pre>
+</div>
+
+<h3>3.7.2 — Connected Mode (הוספת רשומה)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// Services/DatabaseService.cs</span>
+<span class="kw">public void</span> <span class="mth">AddUser</span>(<span class="cls">User</span> <span class="plain">user</span>)
+{
+    <span class="kw">using var</span> <span class="plain">connection</span> = <span class="kw2">new</span> <span class="cls">SqliteConnection</span>(<span class="plain">_connectionString</span>);
+    <span class="plain">connection</span>.<span class="mth">Open</span>(); <span class="cmt">// פתח</span>
+
+    <span class="kw">var</span> <span class="plain">cmd</span> = <span class="plain">connection</span>.<span class="mth">CreateCommand</span>();
+    <span class="plain">cmd</span>.<span class="plain">CommandText</span> = <span class="str">@"
+        INSERT INTO Users (Username, Email, PasswordHash, Role)
+        VALUES ($username, $email, $hash, $role)"</span>;
+
+    <span class="plain">cmd</span>.<span class="plain">Parameters</span>.<span class="mth">AddWithValue</span>(<span class="str">"$username"</span>, <span class="plain">user</span>.<span class="plain">Username</span>);
+    <span class="plain">cmd</span>.<span class="plain">Parameters</span>.<span class="mth">AddWithValue</span>(<span class="str">"$email"</span>,    <span class="plain">user</span>.<span class="plain">Email</span>);
+    <span class="plain">cmd</span>.<span class="plain">Parameters</span>.<span class="mth">AddWithValue</span>(<span class="str">"$hash"</span>,     <span class="plain">user</span>.<span class="plain">PasswordHash</span>);
+    <span class="plain">cmd</span>.<span class="plain">Parameters</span>.<span class="mth">AddWithValue</span>(<span class="str">"$role"</span>,     <span class="plain">user</span>.<span class="plain">Role</span>);
+
+    <span class="plain">cmd</span>.<span class="mth">ExecuteNonQuery</span>(); <span class="cmt">// בצע</span>
+} <span class="cmt">// using סוגר אוטומטית את החיבור</span></pre>
+</div>
+
+<h3>3.7.3 — Disconnected Mode (טעינת רשימה)</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// Services/DatabaseService.cs</span>
+<span class="kw">public</span> <span class="cls">List</span>&lt;<span class="cls">User</span>&gt; <span class="mth">GetAllUsers</span>()
+{
+    <span class="kw">var</span> <span class="plain">users</span> = <span class="kw2">new</span> <span class="cls">List</span>&lt;<span class="cls">User</span>&gt;();
+
+    <span class="kw">using var</span> <span class="plain">connection</span> = <span class="kw2">new</span> <span class="cls">SqliteConnection</span>(<span class="plain">_connectionString</span>);
+    <span class="plain">connection</span>.<span class="mth">Open</span>();
+
+    <span class="kw">var</span> <span class="plain">cmd</span> = <span class="plain">connection</span>.<span class="mth">CreateCommand</span>();
+    <span class="plain">cmd</span>.<span class="plain">CommandText</span> = <span class="str">"SELECT Id, Username, Email, Role FROM Users"</span>;
+
+    <span class="kw">using var</span> <span class="plain">reader</span> = <span class="plain">cmd</span>.<span class="mth">ExecuteReader</span>();
+    <span class="kw">while</span> (<span class="plain">reader</span>.<span class="mth">Read</span>()) <span class="cmt">// עבור על כל השורות</span>
+    {
+        <span class="plain">users</span>.<span class="mth">Add</span>(<span class="kw2">new</span> <span class="cls">User</span>
+        {
+            <span class="plain">Id</span>       = <span class="plain">reader</span>.<span class="mth">GetInt32</span>(<span class="num">0</span>),
+            <span class="plain">Username</span> = <span class="plain">reader</span>.<span class="mth">GetString</span>(<span class="num">1</span>),
+            <span class="plain">Email</span>    = <span class="plain">reader</span>.<span class="mth">GetString</span>(<span class="num">2</span>),
+            <span class="plain">Role</span>     = <span class="plain">reader</span>.<span class="mth">GetString</span>(<span class="num">3</span>)
+        });
+    }
+
+    <span class="kw">return</span> <span class="plain">users</span>; <span class="cmt">// החיבור נסגר, הנתונים אצלנו ב-List</span>
+}</pre>
+</div>
+
+<hr>
+
+<!-- ==================== SECTION 5: LAYOUT ==================== -->
+<h2>📐 חלק ג' — Layout</h2>
+
+<h3>3.2 — DockPanel — שלד הבסיס</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- MainWindow.xaml — שלד הבסיס של כל חלון --&gt;</span>
+<span class="tag">&lt;DockPanel</span> <span class="attr">LastChildFill</span>=<span class="val">"True"</span><span class="tag">&gt;</span>
+
+    <span class="cmt">&lt;!-- Header — תמיד למעלה --&gt;</span>
+    <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Top"</span>
+            <span class="attr">Background</span>=<span class="val">"{DynamicResource AccentBrush}"</span>
+            <span class="attr">Padding</span>=<span class="val">"16,8"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Grid&gt;</span>
+            <span class="tag">&lt;Grid.ColumnDefinitions&gt;</span>
+                <span class="tag">&lt;ColumnDefinition</span> <span class="attr">Width</span>=<span class="val">"Auto"</span><span class="tag">/&gt;</span>  <span class="cmt">&lt;!-- לוגו --&gt;</span>
+                <span class="tag">&lt;ColumnDefinition</span> <span class="attr">Width</span>=<span class="val">"*"</span><span class="tag">/&gt;</span>      <span class="cmt">&lt;!-- רווח --&gt;</span>
+                <span class="tag">&lt;ColumnDefinition</span> <span class="attr">Width</span>=<span class="val">"Auto"</span><span class="tag">/&gt;</span>  <span class="cmt">&lt;!-- כפתורים --&gt;</span>
+            <span class="tag">&lt;/Grid.ColumnDefinitions&gt;</span>
+            <span class="tag">&lt;TextBlock</span> <span class="attr">Grid.Column</span>=<span class="val">"0"</span> <span class="attr">Text</span>=<span class="val">"🏪 שם האפליקציה"</span>
+                       <span class="attr">Foreground</span>=<span class="val">"White"</span> <span class="attr">FontSize</span>=<span class="val">"20"</span> <span class="attr">FontWeight</span>=<span class="val">"Bold"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;StackPanel</span> <span class="attr">Grid.Column</span>=<span class="val">"2"</span> <span class="attr">Orientation</span>=<span class="val">"Horizontal"</span><span class="tag">&gt;</span>
+                <span class="tag">&lt;Button</span> <span class="attr">Content</span>=<span class="val">"🌙"</span> <span class="attr">Command</span>=<span class="val">"{Binding ToggleThemeCommand}"</span><span class="tag">/&gt;</span>
+                <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"{Binding CurrentUser}"</span> <span class="attr">Foreground</span>=<span class="val">"White"</span> <span class="attr">Margin</span>=<span class="val">"8,0"</span><span class="tag">/&gt;</span>
+            <span class="tag">&lt;/StackPanel&gt;</span>
+        <span class="tag">&lt;/Grid&gt;</span>
+    <span class="tag">&lt;/Border&gt;</span>
+
+    <span class="cmt">&lt;!-- Footer — תמיד למטה (לפני ה-Content!) --&gt;</span>
+    <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Bottom"</span>
+            <span class="attr">Background</span>=<span class="val">"{DynamicResource CardBackground}"</span>
+            <span class="attr">Padding</span>=<span class="val">"16,4"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val">"גרסה 1.0 | 2025"</span>
+                   <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span> <span class="attr">FontSize</span>=<span class="val">"12"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/Border&gt;</span>
+
+    <span class="cmt">&lt;!-- Sidebar — צד שמאל --&gt;</span>
+    <span class="tag">&lt;Border</span> <span class="attr">DockPanel.Dock</span>=<span class="val">"Left"</span> <span class="attr">Width</span>=<span class="val">"200"</span>
+            <span class="attr">Background</span>=<span class="val">"{DynamicResource CardBackground}"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;ItemsControl</span> <span class="attr">ItemsSource</span>=<span class="val">"{Binding NavItems}"</span> <span class="attr">Margin</span>=<span class="val">"8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/Border&gt;</span>
+
+    <span class="cmt">&lt;!-- Content — ממלא את כל הנותר (LastChildFill) --&gt;</span>
+    <span class="tag">&lt;ContentControl</span> <span class="attr">Content</span>=<span class="val">"{Binding CurrentView}"</span> <span class="attr">Margin</span>=<span class="val">"16"</span><span class="tag">/&gt;</span>
+
+<span class="tag">&lt;/DockPanel&gt;</span></pre>
+</div>
+
+<hr>
+
+<!-- ==================== SECTION 6: STYLES ==================== -->
+<h2>🎨 חלק ג' — עיצוב ו-Dark Mode</h2>
+
+<h3>3.9.1 — Colors.xaml</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- Assets/Styles/Colors.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary&gt;</span>
+    <span class="tag">&lt;Color</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryColor"</span><span class="tag">&gt;</span><span class="plain">#2D3436</span><span class="tag">&lt;/Color&gt;</span>
+    <span class="tag">&lt;Color</span> <span class="attr">x:Key</span>=<span class="val">"AccentColor"</span><span class="tag">&gt;</span><span class="plain">#0984E3</span><span class="tag">&lt;/Color&gt;</span>
+    <span class="tag">&lt;Color</span> <span class="attr">x:Key</span>=<span class="val">"SuccessColor"</span><span class="tag">&gt;</span><span class="plain">#00B894</span><span class="tag">&lt;/Color&gt;</span>
+    <span class="tag">&lt;Color</span> <span class="attr">x:Key</span>=<span class="val">"WarningColor"</span><span class="tag">&gt;</span><span class="plain">#FDCB6E</span><span class="tag">&lt;/Color&gt;</span>
+    <span class="tag">&lt;Color</span> <span class="attr">x:Key</span>=<span class="val">"ErrorColor"</span><span class="tag">&gt;</span><span class="plain">#D63031</span><span class="tag">&lt;/Color&gt;</span>
+
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryBrush"</span> <span class="attr">Color</span>=<span class="val">"{StaticResource PrimaryColor}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AccentBrush"</span>  <span class="attr">Color</span>=<span class="val">"{StaticResource AccentColor}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"SuccessBrush"</span> <span class="attr">Color</span>=<span class="val">"{StaticResource SuccessColor}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"WarningBrush"</span> <span class="attr">Color</span>=<span class="val">"{StaticResource WarningColor}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"ErrorBrush"</span>   <span class="attr">Color</span>=<span class="val">"{StaticResource ErrorColor}"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<h3>3.9.2 — Dark / Light Theme</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- Assets/Styles/DarkTheme.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>  <span class="attr">Color</span>=<span class="val">"#1E1E1E"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span> <span class="attr">Color</span>=<span class="val">"#2D2D2D"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryText"</span>    <span class="attr">Color</span>=<span class="val">"#DFE6E9"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"SecondaryText"</span>  <span class="attr">Color</span>=<span class="val">"#B2BEC3"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/ResourceDictionary&gt;</span>
+
+<span class="cmt">&lt;!-- Assets/Styles/LightTheme.xaml --&gt;</span>
+<span class="tag">&lt;ResourceDictionary&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>  <span class="attr">Color</span>=<span class="val">"#F5F6F7"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span> <span class="attr">Color</span>=<span class="val">"#FFFFFF"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryText"</span>    <span class="attr">Color</span>=<span class="val">"#2D3436"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"SecondaryText"</span>  <span class="attr">Color</span>=<span class="val">"#636E72"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/ResourceDictionary&gt;</span></pre>
+</div>
+
+<h3>3.9.3 — החלפת Theme בזמן ריצה</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">C#</span>
+  </div>
+  <pre class="code-body"><span class="cmt">// שימוש ב-DynamicResource מאפשר את זה!</span>
+<span class="kw">private void</span> <span class="mth">ToggleTheme</span>()
+{
+    <span class="kw">var</span> <span class="plain">dict</span> = <span class="cls">App</span>.<span class="plain">Current</span>.<span class="plain">Resources</span>.<span class="plain">MergedDictionaries</span>;
+    <span class="plain">dict</span>.<span class="mth">Clear</span>();
+    <span class="plain">dict</span>.<span class="mth">Add</span>(<span class="kw2">new</span> <span class="cls">ResourceDictionary</span>
+    {
+        <span class="plain">Source</span> = <span class="plain">IsDarkMode</span>
+            ? <span class="kw2">new</span> <span class="cls">Uri</span>(<span class="str">"Assets/Styles/DarkTheme.xaml"</span>, <span class="cls">UriKind</span>.<span class="plain">Relative</span>)
+            : <span class="kw2">new</span> <span class="cls">Uri</span>(<span class="str">"Assets/Styles/LightTheme.xaml"</span>, <span class="cls">UriKind</span>.<span class="plain">Relative</span>)
+    });
+}</pre>
+</div>
+
+<h3>3.9.4 — Style גלובלי לכפתורים</h3>
+<div class="code-wrap">
+  <div class="code-header">
+    <span class="dot dot-red"></span><span class="dot dot-yel"></span><span class="dot dot-grn"></span>
+    <span class="lang-label">XAML</span>
+  </div>
+  <pre class="code-body"><span class="cmt">&lt;!-- Assets/Styles/AppStyles.xaml --&gt;</span>
+<span class="tag">&lt;Style</span> <span class="attr">x:Key</span>=<span class="val">"PrimaryButton"</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Background"</span> <span class="attr">Value</span>=<span class="val">"{DynamicResource AccentBrush}"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Foreground"</span> <span class="attr">Value</span>=<span class="val">"White"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Padding"</span>    <span class="attr">Value</span>=<span class="val">"16,8"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Cursor"</span>     <span class="attr">Value</span>=<span class="val">"Hand"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Template"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;Setter.Value&gt;</span>
+            <span class="tag">&lt;ControlTemplate</span> <span class="attr">TargetType</span>=<span class="val">"Button"</span><span class="tag">&gt;</span>
+                <span class="tag">&lt;Border</span> <span class="attr">Background</span>=<span class="val">"{TemplateBinding Background}"</span>
+                        <span class="attr">CornerRadius</span>=<span class="val">"8"</span>
+                        <span class="attr">Padding</span>=<span class="val">"{TemplateBinding Padding}"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;ContentPresenter</span> <span class="attr">HorizontalAlignment</span>=<span class="val">"Center"</span><span class="tag">/&gt;</span>
+                <span class="tag">&lt;/Border&gt;</span>
+            <span class="tag">&lt;/ControlTemplate&gt;</span>
+        <span class="tag">&lt;/Setter.Value&gt;</span>
+    <span class="tag">&lt;/Setter&gt;</span>
+    <span class="tag">&lt;Style.Triggers&gt;</span>
+        <span class="tag">&lt;Trigger</span> <span class="attr">Property</span>=<span class="val">"IsMouseOver"</span> <span class="attr">Value</span>=<span class="val">"True"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Opacity"</span> <span class="attr">Value</span>=<span class="val">"0.85"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/Trigger&gt;</span>
+        <span class="tag">&lt;Trigger</span> <span class="attr">Property</span>=<span class="val">"IsEnabled"</span> <span class="attr">Value</span>=<span class="val">"False"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;Setter</span> <span class="attr">Property</span>=<span class="val">"Opacity"</span> <span class="attr">Value</span>=<span class="val">"0.4"</span><span class="tag">/&gt;</span>
+        <span class="tag">&lt;/Trigger&gt;</span>
+    <span class="tag">&lt;/Style.Triggers&gt;</span>
+<span class="tag">&lt;/Style&gt;</span></pre>
+</div>
+
+<hr>
+<p style="text-align:center; color:#636E72; font-size:12px;">
+  WPF Masterclass — דוגמאות קוד | Syntax: Catppuccin Mocha palette
+</p>
+
+</body>
+</html>

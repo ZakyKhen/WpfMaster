@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>שיעור 3.1 — StaticResource לעומת DynamicResource</title>
+    <link rel="stylesheet" href="/css/master.css">
+    <script src="/js/glossary-tooltip.js"></script>
+    <style>
+        .pedagogy-card{background:#0f2d1a;border-right:4px solid #10b981;border-radius:8px;padding:18px 20px;margin:20px 0;color:#a7f3d0;}
+        .why-card{background:#1c1200;border-right:4px solid #fbbf24;border-radius:8px;padding:18px 20px;margin:20px 0;}
+        .code-block{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px 20px 20px 50px;position:relative;margin:20px 0;font-family:'Consolas',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left;overflow-x:auto;}
+        .copy-btn{position:absolute;top:12px;right:12px;background:#1d4ed8;color:white;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;}
+        .copy-btn:hover{background:#2563eb;}
+        .tag{color:#569cd6;} .attr{color:#9cdcfe;} .val{color:#ce9178;} .comment{color:#6a9955;} .kw{color:#c586c0;} .type{color:#4ec9b0;}
+        code{background:#1e293b;color:#fbbf24;padding:2px 6px;border-radius:4px;font-family:'Consolas',monospace;}
+        table{width:100%;border-collapse:collapse;margin:20px 0;}
+        th{background:#1e3a5f;color:#93c5fd;padding:10px 14px;text-align:right;}
+        td{padding:10px 14px;border-bottom:1px solid #1e293b;vertical-align:top;}
+        tr:hover td{background:#1e293b;}
+        .task-box{background:#0f172a;border:1px solid #1d4ed8;border-radius:10px;padding:20px;margin:24px 0;}
+        .task-box h3{color:#60a5fa;margin-top:0;}
+        .task-box ol{color:#cbd5e1;padding-right:20px;}
+        .task-box li{margin-bottom:10px;}
+        .tip-box{background:#1c1200;border:1px solid #fbbf24;border-radius:10px;padding:16px 20px;margin:20px 0;}
+        .tip-box strong{color:#fbbf24;}
+        .progress-btn{background:#10b981;color:white;border:none;border-radius:8px;padding:12px 32px;font-size:16px;font-weight:bold;cursor:pointer;display:block;margin:30px auto;transition:background 0.2s;}
+        .progress-btn:hover{background:#059669;}
+        .section-num{background:#1d4ed8;color:white;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-left:8px;font-size:14px;}
+        .sim-box{background:#0a1628;border:1px solid #334155;border-radius:12px;padding:16px;margin:20px 0;}
+        .sim-box h4{color:#60a5fa;margin:0 0 12px;font-size:14px;}
+        .sim-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center;}
+        .sim-controls label{font-size:12px;color:#94a3b8;}
+        .sim-controls select{background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:5px;padding:5px 8px;font-size:12px;}
+        .sim-xaml{margin-top:10px;background:#020817;border:1px solid #1e3a5f;border-radius:6px;padding:10px 14px;font-family:Consolas,monospace;font-size:12px;color:#10b981;white-space:pre;overflow-x:auto;}
+        .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+        .compare-box{background:#0f172a;border-radius:8px;padding:16px;border:2px solid;}
+        .static-border{border-color:#dc2626;}
+        .dynamic-border{border-color:#10b981;}
+        .static-title{color:#f87171;}
+        .dynamic-title{color:#34d399;}
+    </style>
+</head>
+<body>
+<h1>🎨 שיעור 3.1 — <term>StaticResource</term> לעומת <term>DynamicResource</term></h1>
+
+<div class="pedagogy-card">
+    <strong>🎯 מטרת השיעור:</strong><br>
+    להבין את ההבדל הקריטי בין <code>StaticResource</code> ל-<code>DynamicResource</code> — ומתי להשתמש בכל אחד.
+    זהו ה"קסם" שמאחורי Dark/Light Mode ב-WPF.
+</div>
+
+<div class="why-card">
+    <strong>❓ למה זה חשוב?</strong><br><br>
+    בפרויקט שלך יהיו עשרות רכיבים עם צבעים. אם תשתמש ב-<code>StaticResource</code> בכולם —
+    לחיצה על "מצב בהיר" לא תשנה כלום. אם תשתמש ב-<code>DynamicResource</code> נכון —
+    כל האפליקציה תשתנה בלחיצה אחת.
+</div>
+
+<h2><span class="section-num">1</span> ההבדל הבסיסי</h2>
+
+<div class="compare-grid">
+    <div class="compare-box static-border">
+        <h4 class="static-title">🔒 StaticResource</h4>
+        <ul style="color:#cbd5e1;font-size:14px;line-height:1.8;">
+            <li>נקרא <strong>פעם אחת</strong> בזמן טעינת XAML</li>
+            <li><strong>לא</strong> מתעדכן אם ה-Resource משתנה</li>
+            <li>מהיר יותר (אין Listener)</li>
+            <li><strong>לשימוש ב:</strong> AccentBrush, ErrorBrush, AppStyles</li>
+        </ul>
+        <code style="font-size:12px;">Background="{StaticResource AccentBrush}"</code>
+    </div>
+    <div class="compare-box dynamic-border">
+        <h4 class="dynamic-title">🔄 DynamicResource</h4>
+        <ul style="color:#cbd5e1;font-size:14px;line-height:1.8;">
+            <li>מאזין לשינויים ו<strong>מתעדכן אוטומטית</strong></li>
+            <li>מאפשר Theme switching ב-Runtime</li>
+            <li>קצת איטי יותר (Listener פעיל)</li>
+            <li><strong>לשימוש ב:</strong> AppBackground, CardBackground, TextPrimary</li>
+        </ul>
+        <code style="font-size:12px;">Background="{DynamicResource AppBackground}"</code>
+    </div>
+</div>
+
+<h2><span class="section-num">2</span> כיצד זה עובד בקוד</h2>
+<p>ב-Demo App, הצבעים מחולקים לשני סוגים:</p>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code1')">העתק</button>
+    <pre id="code1"><span class="comment">&lt;!-- Colors.xaml — צבעים קבועים, NEVER משתנים --&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AccentBrush"</span>  <span class="attr">Color</span>=<span class="val">"#0984E3"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"SuccessBrush"</span> <span class="attr">Color</span>=<span class="val">"#00B894"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"ErrorBrush"</span>   <span class="attr">Color</span>=<span class="val">"#D63031"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- DarkTheme.xaml — משתנים עם Theme --&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>   <span class="attr">Color</span>=<span class="val">"#0F172A"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span>  <span class="attr">Color</span>=<span class="val">"#1E293B"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextPrimary"</span>     <span class="attr">Color</span>=<span class="val">"#F1F5F9"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- LightTheme.xaml — אותן Keys, ערכים שונים --&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"AppBackground"</span>   <span class="attr">Color</span>=<span class="val">"#FFFFFF"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"CardBackground"</span>  <span class="attr">Color</span>=<span class="val">"#F1F5F9"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;SolidColorBrush</span> <span class="attr">x:Key</span>=<span class="val">"TextPrimary"</span>     <span class="attr">Color</span>=<span class="val">"#1E293B"</span><span class="tag">/&gt;</span></pre>
+</div>
+
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code2')">העתק</button>
+    <pre id="code2"><span class="comment">&lt;!-- שימוש ב-XAML — כלל הזהב --&gt;</span>
+
+<span class="comment">&lt;!-- StaticResource: כפתור עם AccentBrush — לא ישתנה עם Theme ✓ --&gt;</span>
+<span class="tag">&lt;Button</span> <span class="attr">Background</span>=<span class="val">"{StaticResource AccentBrush}"</span>
+        <span class="attr">Content</span>=<span class="val">"שמור"</span><span class="tag">/&gt;</span>
+
+<span class="comment">&lt;!-- DynamicResource: רקע שמשתנה עם Theme ✓ --&gt;</span>
+<span class="tag">&lt;Border</span> <span class="attr">Background</span>=<span class="val">"{DynamicResource CardBackground}"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;TextBlock</span> <span class="attr">Foreground</span>=<span class="val">"{DynamicResource TextPrimary}"</span>
+               <span class="attr">Text</span>=<span class="val">"תוכן שמשתנה עם Theme"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/Border&gt;</span>
+
+<span class="comment">&lt;!-- שגיאה נפוצה — StaticResource על Theme color ✗ --&gt;</span>
+<span class="tag">&lt;Border</span> <span class="attr">Background</span>=<span class="val">"{StaticResource AppBackground}"</span><span class="tag">/&gt;</span>
+<span class="comment">&lt;!-- לא ישתנה כשהמשתמש עובר ל-Light Mode! --&gt;</span></pre>
+</div>
+
+<!-- סימולטור -->
+<div class="sim-box">
+    <h4>🎮 נסה בעצמך — Static לעומת Dynamic</h4>
+    <div style="display:flex;gap:12px;margin-bottom:14px;align-items:center;">
+        <button onclick="simToggleTheme()" id="simThemeBtn" style="background:#1d4ed8;color:white;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:bold;">☀️ עבור ל-Light Mode</button>
+        <span style="font-size:12px;color:#64748b;">שים לב מה משתנה ומה לא</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div style="text-align:center;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">StaticResource AccentBrush</div>
+            <div id="simStatic" style="background:#0984e3;color:white;padding:14px;border-radius:8px;font-weight:bold;font-size:13px;transition:none;">כפתור (Static)</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">❌ לא ישתנה</div>
+        </div>
+        <div style="text-align:center;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">DynamicResource CardBackground</div>
+            <div id="simDynBg" style="background:#1e293b;color:#f1f5f9;padding:14px;border-radius:8px;font-weight:bold;font-size:13px;transition:all 0.4s;">כרטיס (Dynamic)</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">✅ ישתנה</div>
+        </div>
+        <div style="text-align:center;">
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">DynamicResource TextPrimary</div>
+            <div id="simDynText" style="background:#1e293b;color:#f1f5f9;padding:14px;border-radius:8px;font-size:13px;transition:all 0.4s;">טקסט (Dynamic)</div>
+            <div style="font-size:10px;color:#64748b;margin-top:4px;">✅ ישתנה</div>
+        </div>
+    </div>
+    <div id="simNote" style="margin-top:12px;font-size:12px;color:#64748b;padding:8px;background:#0f172a;border-radius:6px;">
+        🌙 Dark Mode פעיל
+    </div>
+</div>
+
+<h2><span class="section-num">3</span> החלפת Theme בקוד C#</h2>
+<div class="code-block">
+    <button class="copy-btn" onclick="copyCode('code3')">העתק</button>
+    <pre id="code3"><span class="comment">// MainViewModel.cs — ToggleTheme()</span>
+[<span class="type">RelayCommand</span>]
+<span class="kw">private void</span> <span class="type">ToggleTheme</span>()
+{
+    IsDarkMode = !IsDarkMode;
+    <span class="kw">var</span> merged = Application.Current.Resources.MergedDictionaries;
+
+    <span class="comment">// מסיר את ה-Theme הנוכחי</span>
+    <span class="kw">var</span> old = merged.FirstOrDefault(d =>
+        d.Source?.OriginalString.Contains(<span class="val">"Theme"</span>) == <span class="kw">true</span>);
+    <span class="kw">if</span> (old != <span class="kw">null</span>) merged.Remove(old);
+
+    <span class="comment">// מוסיף Theme חדש — DynamicResource מתעדכן אוטומטית!</span>
+    merged.Insert(<span class="val">0</span>, <span class="kw">new</span> ResourceDictionary {
+        Source = <span class="kw">new</span> Uri(
+            IsDarkMode ? <span class="val">"Assets/Styles/DarkTheme.xaml"</span>
+                       : <span class="val">"Assets/Styles/LightTheme.xaml"</span>,
+            UriKind.Relative)
+    });
+}</pre>
+</div>
+
+<div class="tip-box">
+    <strong>💡 כלל הזהב:</strong><br>
+    <code>StaticResource</code> ← כל מה שב-<code>Colors.xaml</code> ו-<code>AppStyles.xaml</code><br>
+    <code>DynamicResource</code> ← כל מה שב-<code>DarkTheme.xaml</code> / <code>LightTheme.xaml</code>
+</div>
+
+<div class="task-box">
+    <h3>✅ המשימה שלך</h3>
+    <ol>
+        <li>פתח <code>DarkTheme.xaml</code> ו-<code>LightTheme.xaml</code> בפרויקט שלך וודא שה-Keys זהות.</li>
+        <li>בדוק שכל <code>Border</code> ו-<code>TextBlock</code> שחייבים להשתנות עם Theme משתמשים ב-<code>DynamicResource</code>.</li>
+        <li>בדוק שכפתורי "שמור" / "מחק" משתמשים ב-<code>StaticResource AccentBrush</code> / <code>ErrorBrush</code>.</li>
+        <li>לחץ על כפתור ה-Theme באפליקציה הדמו ובדוק שכל הצבעים משתנים.</li>
+    </ol>
+</div>
+
+<h2>📚 קריאה מורחבת</h2>
+<ul>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/fundamentals/xaml-resources-define" target="_blank" style="color:#60a5fa;">XAML Resources — Define and Reference</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/staticresource-markup-extension" target="_blank" style="color:#60a5fa;">StaticResource Markup Extension</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/dynamicresource-markup-extension" target="_blank" style="color:#60a5fa;">DynamicResource Markup Extension</a></li>
+</ul>
+
+<nav class="nav-bottom-bar">
+<button class="nav-prev" id="navPrevBtn" onclick="navPrev()">← שיעור קודם</button>
+<button class="progress-btn" onclick="completeLesson()">סיימתי — שיעור הבא</button>
+<button class="nav-next" id="navNextBtn" onclick="navNext()">שיעור הבא →</button>
+</nav>
+<script src="/js/nav-lessons.js"></script>
+<script>
+(function(){function s(){var p=document.getElementById('navPrevBtn'),n=document.getElementById('navNextBtn');if(p)p.disabled=!window.NAV_HAS_PREV;if(n)n.disabled=!window.NAV_HAS_NEXT;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',s);else s();})();
+    let simDark = true;
+    function simToggleTheme() {
+        simDark = !simDark;
+        const btn = document.getElementById('simThemeBtn');
+        const bg  = document.getElementById('simDynBg');
+        const txt = document.getElementById('simDynText');
+        const note = document.getElementById('simNote');
+        btn.textContent = simDark ? '☀️ עבור ל-Light Mode' : '🌙 עבור ל-Dark Mode';
+        btn.style.background = simDark ? '#1d4ed8' : '#0ea5e9';
+        if (simDark) {
+            bg.style.background = '#1e293b'; bg.style.color = '#f1f5f9';
+            txt.style.background = '#1e293b'; txt.style.color = '#f1f5f9';
+            note.textContent = '🌙 Dark Mode — AppBackground=#0F172A, CardBackground=#1E293B';
+        } else {
+            bg.style.background = '#f1f5f9'; bg.style.color = '#1e293b';
+            txt.style.background = '#f1f5f9'; txt.style.color = '#1e293b';
+            note.textContent = '☀️ Light Mode — הכפתור הכחול (Static) לא השתנה!';
+        }
+    }
+    function copyCode(id) {
+        navigator.clipboard.writeText(document.getElementById(id).innerText);
+        event.target.textContent = '✅ הועתק!';
+        setTimeout(() => event.target.textContent = 'העתק', 1500);
+    }
+    function completeLesson() {
+        if (window.chrome?.webview) window.chrome.webview.postMessage(JSON.stringify({ type: 'LESSON_COMPLETE', lessonId: 'unit3_lesson1' }));
+        else window.location.href = '/lessons/Unit3/lesson3_2.html';
+    }
+</script>
+</body>
+</html>
